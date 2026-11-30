@@ -66,7 +66,7 @@ map.getPane('grid').style.zIndex = 160;
 map.getPane('grid').style.pointerEvents = 'none';
 for(let lng=-180; lng<=180; lng+=30) L.polyline([[-80,lng],[80,lng]],{pane:'grid',color:'#587074',weight:0.6,opacity:0.12,interactive:false}).addTo(map);
 for(let lat=-60; lat<=75; lat+=30) L.polyline([[lat,-180],[lat,180]],{pane:'grid',color:'#587074',weight:0.6,opacity:0.12,interactive:false}).addTo(map);
-const tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>', subdomains:'abcd', maxZoom:16, noWrap:true, opacity:0.93, bounds:[[-85,-180],[85,180]]}).addTo(map);
+const tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>', subdomains:'abcd', maxZoom:16, noWrap:true, opacity:0.93, bounds:[[-85,-180],[85,180]]}).addTo(map);
 let tileErrors = 0, tileSuccess = 0;
 tiles.on('tileerror',()=>{tileErrors++; if(tileErrors>=5 && !tileSuccess) showNotice('Kartendetails nicht erreichbar. Die Länderkarte und Unternehmensdaten bleiben nutzbar.');});
 tiles.on('tileload',()=>{tileSuccess++; if(tileSuccess>5 && document.getElementById('map-notice').textContent.startsWith('Kartendetails')) document.getElementById('map-notice').hidden=true;});
@@ -165,7 +165,7 @@ async function loadWorld(){
     const response=await fetch('/assets/world.json');
     if(!response.ok)throw new Error('world');
     const world=await response.json();
-    L.geoJSON(topojson.feature(world,world.objects.countries),{pane:'countries',style:{fillColor:'#e4f1f8',fillOpacity:1,color:'#99bdcf',weight:0.65,opacity:0.65},interactive:false}).addTo(map);
+    L.geoJSON(topojson.feature(world,world.objects.countries),{pane:'countries',style:{fillColor:(getComputedStyle(document.documentElement).getPropertyValue('--karte-land').trim()||'#e4f1f8'),fillOpacity:1,color:(getComputedStyle(document.documentElement).getPropertyValue('--karte-grenze').trim()||'#99bdcf'),weight:0.65,opacity:0.65},interactive:false}).addTo(map);
   }catch{showNotice('Die Länderumrisse konnten nicht geladen werden. Kartendetails werden online angefordert.');}
 }
 async function loadCompanies(){

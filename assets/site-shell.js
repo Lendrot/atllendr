@@ -2,22 +2,26 @@
 // Ersetzt nur den Seitenkopf und die sichtbare Beschriftung von Statuscodes; Daten und Evidenzstatus bleiben unverändert.
 (function () {
   'use strict';
-  // Neuordnung (Eddie 2026-11-10, "Ganzer Vorschlag"): fünf Menüpunkte wie im Annahmen-Atlas, dazu der Umschalter Belegt ⇄ Annahmen.
+  // Acht Hauptpunkte (Design-Audit 2026-11-27, P0.1; ersetzt die fünf Punkte vom 10.11.), dazu der Umschalter Belegt ⇄ Annahmen.
+  // Jede Seite gehört zu genau einem Punkt; der längste passende Pfad gewinnt (z. B. /gold/kette/ unter Lieferketten, /gold/ unter Rohstoffe).
+  var KETTEN = ['/kupferkette/', '/gold/kette/', '/lithium/kette/', '/uran/kette/', '/seltene-erden/kette/', '/graphit/kette/', '/wolfram/kette/', '/antimon/kette/'];
   var MENUE = [
-    ['/atlas/', 'Globus', ['/atlas/', '/minen/', '/logistik/', '/verarbeitung/', '/indien/', '/karte/', '/deutschland/']],
-    ['/themen/', 'Rohstoffe', ['/themen/', '/kupfer/', '/lithium/', '/gold/', '/graphit/', '/weitere-rohstoffe/', '/uran/', '/seltene-erden/', '/wolfram/', '/antimon/', '/abfall/', '/anlagen/', '/quellen/', '/recherche/']],
-    ['/unternehmen/', 'Unternehmen', ['/unternehmen/', '/uebernahmen/', '/verbindungen/']],
-    ['/analysen/', 'Analysen', ['/analysen/', '/luecken/', '/datenluecken/']],
-    ['/daten/', 'Quellen', ['/daten/', '/produktion/', '/pruefstand/', '/audit/', '/foundation/', '/schnittstelle/', '/begriffe/']]
+    ['/atlas/', 'Übersicht', ['/atlas/']],
+    ['/themen/', 'Rohstoffe', ['/themen/', '/minen/', '/verarbeitung/', '/produktion/', '/kupfer/', '/lithium/', '/gold/', '/graphit/', '/weitere-rohstoffe/', '/uran/', '/seltene-erden/', '/wolfram/', '/antimon/']],
+    ['/unternehmen/', 'Unternehmen', ['/unternehmen/', '/verbindungen/', '/karte/']],
+    ['/analysen/', 'Lieferketten', ['/analysen/', '/logistik/', '/kupfer/routenbelege/', '/kupfer/markt/bericht/'].concat(KETTEN)],
+    ['/indien/', 'Warenhandel', ['/indien/']],
+    ['/uebernahmen/', 'M&A', ['/uebernahmen/', '/deutschland/']],
+    ['/abfall/', 'Kreislauf', ['/abfall/', '/anlagen/', '/quellen/', '/recherche/']],
+    ['/daten/', 'Daten & Quellen', ['/daten/', '/datenstand/', '/belege/', '/abdeckung/', '/abnahme/', '/pruefstand/', '/luecken/', '/datenluecken/', '/schnittstelle/', '/foundation/', '/audit/', '/begriffe/']]
   ];
   var ANNAHMEN_ATLAS = 'https://lendrot.github.io/atlaslendrot/';
   // Bereichsleiste: der längste passende Pfad gewinnt (Rohstoffseiten zeigen ihre eigenen Seiten), sonst die Leiste des Menüpunkts.
   var UNTER = {
-    '/atlas/': [['/atlas/', 'Gesamtglobus'], ['/minen/', 'Rohstoffwelt'], ['/indien/', 'Indien'], ['/deutschland/', 'Deutschland'], ['/karte/', '2D-Karte'], ['/minen/karte/', 'Minenkarte']],
-    '/themen/': [['/themen/', 'Alle Rohstoffe'], ['/kupfer/', 'Kupfer'], ['/lithium/', 'Lithium'], ['/gold/', 'Gold'], ['/graphit/', 'Graphit'], ['/weitere-rohstoffe/', 'Weitere Rohstoffe'], ['/abfall/', 'Abfall']],
+    '/themen/': [['/themen/', 'Alle Rohstoffe'], ['/minen/', 'Rohstoffwelt'], ['/kupfer/', 'Kupfer'], ['/lithium/', 'Lithium'], ['/gold/', 'Gold'], ['/graphit/', 'Graphit'], ['/weitere-rohstoffe/', 'Weitere Rohstoffe'], ['/verarbeitung/', 'Verarbeitung'], ['/produktion/', 'Produktion'], ['/minen/karte/', 'Minenkarte']],
     // Rohstoffe unter 5 freigegebenen Wegen (Audit 2026-11-14, Punkt 10); neuer_rohstoff.py --check prueft die Aufteilung.
     '/weitere-rohstoffe/': [['/weitere-rohstoffe/', 'Weitere Rohstoffe'], ['/uran/', 'Uran'], ['/seltene-erden/', 'Seltene Erden'], ['/wolfram/', 'Wolfram'], ['/antimon/', 'Antimon']],
-    '/kupfer/': [['/kupfer/', 'Kupferketten'], ['/kupfer/markt/', 'Kupfermarkt'], ['/kupfer/markt/bericht/', 'Kettenbericht'], ['/kupfer/routenbelege/', 'Routenbelege']],
+    '/kupfer/': [['/kupfer/', 'Kupferketten'], ['/kupfer/markt/', 'Kupfermarkt']],
     '/lithium/': [['/lithium/', 'Lithium-Standorte'], ['/lithium/markt/', 'Lithiummarkt']],
     '/gold/': [['/gold/', 'Gold-Standorte'], ['/gold/markt/', 'Goldmarkt']],
     '/uran/': [['/uran/', 'Uran-Standorte'], ['/uran/markt/', 'Uranmarkt']],
@@ -25,10 +29,11 @@
     '/graphit/': [['/graphit/', 'Graphit-Standorte'], ['/graphit/markt/', 'Graphitmarkt']],
     '/wolfram/': [['/wolfram/', 'Wolfram-Standorte'], ['/wolfram/markt/', 'Wolframmarkt']],
     '/antimon/': [['/antimon/', 'Antimon-Standorte'], ['/antimon/markt/', 'Antimonmarkt']],
+    '/analysen/': [['/analysen/', 'Risiken und Szenarien'], ['/kupferkette/', 'Kupfer'], ['/gold/kette/', 'Gold'], ['/lithium/kette/', 'Lithium'], ['/uran/kette/', 'Uran'], ['/seltene-erden/kette/', 'Seltene Erden'], ['/graphit/kette/', 'Graphit'], ['/wolfram/kette/', 'Wolfram'], ['/antimon/kette/', 'Antimon'], ['/logistik/', 'Logistik'], ['/kupfer/routenbelege/', 'Routenbelege'], ['/kupfer/markt/bericht/', 'Kettenbericht']],
     '/abfall/': [['/abfall/', 'Abfallanlagen Europa'], ['/anlagen/', 'EPA-Anlagen USA'], ['/quellen/', 'Abfallquellen'], ['/recherche/', 'Stoff- und Geldströme']],
-    '/unternehmen/': [['/unternehmen/', 'Übersicht'], ['/uebernahmen/', 'Übernahmen 2026'], ['/verbindungen/', 'Verbindungen zwischen Unternehmen']],
-    '/analysen/': [['/analysen/', 'Übersicht'], ['/luecken/', 'Datenlücken'], ['/datenluecken/', 'Standortregister (alt)']],
-    '/daten/': [['/daten/', 'Daten & Quellen'], ['/produktion/', 'Produktion'], ['/pruefstand/', 'Prüfstand'], ['/audit/', 'Archiv: Prüfbericht V28'], ['/foundation/', 'Methodik: Datenfundament'], ['/schnittstelle/', 'Schnittstelle'], ['/begriffe/', 'Begriffe']]
+    '/unternehmen/': [['/unternehmen/', 'Übersicht'], ['/unternehmen/akte/', 'Unternehmensakte'], ['/verbindungen/', 'Verbindungen'], ['/karte/', 'Firmensitze (2D-Karte)']],
+    '/uebernahmen/': [['/uebernahmen/', 'Übernahmen 2026'], ['/deutschland/', 'Deutschland']],
+    '/daten/': [['/daten/', 'Daten & Quellen'], ['/datenstand/', 'Datenstand'], ['/belege/', 'Belege'], ['/abdeckung/', 'Abdeckung'], ['/abnahme/', 'Abnahme'], ['/pruefstand/', 'Prüfstand'], ['/luecken/', 'Datenlücken'], ['/schnittstelle/', 'Schnittstelle'], ['/begriffe/', 'Begriffe'], ['/foundation/', 'Methodik'], ['/datenluecken/', 'Standortregister (alt)'], ['/audit/', 'Archiv: Prüfbericht V28']]
   };
   // Pfade, die zu einer Rohstoff-Leiste gehören, ohne mit ihr zu beginnen
   var UNTER_ZU = {'/anlagen/': '/abfall/', '/quellen/': '/abfall/', '/recherche/': '/abfall/'};
@@ -114,7 +119,7 @@
       var akt = el('div', {'class': 'ss-aktionen'});
       Array.prototype.forEach.call(alt.querySelectorAll('button[id],select[id],input[id]'), function (x) {
         // Der Quellen-Knopf der Ansicht heißt kurz „Quellen“, damit er nicht mit dem Menüpunkt verwechselt wird
-        Array.prototype.forEach.call(x.childNodes, function (t) { if (t.nodeType === 3 && /Daten & Quellen/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace('Daten & Quellen', 'Quellen'); });
+        var w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) if (/Daten & Quellen/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace('Daten & Quellen', 'Quellen');
         akt.appendChild(x);
       });
       if (akt.children.length) kopf.appendChild(akt);
@@ -140,7 +145,7 @@
     var form = el('form', {'class': 'ss-suche', role: 'search', action: AKTE, 'data-site-shell-suche': ''});
     form.innerHTML = '<button type="button" class="ss-suche-auf" aria-label="Firma suchen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>' +
       '<label class="ss-suche-feld"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>' +
-      '<span class="ss-weg">Firma suchen</span><input type="search" name="firma" placeholder="Firma suchen, z. B. Siemens" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ss-suche-liste"></label>' +
+      '<span class="ss-weg">Firma suchen</span><input type="search" name="firma" placeholder="Firma suchen" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ss-suche-liste"></label>' +
       '<div class="ss-suche-liste" id="ss-suche-liste" role="listbox" aria-label="Gefundene Unternehmen" hidden></div>';
     var auf = form.querySelector('.ss-suche-auf'), feld = form.querySelector('input'), liste = form.querySelector('.ss-suche-liste');
     var index = null, laedt = null, treffer = [], aktiv = -1, timer = null, gezeigt = '';
@@ -217,7 +222,7 @@
   function einbauen() {
     if (eingebaut) return true;
     var alt = altenKopfFinden();
-    var globus = !!document.querySelector('#app, .app .space, #globe');
+    var globus = !!document.querySelector('#app, .app .space, #globe, .wrap > #globus');
     if (!alt && globus && document.readyState !== 'complete') return false; // Globus-Seiten bauen ihren Kopf per Skript
     var kopf = kopfBauen(alt), unter = unterBauen();
     if (globus) document.body.setAttribute('data-ss-globus', '');

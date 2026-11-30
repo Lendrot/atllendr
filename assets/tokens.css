@@ -1,0 +1,112 @@
+/* Design-Tokens des Hauptatlas (Design-Audit 2026-11-27, Mangel M1; Palette Eddie 27.11.).
+   Eine Quelle für Farben, Schrift, Abstände, Radien, Schatten, Ebenen und Bewegung. Stylesheets nutzen var(--…) statt eigener Werte.
+   Eddie 27.11. 07:08: ALLES DUNKEL, auch die Bedienelemente (ersetzt "hell" vom 30.10.).
+   Stand: Dunkel ist Standard (Block :root:not([data-thema=hell]) unten). :root trägt die hellen Werte nur noch als Rückfall
+   für data-thema=hell. Alte Seiten-Stylesheets mit festen Farben werden über thema-dunkel.css umgestellt
+   (erzeugt von scripts/analysis/design/thema_dunkel.py; nie von Hand ändern).
+   Regeln: Kategoriefarben (fachlich) und Statusfarben (Beleglage, Zustand) nie vermischen. Farbe trägt nie allein:
+   jede Kategorie hat eine Form, jeder Status ein Linien- bzw. Rahmenmuster (siehe unten). */
+:root{
+  /* Oberfläche (hell) */
+  --flaeche:#f5f9fd;            /* Seitenhintergrund */
+  --oberflaeche:#fff;           /* Kästen, Kopfzeile, Karten */
+  --oberflaeche-2:#eef5fc;      /* abgesetzte Fläche, aktiver Unterpunkt */
+  --linie:#d8e5ef;              /* Rahmen, Trennlinien */
+  --linie-stark:#cfe0ec;
+  --text:#112a44;               /* Fließtext 13,8 : 1 auf --flaeche */
+  --text-leise:#51677f;         /* Nebentext 5,5 : 1 auf --flaeche */
+  --marke:#1378ba;              /* Logo-Akzent */
+  --interaktion:#0b5cab;        /* Links, aktive Knöpfe auf Hell (heute); Palette-Ziel hell: var(--primaer-hell) */
+  --fokus:#1260bf;              /* Fokusrahmen */
+
+  /* Kartenfläche (dunkel): Globus, Karten, Kettenansichten */
+  --karte-grund:#0c1420;
+  --karte-oberflaeche:#192536;  /* Kästen und Legenden auf der Karte */
+  --karte-text:#e6eef7;
+  --karte-text-leise:#9fb3c8;
+  --karte-linie:#2c3d52;
+  --karte-land:#1d2b3e;          /* Länderflächen auf 2D-Karten (Leaflet) */
+  --karte-grenze:#3a5068;
+
+  /* Palette (Eddie 27.11.): Stufe "karte" für dunklen Grund (≥ 4,9 : 1 auf --karte-grund),
+     Stufe "hell" für Text und Linien auf heller Oberfläche (≥ 4,6 : 1 auf --flaeche, gleicher Farbton, nur dunkler). */
+  --primaer:#38bdf8;      --primaer-hell:#0678ab;
+  --rohstoffe:#d69e55;    --rohstoffe-hell:#996625;
+  --unternehmen:#a78bfa;  --unternehmen-hell:#794ef7;
+  --abfall:#22c55e;       --abfall-hell:#16823e;
+  --logistik:#14b8a6;     --logistik-hell:#0e7e72;
+  --risiko:#f15959;       --risiko-hell:#e01313;   /* Karte: #EF4444 aufgehellt, weil 4,1 : 1 auf --karte-oberflaeche zu wenig ist */
+  /* Formen je Kategorie (Farbe nie allein): Rohstoffe ◆ Raute, Unternehmen ● Kreis, Abfall ▲ Dreieck, Logistik ■ Quadrat, Risiko ! Ring */
+
+  /* Status der Beleglage (nie als Kategoriefarbe benutzen) */
+  --status-fakt:#135b39;        --status-fakt-flaeche:#e7f7ee;        /* FACT / laut Quelle: durchgezogen */
+  --status-abgeleitet:#5b3d8f;  --status-abgeleitet-flaeche:#f1ebfa;  /* INFERENCE / ABGELEITET: strichpunktiert */
+  --status-annahme:#88520a;     --status-annahme-flaeche:#fff8e9;     /* ASSUMPTION: gestrichelt, gelb hinterlegt */
+  --status-unbekannt:#5b6774;   --status-unbekannt-flaeche:#eef1f4;   /* UNKNOWN: hohl, Fragezeichen */
+  --linie-fakt:solid; --linie-abgeleitet:dashed; --linie-annahme:dashed; --linie-unbekannt:dotted;
+
+  /* Zustände */
+  --zustand-hover:#0b5cab14;
+  --zustand-aktiv:#0b5cab24;
+  --zustand-deaktiviert:.45;
+
+  /* Schrift */
+  --schrift:'DM Sans',Arial,sans-serif;
+  --schrift-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --schrift-xs:12px;   /* Untergrenze für Text (Mangel M10) */
+  --schrift-s:13px;
+  --schrift-m:14px;
+  --schrift-l:16px;
+  --schrift-xl:19px;
+  --schrift-2xl:24px;
+  --schrift-3xl:32px;
+  --gewicht-normal:400;
+  --gewicht-halbfett:600;
+  --zeile:1.45;
+
+  /* Abstände (4er-Raster) */
+  --abstand-1:4px; --abstand-2:8px; --abstand-3:12px; --abstand-4:16px; --abstand-5:20px; --abstand-6:24px; --abstand-8:32px;
+
+  /* Radien, Schatten, Transparenz */
+  --radius-s:6px; --radius-m:8px; --radius-l:12px; --radius-rund:999px;
+  --schatten-1:0 3px 16px #2748690a;
+  --schatten-2:0 8px 28px #17456d22;
+  --deckkraft-karte:.92;          /* Kästen über der Karte */
+
+  /* Bewegung */
+  --dauer-kurz:120ms; --dauer-mittel:220ms; --dauer-lang:400ms;
+  --ease:cubic-bezier(.45,0,.55,1); --ease-out:cubic-bezier(.33,1,.68,1);
+
+  /* Ebenen (z-index): eine Leiter statt 37 Einzelwerte */
+  --ebene-karte:1; --ebene-karten-steuerung:10; --ebene-panel:100; --ebene-kopf:1000; --ebene-menue:1100; --ebene-dialog:2000; --ebene-hinweis:2100;
+
+  /* Breakpoints (nur Dokumentation; Media Queries können keine Variablen lesen): Handy ≤ 760 px, Tablet 761–1199 px, Desktop ≥ 1200 px */
+  --bp-handy:760px; --bp-desktop:1200px;
+}
+@media (prefers-reduced-motion:reduce){:root{--dauer-kurz:0ms;--dauer-mittel:0ms;--dauer-lang:0ms}}
+
+/* Ziel-Thema DUNKEL (Eddie 27.11.): gleiche Namen, dunkle Werte. Kontrast (WCAG): --text 15,8 : 1 auf --flaeche, 13,2 : 1 auf
+   --oberflaeche; --text-leise 8,6 bzw. 7,2 : 1; Interaktion #38BDF8 7,2 : 1 auf --oberflaeche; Kategoriefarben wie --primaer usw.
+   (Stufe "karte", ≥ 4,9 : 1). Statusfarben aus den vorhandenen dunklen Chips (atlas.css). */
+:root:not([data-thema=hell]){
+  color-scheme:dark;
+  --flaeche:#0c1420;
+  --oberflaeche:#192536;
+  --oberflaeche-2:#213049;
+  --linie:#2c3d52;
+  --linie-stark:#5f7590;        /* Rahmen von Eingabefeldern, ≥ 3 : 1 */
+  --text:#e6eef7;
+  --text-leise:#9fb3c8;
+  --marke:#38bdf8;
+  --interaktion:#38bdf8;
+  --fokus:#7dd3fc;
+  --primaer-hell:#38bdf8; --rohstoffe-hell:#d69e55; --unternehmen-hell:#a78bfa; --abfall-hell:#22c55e; --logistik-hell:#14b8a6; --risiko-hell:#f15959;
+  --status-fakt:#9ce2c1;        --status-fakt-flaeche:#10281f;
+  --status-abgeleitet:#d4baff;  --status-abgeleitet-flaeche:#241a35;
+  --status-annahme:#ffd38f;     --status-annahme-flaeche:#302414;
+  --status-unbekannt:#c3cad2;   --status-unbekannt-flaeche:#20262d;
+  --zustand-hover:#38bdf81a;
+  --zustand-aktiv:#38bdf833;
+  --schatten-1:0 3px 16px #00000040;
+  --schatten-2:0 8px 28px #00000059;
+}
