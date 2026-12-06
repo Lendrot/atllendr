@@ -2240,8 +2240,8 @@
       "2025-12-31"
      ],
      "evidenz": "FACT",
-     "freigabe": "KANDIDAT",
-     "freigabe_herkunft": "Gesamte Fracht der Lobito Atlantic Railway zum und vom Hafen Lobito 2025, alle Waren und Kunden; Untergrenze („more than“), keine Kupfermenge.",
+     "freigabe": "FREIGEGEBEN",
+     "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-06 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden) – Gesamte Fracht der Lobito Atlantic Railway zum und vom Hafen Lobito 2025, alle Waren und Kunden; Untergrenze („more than“), keine Kupfermenge.",
      "stand": "2026-02-19",
      "grund_unbekannt": null,
      "belege": [
@@ -2268,8 +2268,8 @@
       "2029-12-31"
      ],
      "evidenz": "FACT",
-     "freigabe": "KANDIDAT",
-     "freigabe_herkunft": "Reservierte Kapazität auf der Lobito-Bahn für Kamoa-Kakula laut Term Sheet vom Februar 2024; Vertragsrahmen, keine Ist-Menge. Ob der endgültige Vertrag diese Spanne übernommen hat, sagt die Quelle nicht.",
+     "freigabe": "FREIGEGEBEN",
+     "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-06 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden) – Reservierte Kapazität auf der Lobito-Bahn für Kamoa-Kakula laut Term Sheet vom Februar 2024; Vertragsrahmen, keine Ist-Menge. Ob der endgültige Vertrag diese Spanne übernommen hat, sagt die Quelle nicht.",
      "stand": "2025-01-08",
      "grund_unbekannt": null,
      "belege": [
