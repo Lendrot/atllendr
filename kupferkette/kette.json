@@ -1706,8 +1706,8 @@
       "2026-09-30"
      ],
      "evidenz": "FACT",
-     "freigabe": "KANDIDAT",
-     "freigabe_herkunft": "Anodenproduktion der Hütte Kamoa-Kakula Januar bis September 2026 (Ist-Wert der Quelle, nicht hochgerechnet).",
+     "freigabe": "FREIGEGEBEN",
+     "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-06 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden) – Anodenproduktion der Hütte Kamoa-Kakula Januar bis September 2026 (Ist-Wert der Quelle, nicht hochgerechnet).",
      "stand": "2026-11-03",
      "grund_unbekannt": null,
      "belege": [
@@ -2194,8 +2194,8 @@
       "2026-12-31"
      ],
      "evidenz": "FACT",
-     "freigabe": "KANDIDAT",
-     "freigabe_herkunft": "Erwartung von Kamoa-Kakula (18.02.2026) für den Anteil der Anoden, der über den Lobito-Korridor geht; kein gemessener Ist-Anteil. Zeitraum = ab Veröffentlichung, „for the foreseeable future“.",
+     "freigabe": "FREIGEGEBEN",
+     "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-06 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden) – Erwartung von Kamoa-Kakula (18.02.2026) für den Anteil der Anoden, der über den Lobito-Korridor geht; kein gemessener Ist-Anteil. Zeitraum = ab Veröffentlichung, „for the foreseeable future“.",
      "stand": "2026-02-18",
      "grund_unbekannt": null,
      "belege": [
@@ -12996,14 +12996,26 @@
         "M-S3-ANODEN_JAN_SEP"
        ],
        "formel": "20 % × 180.991 t = 36.198 t",
-       "freigabe": "KANDIDAT",
+       "freigabe": "FREIGEGEBEN",
        "hinweis": "Erwarteter Anteil (Quelle: „approximately“, Februar 2026) mal Ist-Produktion; kein gemessener Durchsatz über den Hafen.",
        "kapazitaet": "M-S5-VERTRAGSMENGE",
        "fracht": "M-S5-FRACHT_HAFEN"
       },
       "euro": {
-       "status": "UNBEKANNT",
-       "grund": "Wert = Tonnen × LME-Kasse ÷ EZB-Kurs ist eine Ableitung; erlaubt nur aus freigegebenen Eingängen (Regel ABGELEITET). Anteil und Anodenproduktion sind belegt, aber noch nicht zweitgeprüft (Kandidat). In „Mit Annahmen“ als markierte Rechnung."
+       "status": "ABGELEITET",
+       "wert": 435.7,
+       "einheit": "Mio. € (Metallwert)",
+       "zeitraum": [
+        "2026-01-01",
+        "2026-09-30"
+       ],
+       "rechnung": {
+        "formel": "36.198 t × 13.225,5 US$/t (LME Kupfer Kasse (Grade A), 2026-11-17) ÷ 1,0989 US$ je € (EZB-Referenzkurs, 2026-11-17) = 435,7 Mio. €",
+        "preis_usd_t": 13225.5,
+        "kurs_usd_je_eur": 1.0989,
+        "tonnen": 36198
+       },
+       "hinweis": "Ableitung (nie Fakt): beide Eingänge zweitgeprüft und freigegeben (Auto-Zweitprüfung, blindes Zweitmodell + Programm). Metallwert zur LME-Kasse, kein Lieferpreis; Anteil ist eine Erwartung der Quelle, kein gemessener Durchsatz."
       },
       "annahmen_mengen": [],
       "dauer": {
@@ -14197,13 +14209,13 @@
         "M-S3-ANODEN_JAN_SEP"
        ],
        "formel": "20 % × 180.991 t = 36.198 t",
-       "freigabe": "KANDIDAT",
+       "freigabe": "FREIGEGEBEN",
        "hinweis": "Erwarteter Anteil (Quelle: „approximately“, Februar 2026) mal Ist-Produktion; kein gemessener Durchsatz über den Hafen.",
        "kapazitaet": "M-S5-VERTRAGSMENGE",
        "fracht": "M-S5-FRACHT_HAFEN"
       },
       "euro": {
-       "status": "RECHNUNG",
+       "status": "ABGELEITET",
        "wert": 435.7,
        "einheit": "Mio. € (Metallwert)",
        "zeitraum": [
@@ -14216,7 +14228,7 @@
         "kurs_usd_je_eur": 1.0989,
         "tonnen": 36198
        },
-       "hinweis": "Nur Ansicht „Mit Annahmen“: Rechnung aus nicht freigegebenen Eingängen; Metallwert zur LME-Kasse, kein Lieferpreis."
+       "hinweis": "Ableitung (nie Fakt): beide Eingänge zweitgeprüft und freigegeben (Auto-Zweitprüfung, blindes Zweitmodell + Programm). Metallwert zur LME-Kasse, kein Lieferpreis; Anteil ist eine Erwartung der Quelle, kein gemessener Durchsatz."
       },
       "annahmen_mengen": [
        {
@@ -14329,7 +14341,7 @@
     "ANNAHME": 0
    },
    "tonnen": "RECHNUNG",
-   "euro": "UNBEKANNT",
+   "euro": "ABGELEITET",
    "dauer": "UNBEKANNT"
   }
  }
