@@ -239,9 +239,12 @@ function seiteEins(daten, opt, qv, S) {
   // Kompakt (Mindestschrift 8 pt): je Glied Menge, direkte Eigentümer mit Anteil, Risiko-Ebene als Kürzel L/S/N/K und die
   // Einzelrisiken mit Namen; Zitate und Details stehen in der Quellenliste bzw. auf /kupferkette/.
   const an = opt.ansicht === 'annahmen', zeigen = o => an || o.ebene !== 'ANNAHME', ek = daten.eigentumskette;
+  // Mengen des Knoten-Ausfalls (Anteil über den Hafen, Anodenproduktion, Bahnkapazität, Fracht) stehen nur auf /kupferkette/?knoten=…,
+  // nicht in der Glieder-Tabelle (Seite 1 hat keinen Platz; sie beantworten die Knotenfrage, nicht die Kette).
+  const nurKnoten = new Set((daten.knoten_ausfall?.knoten || []).flatMap(k => { const t = k.ansichten.belegt.tonnen; return [...(t.eingaben || []), t.kapazitaet, t.fracht]; }));
   const zeilen = daten.standorte.map(s => {
     const glied = [B(`${nrPdf(daten, s)}. ${s.kurz}`), s.land ? T(`(${s.land})`, 'n', F.muted) : null];
-    const mengen = s.mengen.filter(zeigen).filter(m => m.groesse !== 'BETREIBER');
+    const mengen = s.mengen.filter(zeigen).filter(m => m.groesse !== 'BETREIBER' && !nurKnoten.has(m.id));
     const menge = mengen.length ? mengen.flatMap((m, i) => [i ? NL : null, T(`${MENGE_KURZ[m.groesse] || m.groesse_text}:`), m.wert === null ? null : B(wert(m)),
       m.zeitraum ? T(`(${jahr(m)})`, 'n', F.muted) : null, M(stand(m)), m.ebene === 'ANNAHME' ? qv.ref([m.annahme.quelle]) : qv.belege(m.belege)]) : [M('U')];
     const g = ek?.glieder[s.id];

@@ -540,6 +540,7 @@ html:root{color:#b4d3e8;background:var(--flaeche)}
 :root .chip.a{background:var(--oberflaeche-2);color:var(--text)}
 :root blockquote.annahme{background:var(--oberflaeche-2)}
 :root .schalter{color:#e78888;background:var(--oberflaeche)}
+:root details.kn-beleg>summary{color:#88bfe7}
 :root .lage{background:#3b1a16}
 :root .chip.r{background:var(--oberflaeche-2);color:#8f99e0}
 :root .marke.alt[aria-pressed=true]{background:#16373b;color:#a5f2ff}

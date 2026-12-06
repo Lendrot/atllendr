@@ -324,7 +324,7 @@ function baueGlobus(daten, waehle) {
   }
   status.alt_knoten = altMarken.length; status.alt_boegen = altBoegen.length;
   const altFuer = auswahl => !auswahl ? [] : auswahl.typ === 'alternative' ? [auswahl.id]
-    : ['standort', 'ausfall'].includes(auswahl.typ) ? (daten.standorte.find(s => s.id === auswahl.id)?.alternativen || []) : [];
+    : ['standort', 'ausfall', 'knoten'].includes(auswahl.typ) ? (daten.standorte.find(s => s.id === auswahl.id)?.alternativen || []) : [];
 
   // Bogen antippen -> Verbindung waehlen
   const ray = new THREE.Raycaster();
@@ -449,7 +449,8 @@ function baueGlobus(daten, waehle) {
     },
     hebe(auswahl) {
       aktuelleAuswahl = auswahl;
-      const aus = auswahl?.typ === 'ausfall' ? ausfallAnsicht(daten, auswahl.id) : null;
+      const kn = auswahl?.typ === 'knoten' ? knotenAnsicht(daten, auswahl.id) : null;
+      const aus = auswahl?.typ === 'ausfall' ? ausfallAnsicht(daten, auswahl.id) : kn ? {betroffene_wege: kn.wege} : null;
       status.rot = [];
       for (const g of boegen) {
         g.visible = zeigen(g.userData);
@@ -468,9 +469,10 @@ function baueGlobus(daten, waehle) {
         if (sc.gruppe.visible) status.schilder.push({id: v.id, text: t.text, art: t.art});
       }
       for (const m of marken) {
-        m.el.setAttribute('aria-pressed', String((['standort', 'ausfall'].includes(auswahl?.typ) && m.el.dataset.standort === auswahl.id)
+        m.el.setAttribute('aria-pressed', String((['standort', 'ausfall', 'knoten'].includes(auswahl?.typ) && m.el.dataset.standort === auswahl.id)
           || (auswahl?.typ === 'risiko' && m.el.dataset.standort === auswahl.id.split(':')[0])));
-        m.el.classList.toggle('aus', auswahl?.typ === 'ausfall' && m.el.dataset.standort === auswahl.id);
+        m.el.classList.toggle('aus', ['ausfall', 'knoten'].includes(auswahl?.typ) && m.el.dataset.standort === auswahl.id);
+        m.el.classList.toggle('haengt', !!kn && kn.standorte.includes(m.el.dataset.standort));
       }
       status.alt_sichtbar = altFuer(auswahl);
       const glied = auswahl?.typ === 'alternative' ? null : auswahl?.id;
@@ -490,9 +492,82 @@ function baueGlobus(daten, waehle) {
   };
 }
 // --- Ausfall-Simulation ----------------------------------------------------------------------------------------------
-const STATUS_TEXT = {BELEGT: ['belegt', 'f'], RECHNUNG: ['Rechnung aus belegten Werten', 'r'], ANNAHME: ['Annahme', 'a'], UNBEKANNT: ['unbekannt', 'u']};
+const STATUS_TEXT = {BELEGT: ['belegt', 'f'], RECHNUNG: ['Rechnung aus belegten Werten', 'r'], ANNAHME: ['Annahme', 'a'], UNBEKANNT: ['unbekannt', 'u'],
+  ABGELEITET: ['abgeleitet', 'r'], KANDIDAT: ['Kandidat', 'k']};
 const statusChip = st => `<span class="chip ${STATUS_TEXT[st][1]}" data-status="${esc(st)}">${esc(STATUS_TEXT[st][0])}</span>`;
 function ausfallAnsicht(daten, id) { return daten.ausfall.glieder.find(g => g.standort === id).ansichten[status.ansicht]; }
+// --- Knoten-Ausfall: "Ausfall simulieren" am Hafen, wer hängt an diesem Knoten? (Eddie 2026-12-06) ---------------------------
+// Alles steht fertig in kette.json (knoten_ausfall, gerechnet von scripts/analysis/kupferkette/knoten.py); die Seite zeigt nur an.
+function knotenAnsicht(daten, id) { return daten.knoten_ausfall?.knoten.find(k => k.standort === id)?.ansichten[status.ansicht] || null; }
+function knotenKnopf(k, gross = true) {
+  return `<button type="button" class="schalter kn${gross ? '' : ' klein'}" data-knoten="${esc(k.standort)}" aria-pressed="false">Ausfall simulieren: ${esc(k.kurz)}</button>`;
+}
+function knotenPanel(daten) {
+  const KA = daten.knoten_ausfall; if (!KA) { $('knoten').hidden = true; return; }
+  $('knoten-knoepfe').innerHTML = KA.knoten.map(k => knotenKnopf(k)).join('');
+  const m = KA.messung, z = m.zaehler;
+  $('knoten-mess').innerHTML = `${esc(KA.knoten[0].kurz)}: <b>${m.beteiligte} Beteiligte</b> (${z.BELEGT} belegt, ${z.ABGELEITET} abgeleitet, ${z.KANDIDAT} Kandidat) · ${m.eigentuemer} Eigentümer bis oben · Tonnen ${esc(STATUS_TEXT[m.tonnen][0])} · Euro ${esc(STATUS_TEXT[m.euro][0])} · Dauer ${esc(STATUS_TEXT[m.dauer][0])}`;
+}
+function knotenHtml(daten, id) {
+  const KA = daten.knoten_ausfall, K = KA.knoten.find(k => k.standort === id), a = K.ansichten[status.ansicht], Q = daten.quellen;
+  const S = Object.fromEntries(daten.standorte.map(s => [s.id, s])), V = Object.fromEntries(daten.verbindungen.map(v => [v.id, v]));
+  const M = Object.fromEntries(daten.standorte.flatMap(s => s.mengen.map(m => [m.id, m])));
+  const D = Object.fromEntries(K.durchlauf.map(d => [d.id, d])), AN = Object.fromEntries(K.angaben.map(x => [x.id, x]));
+  const ALT = Object.fromEntries((daten.alternativen || []).map(x => [x.id, x]));
+  const weg = w => w.map(v => `${esc(v)}${V[v].ebene === 'ANNAHME' ? ' <i class="am">(Annahme)</i>' : ''}`).join(' + ');
+  const prozent = x => x == null ? 'Anteil unbekannt' : `${zahl(x)} %`;
+  const eigner = b => b.eigentuemer.length ? `<div class="kn-eigner"><small>Eigentümer${b.gesellschaft ? ` von ${esc(b.gesellschaft)}` : ''}:</small> `
+      + b.eigentuemer.filter(x => x.tiefe <= 2 || x.letzter).map(x => `${esc(x.name)} <small>(${x.effektiv != null ? zahl(x.effektiv) + ' % durchgerechnet' : x.text ? esc(x.text) : prozent(x.anteil)}${x.freigabe === 'FREIGEGEBEN' ? '' : ', Kandidat'})</small>`).join(' · ') + '</div>'
+    : `<div class="ub"><b>Eigentümer:</b> <span class="unbekannt">unbekannt</span> ${esc(b.eigentuemer_grund || '')}</div>`;
+  const zeile = b => {
+    const belege = b.typ === 'firma' ? (b.belege || []) : [];
+    const ueber = b.ueber.map(i => D[i]).map(d => `<div class="hinweis">${esc(d.lesart)}</div>${belegeHtml(d.belege, Q)}`).join('');
+    return `<li data-beteiligter="${esc(b.id)}" data-status="${esc(b.status)}">`
+      + (b.typ === 'standort' ? `<button type="button" class="link" data-glied="${esc(b.id)}">${esc(b.kurz)}</button>` : `<b>${esc(b.name)}</b>`)
+      + (b.land ? ` <small>(${esc(LAND[b.land] || b.land)})</small>` : '') + ` ${statusChip(b.status)}`
+      + `<br><small>${esc(b.rolle_text)}${b.wege.length ? ' · Weg: ' + b.wege.map(weg).join(' oder ') : ''}</small>`
+      + eigner(b)
+      + (ueber || belege.length ? `<details class="kn-beleg"><summary>Beleg</summary>${ueber}${belegeHtml(belege, Q)}</details>` : '') + '</li>';
+  };
+  const gruppen = KA.rollen.map(r => [r, a.beteiligte.filter(b => b.rolle === r.id)]).filter(([, l]) => l.length)
+    .map(([r, l]) => `<h3 class="kn-gruppe">${esc(GRUPPE_TEXT[r.id] || r.text)} (${l.length})</h3><ul class="kn-liste">${l.map(zeile).join('')}</ul>`).join('');
+  const letzte = a.eigentuemer.filter(e => e.letzter);
+  const nameVon = i => S[i]?.kurz || a.beteiligte.find(b => b.id === i)?.name || i;
+  const eignerListe = `<ul class="kn-liste" data-eigentuemer>${letzte.map(e => `<li data-eigner="${esc(e.knoten)}"><b>${esc(e.name)}</b> ${statusChip(e.status)}<br><small>über `
+    + e.ueber.map(u => `${esc(nameVon(u.beteiligter))}${u.effektiv != null ? ` (${zahl(u.effektiv)} %)` : ''}`).join(', ') + '</small></li>').join('')}</ul>`
+    + `<p class="hinweis">${letzte.length} letzte Eigentümer bzw. oberste Gesellschaften; dazwischen ${a.eigentuemer.length - letzte.length} Zwischengesellschaften (je Beteiligtem oben).</p>`;
+  const folge = (titel, st, inhalt) => `<div class="folge" data-folge="${esc(titel)}"><h3>${esc(titel)} ${statusChip(st)}</h3>${inhalt}</div>`;
+  const t = a.tonnen, e = a.euro;
+  const tonnen = t.status === 'UNBEKANNT' ? `<span class="unbekannt">unbekannt</span>. ${esc(t.grund)}`
+    : `<b>rund ${zahl(t.wert)} ${esc(t.einheit)}</b> <small>(${esc(zeitraum({zeitraum: t.zeitraum}))})</small> ${statusChip(t.freigabe === 'FREIGEGEBEN' ? 'ABGELEITET' : 'KANDIDAT')}`
+      + `<div class="rechnung" data-rechnung>Rechnung: ${esc(t.formel)}</div><div class="hinweis">${esc(t.hinweis)}</div>`
+      + `<details class="kn-beleg"><summary>Eingänge der Rechnung und weitere Mengen am Hafen</summary>${[...t.eingaben, t.kapazitaet, t.fracht].filter(Boolean).map(i => mengeHtml(M[i], Q, daten)).join('')}</details>`;
+  let euro = e.status === 'UNBEKANNT' ? `<b>Belegt:</b> <span class="unbekannt">unbekannt</span>. ${esc(e.grund)}`
+    : `<b>rund ${zahl(e.wert)} ${esc(e.einheit)}</b> ${e.status === 'RECHNUNG' ? '<span class="chip a">nur „Mit Annahmen“</span>' : ''}<div class="rechnung" data-rechnung>${esc(e.rechnung.formel)}</div>${e.hinweis ? `<div class="hinweis">${esc(e.hinweis)}</div>` : ''}`;
+  euro += a.annahmen_mengen.map(x => `<div class="annahme-box" data-annahme-knoten="${esc(x.verbindung)}"><b>Annahme ${esc(x.verbindung)}</b> ${esc(S[x.von].kurz)} → ${esc(S[x.nach].kurz)}: ${zahl(x.wert)} ${esc(x.einheit)} `
+    + `<span class="chip a">Annahme · ${esc(x.annahme.id)} · Konfidenz ${konf(x.annahme.konfidenz)}</span><div class="hinweis">${esc(x.annahme.begruendung)} · nicht belegt, nicht freigegeben</div></div>`).join('');
+  const angabe = i => { const x = AN[i]; return `<div data-angabe="${esc(i)}"><b>${esc(x.text)}</b> ${statusChip('BELEGT')}${belegeHtml(x.belege, Q)}</div>`; };
+  const dauer = `<b>Hafen selbst:</b> <span class="unbekannt">unbekannt</span>. ${esc(a.dauer.grund)}` + (a.dauer.referenz.length ? `<p style="margin:6px 0 2px">Belegter Vergleichsfall:</p>${a.dauer.referenz.map(angabe).join('')}` : '');
+  const ausweich = (a.ausweich.alternativen.length ? `<p style="margin:2px 0">${a.ausweich.alternativen.length} andere Exporthäfen mit belegtem Bezug (türkis auf dem Globus):</p><ul>`
+      + a.ausweich.alternativen.map(i => ALT[i]).map(x => `<li><button type="button" class="link" data-alternative="${esc(x.id)}">${esc(x.kurz)}</button> <small>${kapazitaetKurz(x)}</small></li>`).join('') + '</ul>'
+    : '<p class="hinweis">Keine Ausweichwege erfasst.</p>') + a.ausweich.umweg.map(angabe).join('');
+  const hafen = a.eigentuemer_knoten.status === 'UNBEKANNT' ? `<div class="ub" data-unbekannt><b>Eigentümer des Hafens:</b> <span class="unbekannt">unbekannt</span><br>${esc(a.eigentuemer_knoten.grund)}</div>` : '';
+  const kunde = a.kunde ? `<p class="hinweis" data-kunde><b>Für ${esc(S[a.kunde.standort].kurz)}:</b> ${esc(a.kunde.lage)}</p>` : '';
+  return `<h2>Ausfall simulieren: ${esc(K.name)}</h2><p class="eyebrow">Wer hängt an diesem Knoten? · Ansicht ${status.ansicht === 'annahmen' ? 'Mit Annahmen' : 'Belegt'} · Schlussfolgerung, kein Fakt</p>`
+    + `<div class="lage" data-lage><b>${esc(K.frage)}</b><br>${esc(a.lage)}</div>${kunde}`
+    + `<p class="hinweis">Rot auf dem Globus: Wege über ${esc(K.kurz)}; rot umrandet: Beteiligte. Status: belegt = Verbindung zum Hafen oder Zitat nennt den Hafen; abgeleitet = über freigegebene Verbindungen dahinter; Kandidat = über eine noch nicht freigegebene Verbindung.</p>`
+    + gruppen + hafen
+    + `<h3 class="kn-gruppe">Eigentümer bis oben (${letzte.length})</h3>${eignerListe}`
+    + `<div class="folgen">`
+    + folge(`Tonnen über ${K.kurz}`, t.status, tonnen)
+    + folge('Wert in Euro', e.status, euro)
+    + folge('Dauer eines Ausfalls', a.dauer.status, dauer)
+    + folge('Ausweichwege', a.ausweich.alternativen.length ? 'BELEGT' : 'UNBEKANNT', ausweich)
+    + `</div><p class="hinweis">${KA.regeln.map(esc).join(' ')}</p>`;
+}
+const GRUPPE_TEXT = {LIEFERANT: 'Liefern über den Hafen', HAENDLER: 'Händler', ABNEHMER: 'Abnehmer hinter dem Hafen', VORSTUFE: 'Vorstufen (Mine, Aufbereitung)',
+                     ABNEHMER_MITTELBAR: 'Abnehmer der Abnehmer', BETREIBER: 'Betreiber des Hafens'};
+
 function ausfallKnoepfe(daten) {
   const S = Object.fromEntries(daten.standorte.map(s => [s.id, s])), m = daten.ausfall.messung;
   $('ausfall-text').textContent = daten.ausfall.frage + ' Ergebnisse gerechnet aus der Datenbank; Unbekanntes bleibt unbekannt.';
@@ -694,6 +769,7 @@ function panel(daten) {
   $('alternativen-mess').innerHTML = `${am.ausweichquellen} Ausweichquellen · Glieder mit mindestens 2: <b>${am.glieder_mit_mind_2} von ${daten.ausfall.messung.glieder}</b> · Kapazität belegt bei ${am.kapazitaet_belegt}`
     + (an ? ` · <span class="am">nur als Annahme bei ${am.kapazitaet_nur_annahme}</span>` : ` · unbekannt bei ${am.ausweichquellen - am.kapazitaet_belegt}`);
   ausfallKnoepfe(daten);
+  knotenPanel(daten);
   risikoPanel(daten);
   $('wert').innerHTML = wertPanel(daten);
   $('liste').innerHTML = daten.verbindungen.filter(zeigen).map(v => {
@@ -710,10 +786,12 @@ function detail(daten, auswahl) {
   for (const b of document.querySelectorAll('[data-verbindung]')) b.setAttribute('aria-pressed', String(auswahl?.typ === 'verbindung' && b.dataset.verbindung === auswahl.id));
   for (const b of document.querySelectorAll('[data-glied]')) b.setAttribute('aria-pressed', String(auswahl?.typ === 'standort' && b.dataset.glied === auswahl.id));
   for (const b of document.querySelectorAll('[data-ausfall]')) b.setAttribute('aria-pressed', String(auswahl?.typ === 'ausfall' && b.dataset.ausfall === auswahl.id));
+  for (const b of document.querySelectorAll('#knoten-knoepfe [data-knoten]')) b.setAttribute('aria-pressed', String(auswahl?.typ === 'knoten' && b.dataset.knoten === auswahl.id));
   for (const b of document.querySelectorAll('#alternativen [data-alternative]')) b.setAttribute('aria-pressed', String(auswahl?.typ === 'alternative' && b.dataset.alternative === auswahl.id));
   for (const b of document.querySelectorAll('[data-risiko-feld]')) b.setAttribute('aria-pressed', String(auswahl?.typ === 'risiko' && b.dataset.risikoFeld === auswahl.id));
   if (!auswahl) { $('detail').innerHTML = '<p class="hinweis">Verbindung in der Liste, Bogen oder Ort auf dem Globus antippen: Quelle und Zitat erscheinen hier.</p>'; return; }
   if (auswahl.typ === 'ausfall') { $('detail').innerHTML = ausfallHtml(daten, auswahl.id); return; }
+  if (auswahl.typ === 'knoten') { $('detail').innerHTML = knotenHtml(daten, auswahl.id); return; }
   if (auswahl.typ === 'alternative') { $('detail').innerHTML = alternativeDetail(daten, auswahl.id); return; }
   if (auswahl.typ === 'risiko') { const [sid, kat] = auswahl.id.split(':'); $('detail').innerHTML = risikoFeldHtml(daten, sid, kat); return; }
   if (auswahl.typ === 'verbindung') {
@@ -734,7 +812,8 @@ function detail(daten, auswahl) {
     const s = S[auswahl.id];
     const ort = s.ort.lat === null ? '<span class="unbekannt">unbekannt</span>' : `${zahl(s.ort.lat)}, ${zahl(s.ort.lon)} (${esc(s.ort.genauigkeit)}, ${esc(FREIGABE_TEXT[s.ort.freigabe])})`;
     const mengen = s.mengen.filter(zeigen);
-    $('detail').innerHTML = `<h2>${esc(s.name)}</h2><dl><dt>Rolle</dt><dd>${esc(nr(s))}. ${esc(s.rolle)}</dd><dt>Land</dt><dd>${s.land ? esc(s.land) : '<span class="unbekannt">unbekannt</span>'}</dd>`
+    const kk = daten.knoten_ausfall?.knoten.find(k => k.standort === s.id);
+    $('detail').innerHTML = `<h2>${esc(s.name)}</h2>${kk ? knotenKnopf(kk, false) : ''}<dl><dt>Rolle</dt><dd>${esc(nr(s))}. ${esc(s.rolle)}</dd><dt>Land</dt><dd>${s.land ? esc(s.land) : '<span class="unbekannt">unbekannt</span>'}</dd>`
       + `<dt>Unternehmen</dt><dd>${s.firma ? esc(s.firma) : '<span class="unbekannt">unbekannt</span>'}${s.betreiber_einschraenkung ? ` <small>(${esc(s.betreiber_einschraenkung)})</small>` : ''}</dd>`
       + `<dt>Ort</dt><dd>${ort}</dd></dl>` + gliedAnnahmenHtml(s, Q)
       + (mengen.length ? mengen.map(m => mengeHtml(m, Q, daten)).join('') : '<div class="ub" data-unbekannt><b>Menge:</b> <span class="unbekannt">unbekannt</span><br>Für diesen Standort nennt keine gelesene Quelle eine Menge.</div>')
@@ -785,8 +864,8 @@ async function start() {
   const waehle = a => {
     if (a?.typ === 'verbindung' && !zeigen(daten.verbindungen.find(v => v.id === a.id))) a = null;
     status.auswahl = a; detail(daten, a); globus?.hebe(a);
-    const url = new URL(location.href); url.searchParams.delete('w'); url.searchParams.delete('ausfall');
-    if (a) url.searchParams.set(a.typ === 'ausfall' ? 'ausfall' : 'w', a.id);
+    const url = new URL(location.href); url.searchParams.delete('w'); url.searchParams.delete('ausfall'); url.searchParams.delete('knoten');
+    if (a) url.searchParams.set(a.typ === 'ausfall' ? 'ausfall' : a.typ === 'knoten' ? 'knoten' : 'w', a.id);
     if (status.ansicht === 'annahmen') url.searchParams.set('ansicht', 'annahmen'); else url.searchParams.delete('ansicht');
     if (status.risiko) url.searchParams.set('risiko', status.risikoKat); else url.searchParams.delete('risiko');
     history.replaceState(null, '', url);
@@ -814,15 +893,21 @@ async function start() {
   $('glieder').addEventListener('click', e => { const b = e.target.closest('[data-glied]'); if (b) waehle({typ: 'standort', id: b.dataset.glied}); });
   $('liste').addEventListener('click', e => { const b = e.target.closest('[data-verbindung]'); if (b) waehle({typ: 'verbindung', id: b.dataset.verbindung}); });
   $('panel').addEventListener('click', e => { const b = e.target.closest('[data-alternative]'); if (b) waehle({typ: 'alternative', id: b.dataset.alternative}); });
+  $('panel').addEventListener('click', e => {   // Knopf "Ausfall simulieren" (Kasten oben und im Detail des Hafens); Beteiligte im Ergebnis öffnen ihr Glied
+    const k = e.target.closest('[data-knoten]');
+    if (k) { waehle(status.auswahl?.typ === 'knoten' && status.auswahl.id === k.dataset.knoten && k.closest('#knoten-knoepfe') ? null : {typ: 'knoten', id: k.dataset.knoten}); $('detail').scrollIntoView({block: 'start'}); return; }
+    const g = e.target.closest('[data-beteiligter] [data-glied]'); if (g) { e.stopPropagation(); waehle({typ: 'standort', id: g.dataset.glied}); }
+  }, true);
   ausdruck(daten);
   $('legende-knopf')?.addEventListener('click', () => {
     const auf = $('globus').classList.toggle('legende-offen'); $('legende-knopf').setAttribute('aria-expanded', String(auf));
   });
   try { globus = baueGlobus(daten, waehle); installRuhe(globus.engine, {offen: () => !!status.auswahl}); } catch (e) { $('globus').insertAdjacentHTML('beforeend', `<p class="fehler">3D-Ansicht nicht verfügbar: ${esc(e.message)}</p>`); }
-  const w = par.get('w'), af = par.get('ausfall'), rk = par.get('risiko');
+  const w = par.get('w'), af = par.get('ausfall'), rk = par.get('risiko'), kn = par.get('knoten');
   if (rk && daten.risikoebene) risikoAn(true, rk === 'ALLE' || daten.risikoebene.kategorien.some(k => k.id === rk) ? rk : 'ALLE');
   const rf = w && w.includes(':') && daten.risikoebene ? w.split(':') : null;
-  if (af && daten.ausfall.glieder.some(g => g.standort === af)) { status.ausfallModus = true; $('ausfall-an').setAttribute('aria-pressed', 'true'); waehle({typ: 'ausfall', id: af}); }
+  if (kn && daten.knoten_ausfall?.knoten.some(k => k.standort === kn)) waehle({typ: 'knoten', id: kn});
+  else if (af && daten.ausfall.glieder.some(g => g.standort === af)) { status.ausfallModus = true; $('ausfall-an').setAttribute('aria-pressed', 'true'); waehle({typ: 'ausfall', id: af}); }
   else if (rf && daten.standorte.some(s => s.id === rf[0]) && daten.risikoebene.kategorien.some(k => k.id === rf[1])) waehle({typ: 'risiko', id: w});
   else waehle(w && daten.verbindungen.some(v => v.id === w) ? {typ: 'verbindung', id: w} : w && daten.standorte.some(s => s.id === w) ? {typ: 'standort', id: w}
     : w && (daten.alternativen || []).some(a => a.id === w) ? {typ: 'alternative', id: w} : null);

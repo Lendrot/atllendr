@@ -33,7 +33,7 @@
   "verbindungen_freigegeben": 7,
   "verbindungen_kandidat": 1,
   "verbindungen_fact": 8,
-  "mengen_belegt": 9,
+  "mengen_belegt": 13,
   "mengen_unbekannt": 16,
   "verbindungen_mit_liefermenge": 1,
   "annahmen_verbindungen": 2,
@@ -42,8 +42,8 @@
   "eigentum_angaben": 11,
   "eigentum_freigegeben": 5,
   "risiko_angaben": 9,
-  "quellen": 87,
-  "belege": 173,
+  "quellen": 89,
+  "belege": 183,
   "alternativen": 15,
   "alternativen_kapazitaet_belegt": 11,
   "annahmen_alternativen_durchsatz": 6,
@@ -209,6 +209,17 @@
    "textkopie": null,
    "textkopie_sha256": null
   },
+  "kb:ivn_production2024": {
+   "quelle_id": "kb:ivn_production2024",
+   "herausgeber": "Ivanhoe Mines",
+   "titel": "production2024",
+   "url": "https://www.ivanhoemines.com/news-stories/news-release/ivanhoe-mines-provides-2024-production-results-2025-production-guidance/",
+   "art": "COMPANY_PRIMARY",
+   "veroeffentlicht": "2025-01-08",
+   "abgerufen": "2026-10-07",
+   "textkopie": null,
+   "textkopie_sha256": null
+  },
   "kb:ivn_q12026": {
    "quelle_id": "kb:ivn_q12026",
    "herausgeber": "Ivanhoe Mines",
@@ -216,6 +227,17 @@
    "url": "https://www.ivanhoemines.com/news-stories/news-release/ivanhoe-mines-issues-2026-first-quarter-financial-results-overview-of-operations-and-exploration-activities/",
    "art": "COMPANY_PRIMARY",
    "veroeffentlicht": "2026-05-06",
+   "abgerufen": "2026-10-07",
+   "textkopie": null,
+   "textkopie_sha256": null
+  },
+  "kb:lar_restart2026": {
+   "quelle_id": "kb:lar_restart2026",
+   "herausgeber": "Lobito Atlantic Railway",
+   "titel": "lar-restart2026",
+   "url": "https://www.lobitoatlantic.com/news-resources/news/lobito-atlantic-railway-resumes-freight-traffic-on-the-lobito-corridor-with-first-copper-train-from-the-drc/",
+   "art": "COMPANY_PRIMARY",
+   "veroeffentlicht": "2026-06-15",
    "abgerufen": "2026-10-07",
    "textkopie": null,
    "textkopie_sha256": null
@@ -1670,6 +1692,40 @@
    },
    "mengen": [
     {
+     "id": "M-S3-ANODEN_JAN_SEP",
+     "groesse": "ANODEN_JAN_SEP",
+     "groesse_text": "Anodenproduktion Januar bis September",
+     "ebene": "BELEGT",
+     "annahme": null,
+     "wert": 180991.0,
+     "wert_von": null,
+     "wert_bis": null,
+     "einheit": "t Kupfer in Anoden",
+     "zeitraum": [
+      "2026-01-01",
+      "2026-09-30"
+     ],
+     "evidenz": "FACT",
+     "freigabe": "KANDIDAT",
+     "freigabe_herkunft": "Anodenproduktion der Hütte Kamoa-Kakula Januar bis September 2026 (Ist-Wert der Quelle, nicht hochgerechnet).",
+     "stand": "2026-11-03",
+     "grund_unbekannt": null,
+     "belege": [
+      {
+       "rolle": "hauptbeleg",
+       "zitat": "Year-to-date, Kamoa-Kakula has produced 212,146 tonnes of contained copper",
+       "fundstelle": "Absatz \"Copper production at Kamoa-Kakula totalled ...\" (Jahr bis Ende Q3 2026)",
+       "quelle": "kk-ivanhoe-q3-2026"
+      },
+      {
+       "rolle": "zusatzbeleg",
+       "zitat": "including 180,991 tonnes of copper in anode produced by the Kamoa-Kakula smelter",
+       "fundstelle": "Absatz \"Copper production at Kamoa-Kakula totalled ...\" (Jahr bis Ende Q3 2026)",
+       "quelle": "kk-ivanhoe-q3-2026"
+      }
+     ]
+    },
+    {
      "id": "M-S3-NENNKAPAZITAET",
      "groesse": "NENNKAPAZITAET",
      "groesse_text": "Nennkapazitaet der Huette",
@@ -2124,6 +2180,34 @@
    },
    "mengen": [
     {
+     "id": "M-S5-ANODENANTEIL",
+     "groesse": "ANODENANTEIL",
+     "groesse_text": "Anteil der Anoden über diesen Hafen (Erwartung)",
+     "ebene": "BELEGT",
+     "annahme": null,
+     "wert": 20.0,
+     "wert_von": null,
+     "wert_bis": null,
+     "einheit": "% der Anodenproduktion der Hütte (Erwartung, „approximately“)",
+     "zeitraum": [
+      "2026-02-18",
+      "2026-12-31"
+     ],
+     "evidenz": "FACT",
+     "freigabe": "KANDIDAT",
+     "freigabe_herkunft": "Erwartung von Kamoa-Kakula (18.02.2026) für den Anteil der Anoden, der über den Lobito-Korridor geht; kein gemessener Ist-Anteil. Zeitraum = ab Veröffentlichung, „for the foreseeable future“.",
+     "stand": "2026-02-18",
+     "grund_unbekannt": null,
+     "belege": [
+      {
+       "rolle": "hauptbeleg",
+       "zitat": "Kamoa-Kakula expects that for the foreseeable future, approximately 20% of anode production from the Kamoa-Kakula smelter will be shipped along the Lobito Railway Corridor.",
+       "fundstelle": "fy2025.txt",
+       "quelle": "kb:ivn_fy2025"
+      }
+     ]
+    },
+    {
      "id": "M-S5-BETREIBER",
      "groesse": "BETREIBER",
      "groesse_text": "Betreiber",
@@ -2140,6 +2224,62 @@
      "stand": null,
      "grund_unbekannt": "Hafenbetreiber von Lobito ist im Atlas nicht belegt.",
      "belege": []
+    },
+    {
+     "id": "M-S5-FRACHT_HAFEN",
+     "groesse": "FRACHT_HAFEN",
+     "groesse_text": "Fracht der Bahn zum und vom Hafen (alle Waren)",
+     "ebene": "BELEGT",
+     "annahme": null,
+     "wert": 200000.0,
+     "wert_von": null,
+     "wert_bis": null,
+     "einheit": "t Fracht/Jahr (alle Waren, LAR zum und vom Hafen, „more than“)",
+     "zeitraum": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "evidenz": "FACT",
+     "freigabe": "KANDIDAT",
+     "freigabe_herkunft": "Gesamte Fracht der Lobito Atlantic Railway zum und vom Hafen Lobito 2025, alle Waren und Kunden; Untergrenze („more than“), keine Kupfermenge.",
+     "stand": "2026-02-19",
+     "grund_unbekannt": null,
+     "belege": [
+      {
+       "rolle": "hauptbeleg",
+       "zitat": "In 2025, LAR transported more than 200,000 tonnes of cargo to and from the Port of Lobito.",
+       "fundstelle": "trafigura-anodes2026.txt",
+       "quelle": "kb:traf_anodes2026"
+      }
+     ]
+    },
+    {
+     "id": "M-S5-VERTRAGSMENGE",
+     "groesse": "VERTRAGSMENGE",
+     "groesse_text": "Vertragsmenge für Kamoa-Kakula",
+     "ebene": "BELEGT",
+     "annahme": null,
+     "wert": 120000.0,
+     "wert_von": null,
+     "wert_bis": 240000.0,
+     "einheit": "t/Jahr Bahnkapazität für Kamoa-Kakula (Term Sheet, ab 2025, mind. 5 Jahre)",
+     "zeitraum": [
+      "2025-01-01",
+      "2029-12-31"
+     ],
+     "evidenz": "FACT",
+     "freigabe": "KANDIDAT",
+     "freigabe_herkunft": "Reservierte Kapazität auf der Lobito-Bahn für Kamoa-Kakula laut Term Sheet vom Februar 2024; Vertragsrahmen, keine Ist-Menge. Ob der endgültige Vertrag diese Spanne übernommen hat, sagt die Quelle nicht.",
+     "stand": "2025-01-08",
+     "grund_unbekannt": null,
+     "belege": [
+      {
+       "rolle": "hauptbeleg",
+       "zitat": "The term sheet allocates Kamoa-Kakula between 120,000 and 240,000 tonnes per annum over a minimum five-year term from 2025",
+       "fundstelle": "production2024.txt",
+       "quelle": "kb:ivn_production2024"
+      }
+     ]
     }
    ],
    "eigentum": [],
@@ -4002,7 +4142,7 @@
     {
      "rolle": "hauptbeleg",
      "zitat": "From there, the anodes will be transported along the Lobito Railway Corridor to the Atlantic Port of Lobito, and then shipped to Aurubis Group’s European facilities for refining.",
-     "fundstelle": "fy2025.txt Zeile 2997",
+     "fundstelle": "fy2025.txt",
      "quelle": "kb:ivn_fy2025"
     },
     {
@@ -6324,7 +6464,7 @@
  },
  "tiefe": {
   "zellen": 36,
-  "belegt": 25,
+  "belegt": 26,
   "mit_annahmen": 36,
   "dimensionen": [
    "Eigentümer/Betreiber",
@@ -6378,7 +6518,7 @@
     "belegt": {
      "Eigentümer/Betreiber": "belegt",
      "Standort": "belegt",
-     "Menge": "unbekannt, Annahme",
+     "Menge": "belegt",
      "Wert": "unbekannt, Annahme",
      "Lieferbeziehung": "belegt",
      "Risiko": "belegt"
@@ -6386,7 +6526,7 @@
     "mit_annahmen": {
      "Eigentümer/Betreiber": "belegt",
      "Standort": "belegt",
-     "Menge": "Annahme",
+     "Menge": "belegt",
      "Wert": "Annahme",
      "Lieferbeziehung": "belegt",
      "Risiko": "belegt"
@@ -11584,6 +11724,2613 @@
    "wege": 14,
    "quelle": "annahmen-atlas",
    "regel": "A-MENGE-WEG"
+  }
+ },
+ "knoten_ausfall": {
+  "auftrag": "Eddie Sablah 2026-12-06: Knopf „Ausfall simulieren“, zunächst für einen Hafen der Kupferkette. Frage: Wer hängt an diesem Knoten?",
+  "regeln": [
+   "Belegt hängt am Knoten, wer über eine belegte Verbindung direkt an ihm liegt oder wessen belegte Lieferung laut Zitat über ihn läuft (Zitat nennt den Knoten).",
+   "Mittelbar Betroffene (Vorstufen, Abnehmer der Abnehmer) werden über belegte Verbindungen gefunden: ABGELEITET, wenn jede Verbindung freigegeben ist, sonst KANDIDAT.",
+   "Eigentümer kommen aus der Eigentümerkette je Glied; fehlt sie, bleibt der Eigentümer unbekannt mit Grund.",
+   "Tonnen über den Knoten nur als Rechnung aus belegten Werten mit sichtbarer Formel; Euro erst, wenn die Eingänge freigegeben sind (Regel ABGELEITET), sonst nur in der Ansicht „Mit Annahmen“ als markierte Rechnung.",
+   "Annahmen (Annahmen-Atlas) nur in der Ansicht „Mit Annahmen“, mit ID und Konfidenz; nie belegt."
+  ],
+  "status_text": {
+   "BELEGT": "belegt",
+   "ABGELEITET": "abgeleitet",
+   "KANDIDAT": "Kandidat",
+   "ANNAHME": "Annahme"
+  },
+  "rollen": [
+   {
+    "id": "LIEFERANT",
+    "text": "liefert über den Knoten"
+   },
+   {
+    "id": "HAENDLER",
+    "text": "verkauft Ware, die über den Knoten geht"
+   },
+   {
+    "id": "ABNEHMER",
+    "text": "bekommt Ware über den Knoten"
+   },
+   {
+    "id": "VORSTUFE",
+    "text": "Vorstufe eines Lieferanten"
+   },
+   {
+    "id": "ABNEHMER_MITTELBAR",
+    "text": "Abnehmer eines Abnehmers"
+   },
+   {
+    "id": "BETREIBER",
+    "text": "betreibt den Knoten"
+   }
+  ],
+  "knoten": [
+   {
+    "standort": "S5",
+    "name": "Port of Lobito",
+    "kurz": "Hafen Lobito",
+    "frage": "Wer hängt an Hafen Lobito? Was fällt weg, wenn der Hafen ausfällt?",
+    "durchlauf": [
+     {
+      "id": "KD-S5-V3-IVN",
+      "lage": "danach",
+      "lesart": "Vom Trockenhafen Kolwezi gehen die Anoden per Bahn zum Hafen Lobito („From there“ = Trafiguras Trockenhafen im Satz davor).",
+      "verbindung": "V3",
+      "belege": [
+       {
+        "rolle": "hauptbeleg",
+        "zitat": "The anodes, produced by the Kamoa-Kakula Copper Complex, have been delivered to Trafigura’s dry port facility in Kolwezi, in the DRC. From there, the anodes will be transported along the Lobito Railway Corridor to the Atlantic Port of Lobito",
+        "fundstelle": "fy2025.txt",
+        "quelle": "kb:ivn_fy2025"
+       }
+      ]
+     },
+     {
+      "id": "KD-S5-V7-IVN",
+      "lage": "zwischen",
+      "lesart": "Die Anoden der Hütte gehen über den Hafen Lobito an Aurubis.",
+      "verbindung": "V7",
+      "belege": [
+       {
+        "rolle": "hauptbeleg",
+        "zitat": "From there, the anodes will be transported along the Lobito Railway Corridor to the Atlantic Port of Lobito, and then shipped to Aurubis Group’s European facilities for refining.",
+        "fundstelle": "fy2025.txt",
+        "quelle": "kb:ivn_fy2025"
+       }
+      ]
+     },
+     {
+      "id": "KD-S5-V6-TRAF",
+      "lage": "zwischen",
+      "lesart": "Dieselbe Pressemitteilung, die den Verkauf Trafigura → Aurubis belegt, nennt den Hafen Lobito als Verschiffungsort.",
+      "verbindung": "V6",
+      "belege": [
+       {
+        "rolle": "hauptbeleg",
+        "zitat": "From there, the copper anodes will be shipped from the Port of Lobito to Aurubis, for use in its European refining operations.",
+        "fundstelle": "trafigura-anodes2026.txt",
+        "quelle": "kb:traf_anodes2026"
+       }
+      ]
+     }
+    ],
+    "angaben": [
+     {
+      "art": "UMWEG",
+      "id": "KA-S5-UMWEG",
+      "text": "Ausweichweg per Lkw: 20–25 Tage von der Mine zu den Häfen Durban oder Dar es Salaam statt 6–8 Tage Bahn Kolwezi–Lobito.",
+      "belege": [
+       {
+        "rolle": "hauptbeleg",
+        "zitat": "Average journey times between Kolwezi and Lobito takes between six and eight days, compared with 20-25 days trucking from mine gate to the ports of Durban in South Africa, or Dar es Salaam in Tanzania.",
+        "fundstelle": "fy2025.txt",
+        "quelle": "kb:ivn_fy2025"
+       }
+      ]
+     },
+     {
+      "art": "AUSFALL_REFERENZ",
+      "id": "KA-S5-AUSFALL-2026",
+      "text": "Erlebter Ausfall: Flut in der Provinz Benguela im April 2026 unterbrach die Bahn zwischen Lobito und Huambo für zwei Monate; die Anoden-Transporte über Lobito ruhten bis Juni 2026.",
+      "belege": [
+       {
+        "rolle": "hauptbeleg",
+        "zitat": "Rail traffic on this section was interrupted for two months because of the severe floods that affected Benguela Province in April 2026.",
+        "fundstelle": "lar-restart2026.txt",
+        "quelle": "kb:lar_restart2026"
+       }
+      ]
+     },
+     {
+      "art": "BETREIBER",
+      "id": "KA-S5-BETREIBER",
+      "text": "Das Mineralterminal im Hafen Lobito betreibt die Lobito Atlantic Railway (LAR).",
+      "belege": [
+       {
+        "rolle": "hauptbeleg",
+        "zitat": "LAR also operates the Lobito Port Mineral Terminal, which is directly connected to the railway line",
+        "fundstelle": "lar-restart2026.txt",
+        "quelle": "kb:lar_restart2026"
+       }
+      ]
+     }
+    ],
+    "ansichten": {
+     "belegt": {
+      "lage": "An Hafen Lobito hängen 8 Beteiligte der Kette (5 belegt, 2 abgeleitet, 1 als Kandidat) und 18 Eigentümer bis oben. Fällt der Hafen aus, verlieren sie diesen Weg; belegte Ausweichwege: 4 andere Häfen (Kapazität unbekannt).",
+      "beteiligte": [
+       {
+        "id": "S3",
+        "typ": "standort",
+        "name": "Kamoa-Kakula on-site copper smelter",
+        "kurz": "Hütte Kamoa-Kakula",
+        "art": "SMELTER",
+        "land": "CD",
+        "rolle": "LIEFERANT",
+        "rolle_text": "liefert über den Knoten",
+        "status": "BELEGT",
+        "wege": [
+         [
+          "V4"
+         ],
+         [
+          "V3"
+         ],
+         [
+          "V7"
+         ]
+        ],
+        "ueber": [
+         "KD-S5-V3-IVN",
+         "KD-S5-V7-IVN"
+        ],
+        "gesellschaft": "Kamoa-Kakula (Kupferkomplex)",
+        "eigentuemer": [
+         {
+          "knoten": "K-KAMOA-HOLDING",
+          "name": "Kamoa Holding Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "kante": "EK-KAMOA-HOLDING-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-GOLD-MOUNTAINS",
+          "name": "Gold Mountains (H.K.) International Mining Company Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-GOLD-MOUNTAINS-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-ZIJIN",
+          "name": "Zijin Mining Group Co., Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-ZIJIN-GOLD-MOUNTAINS",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-MINXI",
+          "name": "Minxi Xinghang State-owned Assets Investment Company Limited",
+          "art": "STAATSEIGEN",
+          "tiefe": 4,
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "kante": "EK-MINXI-ZIJIN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-IVANHOE",
+          "name": "Ivanhoe Mines Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-IVANHOE-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "oberste Gesellschaft"
+         },
+         {
+          "knoten": "K-DRK",
+          "name": "Regierung der DR Kongo",
+          "art": "STAAT",
+          "tiefe": 1,
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "kante": "EK-DRK-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S4",
+        "typ": "standort",
+        "name": "Trafigura dry port facility in Kolwezi",
+        "kurz": "Trockenhafen Kolwezi",
+        "art": "TERMINAL",
+        "land": "CD",
+        "rolle": "LIEFERANT",
+        "rolle_text": "liefert über den Knoten",
+        "status": "BELEGT",
+        "wege": [
+         [
+          "V3"
+         ]
+        ],
+        "ueber": [
+         "KD-S5-V3-IVN"
+        ],
+        "gesellschaft": "Trafigura Group Pte. Ltd.",
+        "eigentuemer": [
+         {
+          "knoten": "K-TRAFIGURA-BEHEER",
+          "name": "Trafigura Beheer B.V.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-TRAFIGURA-BEHEER-TRAFIGURA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-TRAFIGURA-CONTROL",
+          "name": "Trafigura Control Holdings Pte. Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "kante": "EK-TRAFIGURA-CONTROL-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-FARRINGFORD",
+          "name": "Farringford Foundation",
+          "art": "STIFTUNG",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "kante": "EK-FARRINGFORD-TRAFIGURA-CONTROL",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-TRAFIGURA-MITARBEITER",
+          "name": "Mitarbeiter der Trafigura-Gruppe (über 1.400 leitende Angestellte)",
+          "art": "MITARBEITER",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "kante": "EK-TRAFIGURA-MITARBEITER-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S6",
+        "typ": "standort",
+        "name": "Trafigura (group reference)",
+        "kurz": "Trafigura (Singapur)",
+        "art": "COMPANY",
+        "land": null,
+        "rolle": "HAENDLER",
+        "rolle_text": "verkauft Ware, die über den Knoten geht",
+        "status": "BELEGT",
+        "wege": [
+         [
+          "V6"
+         ]
+        ],
+        "ueber": [
+         "KD-S5-V6-TRAF"
+        ],
+        "gesellschaft": "Trafigura Group Pte. Ltd.",
+        "eigentuemer": [
+         {
+          "knoten": "K-TRAFIGURA-BEHEER",
+          "name": "Trafigura Beheer B.V.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-TRAFIGURA-BEHEER-TRAFIGURA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-TRAFIGURA-CONTROL",
+          "name": "Trafigura Control Holdings Pte. Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "kante": "EK-TRAFIGURA-CONTROL-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-FARRINGFORD",
+          "name": "Farringford Foundation",
+          "art": "STIFTUNG",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "kante": "EK-FARRINGFORD-TRAFIGURA-CONTROL",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-TRAFIGURA-MITARBEITER",
+          "name": "Mitarbeiter der Trafigura-Gruppe (über 1.400 leitende Angestellte)",
+          "art": "MITARBEITER",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "kante": "EK-TRAFIGURA-MITARBEITER-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S7",
+        "typ": "standort",
+        "name": "Aurubis Group",
+        "kurz": "Aurubis (Hamburg)",
+        "art": "COMPANY",
+        "land": null,
+        "rolle": "ABNEHMER",
+        "rolle_text": "bekommt Ware über den Knoten",
+        "status": "BELEGT",
+        "wege": [
+         [
+          "V7"
+         ],
+         [
+          "V6"
+         ]
+        ],
+        "ueber": [
+         "KD-S5-V7-IVN",
+         "KD-S5-V6-TRAF"
+        ],
+        "gesellschaft": "Aurubis AG",
+        "eigentuemer": [
+         {
+          "knoten": "K-SALZGITTER-MANNESMANN",
+          "name": "Salzgitter Mannesmann GmbH",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 29.99,
+          "anteil": 29.99,
+          "text": null,
+          "kante": "EK-SALZGITTER-MANNESMANN-AURUBIS",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-SALZGITTER",
+          "name": "Salzgitter AG",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 29.99,
+          "anteil": 100.0,
+          "text": "hundertprozentige Tochter („wholly-owned“)",
+          "kante": "EK-SALZGITTER-SALZGITTER-MANNESMANN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "oberste Gesellschaft"
+         },
+         {
+          "knoten": "K-ROSSMANN",
+          "name": "Rossmann Beteiligungs GmbH",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 14.97,
+          "anteil": 14.97,
+          "text": "14,97 % aus Aktien, dazu 6,14 % Instrumente (zusammen 21,11 %)",
+          "kante": "EK-ROSSMANN-AURUBIS",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-ROSSMANN-PERSONEN",
+          "name": "Natürliche Person(en), im LEI-Register nicht namentlich genannt",
+          "art": "PERSON",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "beherrscht laut LEI-Register (Namen nicht genannt)",
+          "kante": "EK-ROSSMANN-PERSONEN-ROSSMANN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S1",
+        "typ": "standort",
+        "name": "Kamoa-Kakula Copper Complex",
+        "kurz": "Mine Kamoa-Kakula",
+        "art": "MINE_COMPLEX",
+        "land": "CD",
+        "rolle": "VORSTUFE",
+        "rolle_text": "Vorstufe eines Lieferanten",
+        "status": "ABGELEITET",
+        "wege": [
+         [
+          "V1",
+          "V2"
+         ]
+        ],
+        "ueber": [],
+        "gesellschaft": "Kamoa-Kakula (Kupferkomplex)",
+        "eigentuemer": [
+         {
+          "knoten": "K-KAMOA-HOLDING",
+          "name": "Kamoa Holding Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "kante": "EK-KAMOA-HOLDING-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-GOLD-MOUNTAINS",
+          "name": "Gold Mountains (H.K.) International Mining Company Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-GOLD-MOUNTAINS-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-ZIJIN",
+          "name": "Zijin Mining Group Co., Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-ZIJIN-GOLD-MOUNTAINS",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-MINXI",
+          "name": "Minxi Xinghang State-owned Assets Investment Company Limited",
+          "art": "STAATSEIGEN",
+          "tiefe": 4,
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "kante": "EK-MINXI-ZIJIN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-IVANHOE",
+          "name": "Ivanhoe Mines Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-IVANHOE-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "oberste Gesellschaft"
+         },
+         {
+          "knoten": "K-DRK",
+          "name": "Regierung der DR Kongo",
+          "art": "STAAT",
+          "tiefe": 1,
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "kante": "EK-DRK-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S2",
+        "typ": "standort",
+        "name": "Kamoa-Kakula Phase 1 and 2 concentrators",
+        "kurz": "Aufbereitung Phase 1+2",
+        "art": "PROCESSING_COMPLEX",
+        "land": "CD",
+        "rolle": "VORSTUFE",
+        "rolle_text": "Vorstufe eines Lieferanten",
+        "status": "ABGELEITET",
+        "wege": [
+         [
+          "V2"
+         ]
+        ],
+        "ueber": [],
+        "gesellschaft": "Kamoa-Kakula (Kupferkomplex)",
+        "eigentuemer": [
+         {
+          "knoten": "K-KAMOA-HOLDING",
+          "name": "Kamoa Holding Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "kante": "EK-KAMOA-HOLDING-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-GOLD-MOUNTAINS",
+          "name": "Gold Mountains (H.K.) International Mining Company Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-GOLD-MOUNTAINS-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-ZIJIN",
+          "name": "Zijin Mining Group Co., Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-ZIJIN-GOLD-MOUNTAINS",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-MINXI",
+          "name": "Minxi Xinghang State-owned Assets Investment Company Limited",
+          "art": "STAATSEIGEN",
+          "tiefe": 4,
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "kante": "EK-MINXI-ZIJIN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-IVANHOE",
+          "name": "Ivanhoe Mines Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-IVANHOE-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "oberste Gesellschaft"
+         },
+         {
+          "knoten": "K-DRK",
+          "name": "Regierung der DR Kongo",
+          "art": "STAAT",
+          "tiefe": 1,
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "kante": "EK-DRK-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S8",
+        "typ": "standort",
+        "name": "Prysmian, Konzernsitz",
+        "kurz": "Prysmian (Mailand)",
+        "art": "COMPANY_HQ",
+        "land": "IT",
+        "rolle": "ABNEHMER_MITTELBAR",
+        "rolle_text": "Abnehmer eines Abnehmers",
+        "status": "KANDIDAT",
+        "wege": [
+         [
+          "V8"
+         ]
+        ],
+        "ueber": [],
+        "gesellschaft": "Prysmian S.p.A.",
+        "eigentuemer": [
+         {
+          "knoten": "K-PRYSMIAN-INSTITUTIONELLE",
+          "name": "Institutionelle Anleger (Streubesitz)",
+          "art": "STREUBESITZ",
+          "tiefe": 1,
+          "effektiv": null,
+          "anteil": null,
+          "text": "über 76 %",
+          "kante": "EK-PRYSMIAN-INSTITUTIONELLE-PRYSMIAN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "K-LAR",
+        "typ": "firma",
+        "name": "Lobito Atlantic Railway, S.A.",
+        "kurz": "Lobito Atlantic Railway, S.A.",
+        "art": "GESELLSCHAFT",
+        "land": "AO",
+        "rolle": "BETREIBER",
+        "rolle_text": "betreibt das Mineralterminal im Hafen Lobito",
+        "status": "BELEGT",
+        "wege": [],
+        "ueber": [],
+        "belege": [
+         {
+          "rolle": "hauptbeleg",
+          "zitat": "The Lobito Atlantic Railway also operates the mineral terminal at the Port of Lobito",
+          "fundstelle": "Pressetext (HTML, Textauszug ohne Kontaktangaben)",
+          "quelle": "kk-trafigura-pm-2024-07-15"
+         }
+        ],
+        "gesellschaft": "Lobito Atlantic Railway, S.A.",
+        "eigentuemer": [
+         {
+          "knoten": "K-TRAFIGURA",
+          "name": "Trafigura Group Pte. Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 49.5,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-TRAFIGURA-LAR",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-TRAFIGURA-BEHEER",
+          "name": "Trafigura Beheer B.V.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-TRAFIGURA-BEHEER-TRAFIGURA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-TRAFIGURA-CONTROL",
+          "name": "Trafigura Control Holdings Pte. Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "kante": "EK-TRAFIGURA-CONTROL-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-FARRINGFORD",
+          "name": "Farringford Foundation",
+          "art": "STIFTUNG",
+          "tiefe": 4,
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "kante": "EK-FARRINGFORD-TRAFIGURA-CONTROL",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-TRAFIGURA-MITARBEITER",
+          "name": "Mitarbeiter der Trafigura-Gruppe (über 1.400 leitende Angestellte)",
+          "art": "MITARBEITER",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "kante": "EK-TRAFIGURA-MITARBEITER-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-MOTA-ENGIL",
+          "name": "Mota-Engil",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Partner im Konsortium (Anteil nicht genannt)",
+          "kante": "EK-MOTA-ENGIL-LAR",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "endet ohne Beleg"
+         },
+         {
+          "knoten": "K-VECTURIS",
+          "name": "Vecturis SA",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Partner im Konsortium (Anteil nicht genannt)",
+          "kante": "EK-VECTURIS-LAR",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "endet ohne Beleg"
+         }
+        ],
+        "eigentuemer_grund": null
+       }
+      ],
+      "eigentuemer": [
+       {
+        "knoten": "K-FARRINGFORD",
+        "name": "Farringford Foundation",
+        "art": "STIFTUNG",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S4",
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S6",
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-PRYSMIAN-INSTITUTIONELLE",
+        "name": "Institutionelle Anleger (Streubesitz)",
+        "art": "STREUBESITZ",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S8",
+          "effektiv": null,
+          "anteil": null,
+          "text": "über 76 %",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "KANDIDAT"
+       },
+       {
+        "knoten": "K-IVANHOE",
+        "name": "Ivanhoe Mines Ltd.",
+        "art": "GESELLSCHAFT",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-MINXI",
+        "name": "Minxi Xinghang State-owned Assets Investment Company Limited",
+        "art": "STAATSEIGEN",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-TRAFIGURA-MITARBEITER",
+        "name": "Mitarbeiter der Trafigura-Gruppe (über 1.400 leitende Angestellte)",
+        "art": "MITARBEITER",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S4",
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S6",
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-ROSSMANN-PERSONEN",
+        "name": "Natürliche Person(en), im LEI-Register nicht namentlich genannt",
+        "art": "PERSON",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S7",
+          "effektiv": null,
+          "anteil": null,
+          "text": "beherrscht laut LEI-Register (Namen nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-DRK",
+        "name": "Regierung der DR Kongo",
+        "art": "STAAT",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-SALZGITTER",
+        "name": "Salzgitter AG",
+        "art": "GESELLSCHAFT",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S7",
+          "effektiv": 29.99,
+          "anteil": 100.0,
+          "text": "hundertprozentige Tochter („wholly-owned“)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-GOLD-MOUNTAINS",
+        "name": "Gold Mountains (H.K.) International Mining Company Limited",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-KAMOA-HOLDING",
+        "name": "Kamoa Holding Limited",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-MOTA-ENGIL",
+        "name": "Mota-Engil",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Partner im Konsortium (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-ROSSMANN",
+        "name": "Rossmann Beteiligungs GmbH",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S7",
+          "effektiv": 14.97,
+          "anteil": 14.97,
+          "text": "14,97 % aus Aktien, dazu 6,14 % Instrumente (zusammen 21,11 %)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-SALZGITTER-MANNESMANN",
+        "name": "Salzgitter Mannesmann GmbH",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S7",
+          "effektiv": 29.99,
+          "anteil": 29.99,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-TRAFIGURA-BEHEER",
+        "name": "Trafigura Beheer B.V.",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S4",
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S6",
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-TRAFIGURA-CONTROL",
+        "name": "Trafigura Control Holdings Pte. Ltd.",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S4",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S6",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-TRAFIGURA",
+        "name": "Trafigura Group Pte. Ltd.",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": 49.5,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-VECTURIS",
+        "name": "Vecturis SA",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Partner im Konsortium (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-ZIJIN",
+        "name": "Zijin Mining Group Co., Ltd.",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       }
+      ],
+      "eigentuemer_knoten": {
+       "status": "UNBEKANNT",
+       "grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt."
+      },
+      "tonnen": {
+       "status": "RECHNUNG",
+       "wert": 36198,
+       "einheit": "t Kupfer in Anoden",
+       "zeitraum": [
+        "2026-01-01",
+        "2026-09-30"
+       ],
+       "eingaben": [
+        "M-S5-ANODENANTEIL",
+        "M-S3-ANODEN_JAN_SEP"
+       ],
+       "formel": "20 % × 180.991 t = 36.198 t",
+       "freigabe": "KANDIDAT",
+       "hinweis": "Erwarteter Anteil (Quelle: „approximately“, Februar 2026) mal Ist-Produktion; kein gemessener Durchsatz über den Hafen.",
+       "kapazitaet": "M-S5-VERTRAGSMENGE",
+       "fracht": "M-S5-FRACHT_HAFEN"
+      },
+      "euro": {
+       "status": "UNBEKANNT",
+       "grund": "Wert = Tonnen × LME-Kasse ÷ EZB-Kurs ist eine Ableitung; erlaubt nur aus freigegebenen Eingängen (Regel ABGELEITET). Anteil und Anodenproduktion sind belegt, aber noch nicht zweitgeprüft (Kandidat). In „Mit Annahmen“ als markierte Rechnung."
+      },
+      "annahmen_mengen": [],
+      "dauer": {
+       "status": "UNBEKANNT",
+       "grund": "Keine gelesene Quelle nennt eine Ausfall- oder Wiederanlaufdauer für Hafen Lobito selbst.",
+       "referenz": [
+        "KA-S5-AUSFALL-2026"
+       ]
+      },
+      "ausweich": {
+       "alternativen": [
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+       ],
+       "umweg": [
+        "KA-S5-UMWEG"
+       ]
+      },
+      "kunde": {
+       "standort": "S8",
+       "abgeschnitten": false,
+       "lage": "Prysmian (Mailand) bleibt über 2 erfasste Wege ohne Hafen Lobito angebunden. Erfasste Wege sind Beziehungen, kein bestätigter Fahrweg; ob Mengen über dieses Glied liefen, ist unbekannt."
+      },
+      "wege": [
+       "V1",
+       "V2",
+       "V3",
+       "V4",
+       "V6",
+       "V7",
+       "V8"
+      ],
+      "standorte": [
+       "S3",
+       "S4",
+       "S6",
+       "S7",
+       "S1",
+       "S2",
+       "S8"
+      ],
+      "zaehler": {
+       "BELEGT": 5,
+       "ABGELEITET": 2,
+       "KANDIDAT": 1,
+       "ANNAHME": 0
+      }
+     },
+     "annahmen": {
+      "lage": "An Hafen Lobito hängen 8 Beteiligte der Kette (5 belegt, 2 abgeleitet, 1 als Kandidat) und 18 Eigentümer bis oben. Fällt der Hafen aus, verlieren sie diesen Weg; belegte Ausweichwege: 4 andere Häfen (Kapazität unbekannt).",
+      "beteiligte": [
+       {
+        "id": "S3",
+        "typ": "standort",
+        "name": "Kamoa-Kakula on-site copper smelter",
+        "kurz": "Hütte Kamoa-Kakula",
+        "art": "SMELTER",
+        "land": "CD",
+        "rolle": "LIEFERANT",
+        "rolle_text": "liefert über den Knoten",
+        "status": "BELEGT",
+        "wege": [
+         [
+          "V4"
+         ],
+         [
+          "V3"
+         ],
+         [
+          "V7"
+         ]
+        ],
+        "ueber": [
+         "KD-S5-V3-IVN",
+         "KD-S5-V7-IVN"
+        ],
+        "gesellschaft": "Kamoa-Kakula (Kupferkomplex)",
+        "eigentuemer": [
+         {
+          "knoten": "K-KAMOA-HOLDING",
+          "name": "Kamoa Holding Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "kante": "EK-KAMOA-HOLDING-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-GOLD-MOUNTAINS",
+          "name": "Gold Mountains (H.K.) International Mining Company Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-GOLD-MOUNTAINS-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-ZIJIN",
+          "name": "Zijin Mining Group Co., Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-ZIJIN-GOLD-MOUNTAINS",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-MINXI",
+          "name": "Minxi Xinghang State-owned Assets Investment Company Limited",
+          "art": "STAATSEIGEN",
+          "tiefe": 4,
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "kante": "EK-MINXI-ZIJIN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-IVANHOE",
+          "name": "Ivanhoe Mines Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-IVANHOE-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "oberste Gesellschaft"
+         },
+         {
+          "knoten": "K-DRK",
+          "name": "Regierung der DR Kongo",
+          "art": "STAAT",
+          "tiefe": 1,
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "kante": "EK-DRK-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S4",
+        "typ": "standort",
+        "name": "Trafigura dry port facility in Kolwezi",
+        "kurz": "Trockenhafen Kolwezi",
+        "art": "TERMINAL",
+        "land": "CD",
+        "rolle": "LIEFERANT",
+        "rolle_text": "liefert über den Knoten",
+        "status": "BELEGT",
+        "wege": [
+         [
+          "V9"
+         ],
+         [
+          "V3"
+         ]
+        ],
+        "ueber": [
+         "KD-S5-V3-IVN"
+        ],
+        "gesellschaft": "Trafigura Group Pte. Ltd.",
+        "eigentuemer": [
+         {
+          "knoten": "K-TRAFIGURA-BEHEER",
+          "name": "Trafigura Beheer B.V.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-TRAFIGURA-BEHEER-TRAFIGURA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-TRAFIGURA-CONTROL",
+          "name": "Trafigura Control Holdings Pte. Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "kante": "EK-TRAFIGURA-CONTROL-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-FARRINGFORD",
+          "name": "Farringford Foundation",
+          "art": "STIFTUNG",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "kante": "EK-FARRINGFORD-TRAFIGURA-CONTROL",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-TRAFIGURA-MITARBEITER",
+          "name": "Mitarbeiter der Trafigura-Gruppe (über 1.400 leitende Angestellte)",
+          "art": "MITARBEITER",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "kante": "EK-TRAFIGURA-MITARBEITER-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S6",
+        "typ": "standort",
+        "name": "Trafigura (group reference)",
+        "kurz": "Trafigura (Singapur)",
+        "art": "COMPANY",
+        "land": null,
+        "rolle": "HAENDLER",
+        "rolle_text": "verkauft Ware, die über den Knoten geht",
+        "status": "BELEGT",
+        "wege": [
+         [
+          "V6"
+         ]
+        ],
+        "ueber": [
+         "KD-S5-V6-TRAF"
+        ],
+        "gesellschaft": "Trafigura Group Pte. Ltd.",
+        "eigentuemer": [
+         {
+          "knoten": "K-TRAFIGURA-BEHEER",
+          "name": "Trafigura Beheer B.V.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-TRAFIGURA-BEHEER-TRAFIGURA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-TRAFIGURA-CONTROL",
+          "name": "Trafigura Control Holdings Pte. Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "kante": "EK-TRAFIGURA-CONTROL-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-FARRINGFORD",
+          "name": "Farringford Foundation",
+          "art": "STIFTUNG",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "kante": "EK-FARRINGFORD-TRAFIGURA-CONTROL",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-TRAFIGURA-MITARBEITER",
+          "name": "Mitarbeiter der Trafigura-Gruppe (über 1.400 leitende Angestellte)",
+          "art": "MITARBEITER",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "kante": "EK-TRAFIGURA-MITARBEITER-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S7",
+        "typ": "standort",
+        "name": "Aurubis Group",
+        "kurz": "Aurubis (Hamburg)",
+        "art": "COMPANY",
+        "land": null,
+        "rolle": "ABNEHMER",
+        "rolle_text": "bekommt Ware über den Knoten",
+        "status": "BELEGT",
+        "wege": [
+         [
+          "V10"
+         ],
+         [
+          "V7"
+         ],
+         [
+          "V6"
+         ]
+        ],
+        "ueber": [
+         "KD-S5-V7-IVN",
+         "KD-S5-V6-TRAF"
+        ],
+        "gesellschaft": "Aurubis AG",
+        "eigentuemer": [
+         {
+          "knoten": "K-SALZGITTER-MANNESMANN",
+          "name": "Salzgitter Mannesmann GmbH",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 29.99,
+          "anteil": 29.99,
+          "text": null,
+          "kante": "EK-SALZGITTER-MANNESMANN-AURUBIS",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-SALZGITTER",
+          "name": "Salzgitter AG",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 29.99,
+          "anteil": 100.0,
+          "text": "hundertprozentige Tochter („wholly-owned“)",
+          "kante": "EK-SALZGITTER-SALZGITTER-MANNESMANN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "oberste Gesellschaft"
+         },
+         {
+          "knoten": "K-ROSSMANN",
+          "name": "Rossmann Beteiligungs GmbH",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 14.97,
+          "anteil": 14.97,
+          "text": "14,97 % aus Aktien, dazu 6,14 % Instrumente (zusammen 21,11 %)",
+          "kante": "EK-ROSSMANN-AURUBIS",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-ROSSMANN-PERSONEN",
+          "name": "Natürliche Person(en), im LEI-Register nicht namentlich genannt",
+          "art": "PERSON",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "beherrscht laut LEI-Register (Namen nicht genannt)",
+          "kante": "EK-ROSSMANN-PERSONEN-ROSSMANN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S1",
+        "typ": "standort",
+        "name": "Kamoa-Kakula Copper Complex",
+        "kurz": "Mine Kamoa-Kakula",
+        "art": "MINE_COMPLEX",
+        "land": "CD",
+        "rolle": "VORSTUFE",
+        "rolle_text": "Vorstufe eines Lieferanten",
+        "status": "ABGELEITET",
+        "wege": [
+         [
+          "V1",
+          "V2"
+         ]
+        ],
+        "ueber": [],
+        "gesellschaft": "Kamoa-Kakula (Kupferkomplex)",
+        "eigentuemer": [
+         {
+          "knoten": "K-KAMOA-HOLDING",
+          "name": "Kamoa Holding Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "kante": "EK-KAMOA-HOLDING-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-GOLD-MOUNTAINS",
+          "name": "Gold Mountains (H.K.) International Mining Company Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-GOLD-MOUNTAINS-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-ZIJIN",
+          "name": "Zijin Mining Group Co., Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-ZIJIN-GOLD-MOUNTAINS",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-MINXI",
+          "name": "Minxi Xinghang State-owned Assets Investment Company Limited",
+          "art": "STAATSEIGEN",
+          "tiefe": 4,
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "kante": "EK-MINXI-ZIJIN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-IVANHOE",
+          "name": "Ivanhoe Mines Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-IVANHOE-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "oberste Gesellschaft"
+         },
+         {
+          "knoten": "K-DRK",
+          "name": "Regierung der DR Kongo",
+          "art": "STAAT",
+          "tiefe": 1,
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "kante": "EK-DRK-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S2",
+        "typ": "standort",
+        "name": "Kamoa-Kakula Phase 1 and 2 concentrators",
+        "kurz": "Aufbereitung Phase 1+2",
+        "art": "PROCESSING_COMPLEX",
+        "land": "CD",
+        "rolle": "VORSTUFE",
+        "rolle_text": "Vorstufe eines Lieferanten",
+        "status": "ABGELEITET",
+        "wege": [
+         [
+          "V2"
+         ]
+        ],
+        "ueber": [],
+        "gesellschaft": "Kamoa-Kakula (Kupferkomplex)",
+        "eigentuemer": [
+         {
+          "knoten": "K-KAMOA-HOLDING",
+          "name": "Kamoa Holding Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "kante": "EK-KAMOA-HOLDING-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-GOLD-MOUNTAINS",
+          "name": "Gold Mountains (H.K.) International Mining Company Limited",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-GOLD-MOUNTAINS-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-ZIJIN",
+          "name": "Zijin Mining Group Co., Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-ZIJIN-GOLD-MOUNTAINS",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-MINXI",
+          "name": "Minxi Xinghang State-owned Assets Investment Company Limited",
+          "art": "STAATSEIGEN",
+          "tiefe": 4,
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "kante": "EK-MINXI-ZIJIN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-IVANHOE",
+          "name": "Ivanhoe Mines Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-IVANHOE-KAMOA-HOLDING",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "oberste Gesellschaft"
+         },
+         {
+          "knoten": "K-DRK",
+          "name": "Regierung der DR Kongo",
+          "art": "STAAT",
+          "tiefe": 1,
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "kante": "EK-DRK-KAMOA-KAKULA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "S8",
+        "typ": "standort",
+        "name": "Prysmian, Konzernsitz",
+        "kurz": "Prysmian (Mailand)",
+        "art": "COMPANY_HQ",
+        "land": "IT",
+        "rolle": "ABNEHMER_MITTELBAR",
+        "rolle_text": "Abnehmer eines Abnehmers",
+        "status": "KANDIDAT",
+        "wege": [
+         [
+          "V8"
+         ]
+        ],
+        "ueber": [],
+        "gesellschaft": "Prysmian S.p.A.",
+        "eigentuemer": [
+         {
+          "knoten": "K-PRYSMIAN-INSTITUTIONELLE",
+          "name": "Institutionelle Anleger (Streubesitz)",
+          "art": "STREUBESITZ",
+          "tiefe": 1,
+          "effektiv": null,
+          "anteil": null,
+          "text": "über 76 %",
+          "kante": "EK-PRYSMIAN-INSTITUTIONELLE-PRYSMIAN",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         }
+        ],
+        "eigentuemer_grund": null
+       },
+       {
+        "id": "K-LAR",
+        "typ": "firma",
+        "name": "Lobito Atlantic Railway, S.A.",
+        "kurz": "Lobito Atlantic Railway, S.A.",
+        "art": "GESELLSCHAFT",
+        "land": "AO",
+        "rolle": "BETREIBER",
+        "rolle_text": "betreibt das Mineralterminal im Hafen Lobito",
+        "status": "BELEGT",
+        "wege": [],
+        "ueber": [],
+        "belege": [
+         {
+          "rolle": "hauptbeleg",
+          "zitat": "The Lobito Atlantic Railway also operates the mineral terminal at the Port of Lobito",
+          "fundstelle": "Pressetext (HTML, Textauszug ohne Kontaktangaben)",
+          "quelle": "kk-trafigura-pm-2024-07-15"
+         }
+        ],
+        "gesellschaft": "Lobito Atlantic Railway, S.A.",
+        "eigentuemer": [
+         {
+          "knoten": "K-TRAFIGURA",
+          "name": "Trafigura Group Pte. Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": 49.5,
+          "anteil": 49.5,
+          "text": null,
+          "kante": "EK-TRAFIGURA-LAR",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-TRAFIGURA-BEHEER",
+          "name": "Trafigura Beheer B.V.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 2,
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "kante": "EK-TRAFIGURA-BEHEER-TRAFIGURA",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-TRAFIGURA-CONTROL",
+          "name": "Trafigura Control Holdings Pte. Ltd.",
+          "art": "GESELLSCHAFT",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "kante": "EK-TRAFIGURA-CONTROL-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "Eigentümer belegt"
+         },
+         {
+          "knoten": "K-FARRINGFORD",
+          "name": "Farringford Foundation",
+          "art": "STIFTUNG",
+          "tiefe": 4,
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "kante": "EK-FARRINGFORD-TRAFIGURA-CONTROL",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-TRAFIGURA-MITARBEITER",
+          "name": "Mitarbeiter der Trafigura-Gruppe (über 1.400 leitende Angestellte)",
+          "art": "MITARBEITER",
+          "tiefe": 3,
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "kante": "EK-TRAFIGURA-MITARBEITER-TRAFIGURA-BEHEER",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": true,
+          "schluss_text": "letzter Eigentümer"
+         },
+         {
+          "knoten": "K-MOTA-ENGIL",
+          "name": "Mota-Engil",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Partner im Konsortium (Anteil nicht genannt)",
+          "kante": "EK-MOTA-ENGIL-LAR",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "endet ohne Beleg"
+         },
+         {
+          "knoten": "K-VECTURIS",
+          "name": "Vecturis SA",
+          "art": "GESELLSCHAFT",
+          "tiefe": 1,
+          "effektiv": null,
+          "anteil": null,
+          "text": "Partner im Konsortium (Anteil nicht genannt)",
+          "kante": "EK-VECTURIS-LAR",
+          "freigabe": "FREIGEGEBEN",
+          "letzter": false,
+          "schluss_text": "endet ohne Beleg"
+         }
+        ],
+        "eigentuemer_grund": null
+       }
+      ],
+      "eigentuemer": [
+       {
+        "knoten": "K-FARRINGFORD",
+        "name": "Farringford Foundation",
+        "art": "STIFTUNG",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S4",
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S6",
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "entscheidende Stimmrechte",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-PRYSMIAN-INSTITUTIONELLE",
+        "name": "Institutionelle Anleger (Streubesitz)",
+        "art": "STREUBESITZ",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S8",
+          "effektiv": null,
+          "anteil": null,
+          "text": "über 76 %",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "KANDIDAT"
+       },
+       {
+        "knoten": "K-IVANHOE",
+        "name": "Ivanhoe Mines Ltd.",
+        "art": "GESELLSCHAFT",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-MINXI",
+        "name": "Minxi Xinghang State-owned Assets Investment Company Limited",
+        "art": "STAATSEIGEN",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": null,
+          "anteil": 22.89,
+          "text": "größter Aktionär; laut Zijin Gold „ultimate holding company“ der Gruppe",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-TRAFIGURA-MITARBEITER",
+        "name": "Mitarbeiter der Trafigura-Gruppe (über 1.400 leitende Angestellte)",
+        "art": "MITARBEITER",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S4",
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S6",
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "„exclusively owned by employees“ (Vorzugsaktien mit wirtschaftlichen Rechten, begrenztes Stimmrecht)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-ROSSMANN-PERSONEN",
+        "name": "Natürliche Person(en), im LEI-Register nicht namentlich genannt",
+        "art": "PERSON",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S7",
+          "effektiv": null,
+          "anteil": null,
+          "text": "beherrscht laut LEI-Register (Namen nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-DRK",
+        "name": "Regierung der DR Kongo",
+        "art": "STAAT",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": 20.0,
+          "anteil": 20.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-SALZGITTER",
+        "name": "Salzgitter AG",
+        "art": "GESELLSCHAFT",
+        "letzter": true,
+        "ueber": [
+         {
+          "beteiligter": "S7",
+          "effektiv": 29.99,
+          "anteil": 100.0,
+          "text": "hundertprozentige Tochter („wholly-owned“)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-GOLD-MOUNTAINS",
+        "name": "Gold Mountains (H.K.) International Mining Company Limited",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": 39.6,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-KAMOA-HOLDING",
+        "name": "Kamoa Holding Limited",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": 80.0,
+          "anteil": 80.0,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-MOTA-ENGIL",
+        "name": "Mota-Engil",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Partner im Konsortium (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-ROSSMANN",
+        "name": "Rossmann Beteiligungs GmbH",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S7",
+          "effektiv": 14.97,
+          "anteil": 14.97,
+          "text": "14,97 % aus Aktien, dazu 6,14 % Instrumente (zusammen 21,11 %)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-SALZGITTER-MANNESMANN",
+        "name": "Salzgitter Mannesmann GmbH",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S7",
+          "effektiv": 29.99,
+          "anteil": 29.99,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-TRAFIGURA-BEHEER",
+        "name": "Trafigura Beheer B.V.",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S4",
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S6",
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "unmittelbare Muttergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-TRAFIGURA-CONTROL",
+        "name": "Trafigura Control Holdings Pte. Ltd.",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S4",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S6",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Muttergesellschaft (Stimmrechte; oberste Muttergesellschaft der Gruppe)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-TRAFIGURA",
+        "name": "Trafigura Group Pte. Ltd.",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": 49.5,
+          "anteil": 49.5,
+          "text": null,
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-VECTURIS",
+        "name": "Vecturis SA",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "K-LAR",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Partner im Konsortium (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       },
+       {
+        "knoten": "K-ZIJIN",
+        "name": "Zijin Mining Group Co., Ltd.",
+        "art": "GESELLSCHAFT",
+        "letzter": false,
+        "ueber": [
+         {
+          "beteiligter": "S3",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S1",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         },
+         {
+          "beteiligter": "S2",
+          "effektiv": null,
+          "anteil": null,
+          "text": "Tochtergesellschaft (Anteil nicht genannt)",
+          "freigabe": "FREIGEGEBEN"
+         }
+        ],
+        "status": "BELEGT"
+       }
+      ],
+      "eigentuemer_knoten": {
+       "status": "UNBEKANNT",
+       "grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt."
+      },
+      "tonnen": {
+       "status": "RECHNUNG",
+       "wert": 36198,
+       "einheit": "t Kupfer in Anoden",
+       "zeitraum": [
+        "2026-01-01",
+        "2026-09-30"
+       ],
+       "eingaben": [
+        "M-S5-ANODENANTEIL",
+        "M-S3-ANODEN_JAN_SEP"
+       ],
+       "formel": "20 % × 180.991 t = 36.198 t",
+       "freigabe": "KANDIDAT",
+       "hinweis": "Erwarteter Anteil (Quelle: „approximately“, Februar 2026) mal Ist-Produktion; kein gemessener Durchsatz über den Hafen.",
+       "kapazitaet": "M-S5-VERTRAGSMENGE",
+       "fracht": "M-S5-FRACHT_HAFEN"
+      },
+      "euro": {
+       "status": "RECHNUNG",
+       "wert": 435.7,
+       "einheit": "Mio. € (Metallwert)",
+       "zeitraum": [
+        "2026-01-01",
+        "2026-09-30"
+       ],
+       "rechnung": {
+        "formel": "36.198 t × 13.225,5 US$/t (LME Kupfer Kasse (Grade A), 2026-11-17) ÷ 1,0989 US$ je € (EZB-Referenzkurs, 2026-11-17) = 435,7 Mio. €",
+        "preis_usd_t": 13225.5,
+        "kurs_usd_je_eur": 1.0989,
+        "tonnen": 36198
+       },
+       "hinweis": "Nur Ansicht „Mit Annahmen“: Rechnung aus nicht freigegebenen Eingängen; Metallwert zur LME-Kasse, kein Lieferpreis."
+      },
+      "annahmen_mengen": [
+       {
+        "verbindung": "V4",
+        "von": "S3",
+        "nach": "S5",
+        "menge": "M-V4-LIEFERMENGE-ANNAHME",
+        "wert": 8.5,
+        "einheit": "kt Cu/Jahr",
+        "annahme": {
+         "id": "A-MENGE-WEG",
+         "art": "SCHAETZUNG",
+         "konfidenz": 0.35,
+         "begruendung": "Annahme A-MENGE-WEG: Durchsatz Kamoa-Kakula on-site copper smelter 59,8 kt Cu pro Jahr (Summe der Zuflüsse im Netz); 7 Abnehmer, Anteil 14 % zu gleichen Teilen.",
+         "quelle": "annahmen-atlas"
+        }
+       },
+       {
+        "verbindung": "V9",
+        "von": "S4",
+        "nach": "S5",
+        "menge": "M-V9-LIEFERMENGE-ANNAHME",
+        "wert": 8.5,
+        "einheit": "kt Cu/Jahr",
+        "annahme": {
+         "id": "A-MENGE-WEG",
+         "art": "SCHAETZUNG",
+         "konfidenz": 0.35,
+         "begruendung": "Annahme A-MENGE-WEG: Durchsatz Trafigura dry port facility in Kolwezi 8,5 kt Cu pro Jahr (Summe der Zuflüsse im Netz); einziger Abnehmer im Netz.",
+         "quelle": "annahmen-atlas"
+        }
+       },
+       {
+        "verbindung": "V10",
+        "von": "S5",
+        "nach": "S7",
+        "menge": "M-V10-LIEFERMENGE-ANNAHME",
+        "wert": 23.5,
+        "einheit": "kt Cu/Jahr",
+        "annahme": {
+         "id": "A-MENGE-WEG",
+         "art": "SCHAETZUNG",
+         "konfidenz": 0.35,
+         "begruendung": "Annahme A-MENGE-WEG: Durchsatz Port of Lobito 47 kt Cu pro Jahr (Summe der Zuflüsse im Netz); 2 Abnehmer, Anteil 50 % zu gleichen Teilen.",
+         "quelle": "annahmen-atlas"
+        }
+       }
+      ],
+      "dauer": {
+       "status": "UNBEKANNT",
+       "grund": "Keine gelesene Quelle nennt eine Ausfall- oder Wiederanlaufdauer für Hafen Lobito selbst.",
+       "referenz": [
+        "KA-S5-AUSFALL-2026"
+       ]
+      },
+      "ausweich": {
+       "alternativen": [
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+       ],
+       "umweg": [
+        "KA-S5-UMWEG"
+       ]
+      },
+      "kunde": {
+       "standort": "S8",
+       "abgeschnitten": false,
+       "lage": "Prysmian (Mailand) bleibt über 2 erfasste Wege ohne Hafen Lobito angebunden. Erfasste Wege sind Beziehungen, kein bestätigter Fahrweg; ob Mengen über dieses Glied liefen, ist unbekannt. Im Annahmen-Netz laufen 17,1 von 40,6 kt Cu dieser Mine auf dem Weg zu Aurubis (Hamburg) an Hafen Lobito vorbei (Wege außerhalb der Kettenansicht, Annahme)."
+      },
+      "wege": [
+       "V1",
+       "V2",
+       "V3",
+       "V4",
+       "V6",
+       "V7",
+       "V8",
+       "V9",
+       "V10"
+      ],
+      "standorte": [
+       "S3",
+       "S4",
+       "S6",
+       "S7",
+       "S1",
+       "S2",
+       "S8"
+      ],
+      "zaehler": {
+       "BELEGT": 5,
+       "ABGELEITET": 2,
+       "KANDIDAT": 1,
+       "ANNAHME": 0
+      }
+     }
+    }
+   }
+  ],
+  "messung": {
+   "knoten": 1,
+   "beteiligte": 8,
+   "eigentuemer": 18,
+   "zaehler": {
+    "BELEGT": 5,
+    "ABGELEITET": 2,
+    "KANDIDAT": 1,
+    "ANNAHME": 0
+   },
+   "tonnen": "RECHNUNG",
+   "euro": "UNBEKANNT",
+   "dauer": "UNBEKANNT"
   }
  }
 }
