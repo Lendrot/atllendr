@@ -43,7 +43,7 @@
   "eigentum_freigegeben": 5,
   "risiko_angaben": 9,
   "quellen": 89,
-  "belege": 185,
+  "belege": 191,
   "alternativen": 15,
   "alternativen_kapazitaet_belegt": 11,
   "annahmen_alternativen_durchsatz": 6,
@@ -12735,9 +12735,50 @@
       },
       "annahmen_mengen": [],
       "dauer": {
-       "status": "UNBEKANNT",
-       "grund": "Keine gelesene Quelle nennt eine Ausfall- oder Wiederanlaufdauer für Mine Kamoa-Kakula selbst.",
-       "referenz": []
+       "id": "KA-S1-DAUER",
+       "art": "DATEN",
+       "fall": "Seismik im Untertagebau Kakula, Mai 2025",
+       "text": "Erlebter Ausfall: Nach seismischer Aktivität am 18.05.2025 stellte Kamoa Copper den Untertagebau in Kakula ein; am 07.06.2025 fuhren Mannschaften und Geräte zum Wiederanlauf wieder ein.",
+       "hinweis": "Teilausfall: stillgelegt war der Untertagebau Kakula, nicht die ganze Mine; die Aufbereitung Phase 1+2 lief laut Quelle mit verringerter Leistung aus Halden weiter. Der 07.06.2025 ist die Rückkehr unter Tage zum Wiederanlauf, nicht die Rückkehr zur vollen Leistung; wann die volle Leistung zurückkam, nennt die Quelle hier nicht.",
+       "von": "2025-05-18",
+       "bis": "2025-06-07",
+       "belege": [
+        {
+         "rolle": "hauptbeleg",
+         "zitat": "On May 18, 2025, seismic activity was experienced in the eastern section of the Kakula Mine.",
+         "fundstelle": "aif2025.txt",
+         "quelle": "kb:ivn_aif2025"
+        },
+        {
+         "rolle": "zusatzbeleg",
+         "zitat": "The Phase 1 and 2 concentrators continued to operate at reduced capacity from surface stockpiles.",
+         "fundstelle": "aif2025.txt",
+         "quelle": "kb:ivn_aif2025"
+        },
+        {
+         "rolle": "zusatzbeleg",
+         "zitat": "On June 7, 2025, mining equipment and crews returned underground at the Kakula Mine to restart mining operations.",
+         "fundstelle": "aif2025.txt",
+         "quelle": "kb:ivn_aif2025"
+        },
+        {
+         "rolle": "zusatzbeleg",
+         "zitat": "Kamoa Copper’s management team immediately suspended underground operations.",
+         "fundstelle": "aif2025.txt",
+         "quelle": "kb:ivn_aif2025"
+        }
+       ],
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-07",
+        "herkunft": "Zweitprüfung BESTAETIGT 2026-12-07 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
+        "pruef_id": "AKD2",
+        "pruefmodell": "claude-sonnet-5-5"
+       },
+       "referenz": [],
+       "wert": 20,
+       "einheit": "Tage",
+       "rechnung": "18.05.2025 bis 07.06.2025 = 20 Tage (Rechnung aus zwei belegten Daten)",
+       "status": "ABGELEITET"
       },
       "ausweich": {
        "alternativen": [
@@ -13748,9 +13789,50 @@
        }
       ],
       "dauer": {
-       "status": "UNBEKANNT",
-       "grund": "Keine gelesene Quelle nennt eine Ausfall- oder Wiederanlaufdauer für Mine Kamoa-Kakula selbst.",
-       "referenz": []
+       "id": "KA-S1-DAUER",
+       "art": "DATEN",
+       "fall": "Seismik im Untertagebau Kakula, Mai 2025",
+       "text": "Erlebter Ausfall: Nach seismischer Aktivität am 18.05.2025 stellte Kamoa Copper den Untertagebau in Kakula ein; am 07.06.2025 fuhren Mannschaften und Geräte zum Wiederanlauf wieder ein.",
+       "hinweis": "Teilausfall: stillgelegt war der Untertagebau Kakula, nicht die ganze Mine; die Aufbereitung Phase 1+2 lief laut Quelle mit verringerter Leistung aus Halden weiter. Der 07.06.2025 ist die Rückkehr unter Tage zum Wiederanlauf, nicht die Rückkehr zur vollen Leistung; wann die volle Leistung zurückkam, nennt die Quelle hier nicht.",
+       "von": "2025-05-18",
+       "bis": "2025-06-07",
+       "belege": [
+        {
+         "rolle": "hauptbeleg",
+         "zitat": "On May 18, 2025, seismic activity was experienced in the eastern section of the Kakula Mine.",
+         "fundstelle": "aif2025.txt",
+         "quelle": "kb:ivn_aif2025"
+        },
+        {
+         "rolle": "zusatzbeleg",
+         "zitat": "The Phase 1 and 2 concentrators continued to operate at reduced capacity from surface stockpiles.",
+         "fundstelle": "aif2025.txt",
+         "quelle": "kb:ivn_aif2025"
+        },
+        {
+         "rolle": "zusatzbeleg",
+         "zitat": "On June 7, 2025, mining equipment and crews returned underground at the Kakula Mine to restart mining operations.",
+         "fundstelle": "aif2025.txt",
+         "quelle": "kb:ivn_aif2025"
+        },
+        {
+         "rolle": "zusatzbeleg",
+         "zitat": "Kamoa Copper’s management team immediately suspended underground operations.",
+         "fundstelle": "aif2025.txt",
+         "quelle": "kb:ivn_aif2025"
+        }
+       ],
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-07",
+        "herkunft": "Zweitprüfung BESTAETIGT 2026-12-07 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
+        "pruef_id": "AKD2",
+        "pruefmodell": "claude-sonnet-5-5"
+       },
+       "referenz": [],
+       "wert": 20,
+       "einheit": "Tage",
+       "rechnung": "18.05.2025 bis 07.06.2025 = 20 Tage (Rechnung aus zwei belegten Daten)",
+       "status": "ABGELEITET"
       },
       "ausweich": {
        "alternativen": [
@@ -19960,19 +20042,6 @@
       ]
      },
      {
-      "art": "AUSFALL_REFERENZ",
-      "id": "KA-S5-AUSFALL-2026",
-      "text": "Erlebter Ausfall: Flut in der Provinz Benguela im April 2026 unterbrach die Bahn zwischen Lobito und Huambo für zwei Monate; die Anoden-Transporte über Lobito ruhten bis Juni 2026.",
-      "belege": [
-       {
-        "rolle": "hauptbeleg",
-        "zitat": "Rail traffic on this section was interrupted for two months because of the severe floods that affected Benguela Province in April 2026.",
-        "fundstelle": "lar-restart2026.txt",
-        "quelle": "kb:lar_restart2026"
-       }
-      ]
-     },
-     {
       "art": "BETREIBER",
       "id": "KA-S5-BETREIBER",
       "text": "Das Mineralterminal im Hafen Lobito betreibt die Lobito Atlantic Railway (LAR).",
@@ -21150,11 +21219,44 @@
       },
       "annahmen_mengen": [],
       "dauer": {
-       "status": "UNBEKANNT",
-       "grund": "Keine gelesene Quelle nennt eine Ausfall- oder Wiederanlaufdauer für Hafen Lobito selbst.",
-       "referenz": [
-        "KA-S5-AUSFALL-2026"
-       ]
+       "id": "KA-S5-DAUER",
+       "art": "ANGABE",
+       "fall": "Flut in der Provinz Benguela, April 2026",
+       "text": "Erlebter Ausfall: Die Flut in der Provinz Benguela im April 2026 unterbrach die Bahn zwischen Lobito und Huambo für zwei Monate; am 15.06.2026 erreichte der erste Kupferzug aus der DR Kongo wieder Lobito.",
+       "hinweis": "Unterbrochen war der Bahnzulauf Lobito–Huambo, nicht der Hafen selbst; für die Kette ruhte damit der Anodenweg über Lobito (Ivanhoe: Verschiffung bis Juni ausgesetzt). Strecke Huambo–Luau lief weiter; LAR hielt Fracht über die Plattform Dango multimodal in Gang (Mengen unbekannt).",
+       "von": "2026-04",
+       "bis": "2026-06-15",
+       "belege": [
+        {
+         "rolle": "hauptbeleg",
+         "zitat": "following the reopening of the railway section between Lobito and Huambo",
+         "fundstelle": "lar-restart2026.txt",
+         "quelle": "kb:lar_restart2026"
+        },
+        {
+         "rolle": "zusatzbeleg",
+         "zitat": "Rail traffic on this section was interrupted for two months because of the severe floods that affected Benguela Province in April 2026.",
+         "fundstelle": "lar-restart2026.txt",
+         "quelle": "kb:lar_restart2026"
+        },
+        {
+         "rolle": "zusatzbeleg",
+         "zitat": "LAR maintained cargo flows through a multimodal contingency solution operated from the Dango Multimodal Platform",
+         "fundstelle": "lar-restart2026.txt",
+         "quelle": "kb:lar_restart2026"
+        }
+       ],
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-07",
+        "herkunft": "Zweitprüfung BESTAETIGT 2026-12-07 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
+        "pruef_id": "AKD1",
+        "pruefmodell": "claude-sonnet-5-5"
+       },
+       "referenz": [],
+       "wert": 2,
+       "einheit": "Monate",
+       "rechnung": null,
+       "status": "BELEGT"
       },
       "ausweich": {
        "alternativen": [
@@ -22412,11 +22514,44 @@
        }
       ],
       "dauer": {
-       "status": "UNBEKANNT",
-       "grund": "Keine gelesene Quelle nennt eine Ausfall- oder Wiederanlaufdauer für Hafen Lobito selbst.",
-       "referenz": [
-        "KA-S5-AUSFALL-2026"
-       ]
+       "id": "KA-S5-DAUER",
+       "art": "ANGABE",
+       "fall": "Flut in der Provinz Benguela, April 2026",
+       "text": "Erlebter Ausfall: Die Flut in der Provinz Benguela im April 2026 unterbrach die Bahn zwischen Lobito und Huambo für zwei Monate; am 15.06.2026 erreichte der erste Kupferzug aus der DR Kongo wieder Lobito.",
+       "hinweis": "Unterbrochen war der Bahnzulauf Lobito–Huambo, nicht der Hafen selbst; für die Kette ruhte damit der Anodenweg über Lobito (Ivanhoe: Verschiffung bis Juni ausgesetzt). Strecke Huambo–Luau lief weiter; LAR hielt Fracht über die Plattform Dango multimodal in Gang (Mengen unbekannt).",
+       "von": "2026-04",
+       "bis": "2026-06-15",
+       "belege": [
+        {
+         "rolle": "hauptbeleg",
+         "zitat": "following the reopening of the railway section between Lobito and Huambo",
+         "fundstelle": "lar-restart2026.txt",
+         "quelle": "kb:lar_restart2026"
+        },
+        {
+         "rolle": "zusatzbeleg",
+         "zitat": "Rail traffic on this section was interrupted for two months because of the severe floods that affected Benguela Province in April 2026.",
+         "fundstelle": "lar-restart2026.txt",
+         "quelle": "kb:lar_restart2026"
+        },
+        {
+         "rolle": "zusatzbeleg",
+         "zitat": "LAR maintained cargo flows through a multimodal contingency solution operated from the Dango Multimodal Platform",
+         "fundstelle": "lar-restart2026.txt",
+         "quelle": "kb:lar_restart2026"
+        }
+       ],
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-07",
+        "herkunft": "Zweitprüfung BESTAETIGT 2026-12-07 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
+        "pruef_id": "AKD1",
+        "pruefmodell": "claude-sonnet-5-5"
+       },
+       "referenz": [],
+       "wert": 2,
+       "einheit": "Monate",
+       "rechnung": null,
+       "status": "BELEGT"
       },
       "ausweich": {
        "alternativen": [
@@ -27954,7 +28089,8 @@
    "standorte": 8,
    "tonnen_bekannt": 5,
    "euro_abgeleitet": 4,
-   "dauer_bekannt": 0,
+   "dauer_bekannt": 2,
+   "dauer_kandidat": 0,
    "je_knoten": [
     {
      "standort": "S1",
@@ -27969,7 +28105,7 @@
      },
      "tonnen": "BELEGT",
      "euro": "ABGELEITET",
-     "dauer": "UNBEKANNT",
+     "dauer": "ABGELEITET",
      "eigentuemer_knoten": "BELEGT"
     },
     {
@@ -28033,7 +28169,7 @@
      },
      "tonnen": "RECHNUNG",
      "euro": "ABGELEITET",
-     "dauer": "UNBEKANNT",
+     "dauer": "BELEGT",
      "eigentuemer_knoten": "UNBEKANNT"
     },
     {

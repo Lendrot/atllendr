@@ -506,7 +506,7 @@ function knotenPanel(daten) {
   const KA = daten.knoten_ausfall; if (!KA) { $('knoten').hidden = true; return; }
   $('knoten-knoepfe').innerHTML = KA.knoten.map(k => knotenKnopf(k)).join('');
   const m = KA.messung;
-  $('knoten-mess').innerHTML = `<b>${m.knoten} von ${m.standorte} Knoten</b> simulierbar · Tonnen bekannt ${m.tonnen_bekannt}/${m.knoten} · Euro abgeleitet ${m.euro_abgeleitet}/${m.knoten} · Dauer bekannt ${m.dauer_bekannt}/${m.knoten} (Ansicht Belegt)`;
+  $('knoten-mess').innerHTML = `<b>${m.knoten} von ${m.standorte} Knoten</b> simulierbar · Tonnen bekannt ${m.tonnen_bekannt}/${m.knoten} · Euro abgeleitet ${m.euro_abgeleitet}/${m.knoten} · Dauer belegt ${m.dauer_bekannt}/${m.knoten} (Ansicht Belegt)`;
 }
 function knotenHtml(daten, id) {
   const KA = daten.knoten_ausfall, K = KA.knoten.find(k => k.standort === id), a = K.ansichten[status.ansicht], Q = daten.quellen;
@@ -549,7 +549,14 @@ function knotenHtml(daten, id) {
   euro += a.annahmen_mengen.map(x => `<div class="annahme-box" data-annahme-knoten="${esc(x.verbindung)}"><b>Annahme ${esc(x.verbindung)}</b> ${esc(S[x.von].kurz)} → ${esc(S[x.nach].kurz)}: ${zahl(x.wert)} ${esc(x.einheit)} `
     + `<span class="chip a">Annahme · ${esc(x.annahme.id)} · Konfidenz ${konf(x.annahme.konfidenz)}</span><div class="hinweis">${esc(x.annahme.begruendung)} · nicht belegt, nicht freigegeben</div></div>`).join('');
   const angabe = i => { const x = AN[i]; return `<div data-angabe="${esc(i)}"><b>${esc(x.text)}</b> ${statusChip('BELEGT')}${belegeHtml(x.belege, Q)}</div>`; };
-  const dauer = `<b>${esc(K.kurz)} selbst:</b> <span class="unbekannt">unbekannt</span>. ${esc(a.dauer.grund)}` + (a.dauer.referenz.length ? `<p style="margin:6px 0 2px">Belegter Vergleichsfall:</p>${a.dauer.referenz.map(angabe).join('')}` : '');
+  const du = a.dauer;
+  const dauer = (du.status === 'UNBEKANNT' ? `<b>${esc(K.kurz)} selbst:</b> <span class="unbekannt">unbekannt</span>. ${esc(du.grund)}`
+    : `<div data-dauer="${esc(du.id)}"><b>${zahl(du.wert)} ${esc(du.einheit)}</b> ${statusChip(du.status)} <small>(erlebter Ausfall: ${esc(du.fall)})</small>`
+      + (du.rechnung ? `<div class="rechnung" data-rechnung>Rechnung: ${esc(du.rechnung)}</div>` : '')
+      + `<div>${esc(du.text)}</div><div class="hinweis">${esc(du.hinweis)}</div>`
+      + (du.zweitpruefung ? `<div class="hinweis" data-dauer-zweit>${esc(du.zweitpruefung.herkunft)} (${esc(du.zweitpruefung.pruef_id)})</div>` : `<div class="hinweis">${esc(du.grund)}</div>`)
+      + `${belegeHtml(du.belege, Q)}<p class="hinweis">Vergangener Ausfall mit belegter Dauer; keine Vorhersage für den nächsten Ausfall.</p></div>`)
+    + (du.referenz.length ? `<p style="margin:6px 0 2px">Belegter Vergleichsfall:</p>${du.referenz.map(angabe).join('')}` : '');
   const ausweich = (a.ausweich.alternativen.length ? `<p style="margin:2px 0">${a.ausweich.alternativen.length} Ausweichstandorte mit belegtem Bezug (türkis auf dem Globus):</p><ul>`
       + a.ausweich.alternativen.map(i => ALT[i]).map(x => `<li><button type="button" class="link" data-alternative="${esc(x.id)}">${esc(x.kurz)}</button> <small>${kapazitaetKurz(x)}</small></li>`).join('') + '</ul>'
     : '<p class="hinweis">Keine Ausweichwege erfasst.</p>') + a.ausweich.umweg.map(angabe).join('');
