@@ -2668,8 +2668,8 @@
       "2025-09-30"
      ],
      "evidenz": "FACT",
-     "freigabe": "KANDIDAT",
-     "freigabe_herkunft": "Pilot-Paket PILOT-PRYSMIAN-2-2026-11-10, REVIEW_REQUIRED",
+     "freigabe": "FREIGEGEBEN",
+     "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-07 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden) – Pilot-Paket PILOT-PRYSMIAN-2-2026-11-10",
      "stand": "2026-11-03",
      "grund_unbekannt": null,
      "belege": [
@@ -25005,14 +25005,26 @@
         "M-S7-DRAHTPRODUKTION"
        ],
        "formel": "869 kt = 869.000 t",
-       "freigabe": "KANDIDAT",
+       "freigabe": "FREIGEGEBEN",
        "hinweis": "Drahtproduktion von Aurubis im Geschäftsjahr 2024/25 (alle Werke, alle Herkünfte, nicht nur Kamoa-Anoden). Daran hängen die Drahtabnehmer wie Prysmian.",
        "kapazitaet": null,
        "fracht": null
       },
       "euro": {
-       "status": "UNBEKANNT",
-       "grund": "Wert = Tonnen × LME-Kasse ÷ EZB-Kurs ist eine Ableitung; erlaubt nur aus freigegebenen Eingängen (Regel ABGELEITET). Die Menge ist belegt, aber noch nicht zweitgeprüft (Kandidat). In „Mit Annahmen“ als markierte Rechnung."
+       "status": "ABGELEITET",
+       "wert": 10458.6,
+       "einheit": "Mio. € (Metallwert)",
+       "zeitraum": [
+        "2024-10-01",
+        "2025-09-30"
+       ],
+       "rechnung": {
+        "formel": "869.000 t × 13.225,5 US$/t (LME Kupfer Kasse (Grade A), 2026-11-17) ÷ 1,0989 US$ je € (EZB-Referenzkurs, 2026-11-17) = 10.458,6 Mio. €",
+        "preis_usd_t": 13225.5,
+        "kurs_usd_je_eur": 1.0989,
+        "tonnen": 869000
+       },
+       "hinweis": "Ableitung (nie Fakt): Menge freigegeben (Freigabe-Ledger bzw. Zweitprüfung) mal LME-Kasse ÷ EZB-Kurs. Metallwert des enthaltenen Kupfers, kein Lieferpreis; Mengenzeitraum und Preisdatum fallen auseinander."
       },
       "annahmen_mengen": [],
       "dauer": {
@@ -25982,13 +25994,13 @@
         "M-S7-DRAHTPRODUKTION"
        ],
        "formel": "869 kt = 869.000 t",
-       "freigabe": "KANDIDAT",
+       "freigabe": "FREIGEGEBEN",
        "hinweis": "Drahtproduktion von Aurubis im Geschäftsjahr 2024/25 (alle Werke, alle Herkünfte, nicht nur Kamoa-Anoden). Daran hängen die Drahtabnehmer wie Prysmian.",
        "kapazitaet": null,
        "fracht": null
       },
       "euro": {
-       "status": "RECHNUNG",
+       "status": "ABGELEITET",
        "wert": 10458.6,
        "einheit": "Mio. € (Metallwert)",
        "zeitraum": [
@@ -26001,7 +26013,7 @@
         "kurs_usd_je_eur": 1.0989,
         "tonnen": 869000
        },
-       "hinweis": "Nur Ansicht „Mit Annahmen“: Rechnung aus nicht freigegebenen Eingängen; Metallwert zur LME-Kasse, kein Lieferpreis."
+       "hinweis": "Ableitung (nie Fakt): Menge freigegeben (Freigabe-Ledger bzw. Zweitprüfung) mal LME-Kasse ÷ EZB-Kurs. Metallwert des enthaltenen Kupfers, kein Lieferpreis; Mengenzeitraum und Preisdatum fallen auseinander."
       },
       "annahmen_mengen": [
        {
@@ -27941,7 +27953,7 @@
    "knoten": 8,
    "standorte": 8,
    "tonnen_bekannt": 5,
-   "euro_abgeleitet": 3,
+   "euro_abgeleitet": 4,
    "dauer_bekannt": 0,
    "je_knoten": [
     {
@@ -28052,7 +28064,7 @@
       "ANNAHME": 0
      },
      "tonnen": "BELEGT",
-     "euro": "UNBEKANNT",
+     "euro": "ABGELEITET",
      "dauer": "UNBEKANNT",
      "eigentuemer_knoten": "BELEGT"
     },
