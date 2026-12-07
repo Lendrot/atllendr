@@ -496,7 +496,7 @@ const STATUS_TEXT = {BELEGT: ['belegt', 'f'], RECHNUNG: ['Rechnung aus belegten 
   ABGELEITET: ['abgeleitet', 'r'], KANDIDAT: ['Kandidat', 'k']};
 const statusChip = st => `<span class="chip ${STATUS_TEXT[st][1]}" data-status="${esc(st)}">${esc(STATUS_TEXT[st][0])}</span>`;
 function ausfallAnsicht(daten, id) { return daten.ausfall.glieder.find(g => g.standort === id).ansichten[status.ansicht]; }
-// --- Knoten-Ausfall: "Ausfall simulieren" am Hafen, wer hängt an diesem Knoten? (Eddie 2026-12-06) ---------------------------
+// --- Knoten-Ausfall: "Ausfall simulieren" an jedem Knoten der Kette (zuerst Hafen Lobito), wer hängt daran? (Eddie 2026-12-06) ---
 // Alles steht fertig in kette.json (knoten_ausfall, gerechnet von scripts/analysis/kupferkette/knoten.py); die Seite zeigt nur an.
 function knotenAnsicht(daten, id) { return daten.knoten_ausfall?.knoten.find(k => k.standort === id)?.ansichten[status.ansicht] || null; }
 function knotenKnopf(k, gross = true) {
@@ -505,13 +505,13 @@ function knotenKnopf(k, gross = true) {
 function knotenPanel(daten) {
   const KA = daten.knoten_ausfall; if (!KA) { $('knoten').hidden = true; return; }
   $('knoten-knoepfe').innerHTML = KA.knoten.map(k => knotenKnopf(k)).join('');
-  const m = KA.messung, z = m.zaehler;
-  $('knoten-mess').innerHTML = `${esc(KA.knoten[0].kurz)}: <b>${m.beteiligte} Beteiligte</b> (${z.BELEGT} belegt, ${z.ABGELEITET} abgeleitet, ${z.KANDIDAT} Kandidat) · ${m.eigentuemer} Eigentümer bis oben · Tonnen ${esc(STATUS_TEXT[m.tonnen][0])} · Euro ${esc(STATUS_TEXT[m.euro][0])} · Dauer ${esc(STATUS_TEXT[m.dauer][0])}`;
+  const m = KA.messung;
+  $('knoten-mess').innerHTML = `<b>${m.knoten} von ${m.standorte} Knoten</b> simulierbar · Tonnen bekannt ${m.tonnen_bekannt}/${m.knoten} · Euro abgeleitet ${m.euro_abgeleitet}/${m.knoten} · Dauer bekannt ${m.dauer_bekannt}/${m.knoten} (Ansicht Belegt)`;
 }
 function knotenHtml(daten, id) {
   const KA = daten.knoten_ausfall, K = KA.knoten.find(k => k.standort === id), a = K.ansichten[status.ansicht], Q = daten.quellen;
   const S = Object.fromEntries(daten.standorte.map(s => [s.id, s])), V = Object.fromEntries(daten.verbindungen.map(v => [v.id, v]));
-  const M = Object.fromEntries(daten.standorte.flatMap(s => s.mengen.map(m => [m.id, m])));
+  const M = Object.fromEntries([...daten.standorte, ...daten.verbindungen].flatMap(s => s.mengen.map(m => [m.id, m])));
   const D = Object.fromEntries(K.durchlauf.map(d => [d.id, d])), AN = Object.fromEntries(K.angaben.map(x => [x.id, x]));
   const ALT = Object.fromEntries((daten.alternativen || []).map(x => [x.id, x]));
   const weg = w => w.map(v => `${esc(v)}${V[v].ebene === 'ANNAHME' ? ' <i class="am">(Annahme)</i>' : ''}`).join(' + ');
@@ -538,35 +538,39 @@ function knotenHtml(daten, id) {
     + `<p class="hinweis">${letzte.length} letzte Eigentümer bzw. oberste Gesellschaften; dazwischen ${a.eigentuemer.length - letzte.length} Zwischengesellschaften (je Beteiligtem oben).</p>`;
   const folge = (titel, st, inhalt) => `<div class="folge" data-folge="${esc(titel)}"><h3>${esc(titel)} ${statusChip(st)}</h3>${inhalt}</div>`;
   const t = a.tonnen, e = a.euro;
+  const menge = t.art === 'MENGE';
   const tonnen = t.status === 'UNBEKANNT' ? `<span class="unbekannt">unbekannt</span>. ${esc(t.grund)}`
-    : `<b>rund ${zahl(t.wert)} ${esc(t.einheit)}</b> <small>(${esc(zeitraum({zeitraum: t.zeitraum}))})</small> ${statusChip(t.freigabe === 'FREIGEGEBEN' ? 'ABGELEITET' : 'KANDIDAT')}`
-      + `<div class="rechnung" data-rechnung>Rechnung: ${esc(t.formel)}</div><div class="hinweis">${esc(t.hinweis)}</div>`
-      + `<details class="kn-beleg"><summary>Eingänge der Rechnung und weitere Mengen am Hafen</summary>${[...t.eingaben, t.kapazitaet, t.fracht].filter(Boolean).map(i => mengeHtml(M[i], Q, daten)).join('')}</details>`;
+    : `<b>${menge ? '' : 'rund '}${zahl(t.wert)} ${esc(t.einheit)}</b> <small>(${esc(zeitraum({zeitraum: t.zeitraum}))})</small> `
+      + (menge ? `<span class="chip ${t.freigabe === 'FREIGEGEBEN' ? 'f' : 'k'}" data-freigabe="${esc(t.freigabe)}">${t.freigabe === 'FREIGEGEBEN' ? 'freigegeben' : 'Kandidat'}</span>` : statusChip(t.freigabe === 'FREIGEGEBEN' ? 'ABGELEITET' : 'KANDIDAT'))
+      + (t.formel ? `<div class="rechnung" data-rechnung>${menge ? 'Umrechnung' : 'Rechnung'}: ${esc(t.formel)}</div>` : '') + `<div class="hinweis">${esc(t.hinweis)}</div>`
+      + `<details class="kn-beleg"><summary>${menge ? 'Quelle der Menge' : 'Eingänge der Rechnung'} und weitere Mengen an ${esc(K.kurz)}</summary>${[...t.eingaben, t.kapazitaet, t.fracht].filter(Boolean).map(i => mengeHtml(M[i], Q, daten)).join('')}</details>`;
   let euro = e.status === 'UNBEKANNT' ? `<b>Belegt:</b> <span class="unbekannt">unbekannt</span>. ${esc(e.grund)}`
     : `<b>rund ${zahl(e.wert)} ${esc(e.einheit)}</b> ${e.status === 'RECHNUNG' ? '<span class="chip a">nur „Mit Annahmen“</span>' : ''}<div class="rechnung" data-rechnung>${esc(e.rechnung.formel)}</div>${e.hinweis ? `<div class="hinweis">${esc(e.hinweis)}</div>` : ''}`;
   euro += a.annahmen_mengen.map(x => `<div class="annahme-box" data-annahme-knoten="${esc(x.verbindung)}"><b>Annahme ${esc(x.verbindung)}</b> ${esc(S[x.von].kurz)} → ${esc(S[x.nach].kurz)}: ${zahl(x.wert)} ${esc(x.einheit)} `
     + `<span class="chip a">Annahme · ${esc(x.annahme.id)} · Konfidenz ${konf(x.annahme.konfidenz)}</span><div class="hinweis">${esc(x.annahme.begruendung)} · nicht belegt, nicht freigegeben</div></div>`).join('');
   const angabe = i => { const x = AN[i]; return `<div data-angabe="${esc(i)}"><b>${esc(x.text)}</b> ${statusChip('BELEGT')}${belegeHtml(x.belege, Q)}</div>`; };
-  const dauer = `<b>Hafen selbst:</b> <span class="unbekannt">unbekannt</span>. ${esc(a.dauer.grund)}` + (a.dauer.referenz.length ? `<p style="margin:6px 0 2px">Belegter Vergleichsfall:</p>${a.dauer.referenz.map(angabe).join('')}` : '');
-  const ausweich = (a.ausweich.alternativen.length ? `<p style="margin:2px 0">${a.ausweich.alternativen.length} andere Exporthäfen mit belegtem Bezug (türkis auf dem Globus):</p><ul>`
+  const dauer = `<b>${esc(K.kurz)} selbst:</b> <span class="unbekannt">unbekannt</span>. ${esc(a.dauer.grund)}` + (a.dauer.referenz.length ? `<p style="margin:6px 0 2px">Belegter Vergleichsfall:</p>${a.dauer.referenz.map(angabe).join('')}` : '');
+  const ausweich = (a.ausweich.alternativen.length ? `<p style="margin:2px 0">${a.ausweich.alternativen.length} Ausweichstandorte mit belegtem Bezug (türkis auf dem Globus):</p><ul>`
       + a.ausweich.alternativen.map(i => ALT[i]).map(x => `<li><button type="button" class="link" data-alternative="${esc(x.id)}">${esc(x.kurz)}</button> <small>${kapazitaetKurz(x)}</small></li>`).join('') + '</ul>'
     : '<p class="hinweis">Keine Ausweichwege erfasst.</p>') + a.ausweich.umweg.map(angabe).join('');
-  const hafen = a.eigentuemer_knoten.status === 'UNBEKANNT' ? `<div class="ub" data-unbekannt><b>Eigentümer des Hafens:</b> <span class="unbekannt">unbekannt</span><br>${esc(a.eigentuemer_knoten.grund)}</div>` : '';
+  const ek = a.eigentuemer_knoten;
+  const hafen = ek.status === 'UNBEKANNT' ? `<div class="ub" data-unbekannt data-knoten-eigner><b>Eigentümer von ${esc(K.kurz)}:</b> <span class="unbekannt">unbekannt</span><br>${esc(ek.grund)}</div>`
+    : `<h3 class="kn-gruppe">Eigentümer von ${esc(K.kurz)}</h3><div data-knoten-eigner>${eigner({eigentuemer: ek.eigentuemer, gesellschaft: ek.gesellschaft})}</div>`;
   const kunde = a.kunde ? `<p class="hinweis" data-kunde><b>Für ${esc(S[a.kunde.standort].kurz)}:</b> ${esc(a.kunde.lage)}</p>` : '';
   return `<h2>Ausfall simulieren: ${esc(K.name)}</h2><p class="eyebrow">Wer hängt an diesem Knoten? · Ansicht ${status.ansicht === 'annahmen' ? 'Mit Annahmen' : 'Belegt'} · Schlussfolgerung, kein Fakt</p>`
     + `<div class="lage" data-lage><b>${esc(K.frage)}</b><br>${esc(a.lage)}</div>${kunde}`
-    + `<p class="hinweis">Rot auf dem Globus: Wege über ${esc(K.kurz)}; rot umrandet: Beteiligte. Status: belegt = Verbindung zum Hafen oder Zitat nennt den Hafen; abgeleitet = über freigegebene Verbindungen dahinter; Kandidat = über eine noch nicht freigegebene Verbindung.</p>`
+    + `<p class="hinweis">Rot auf dem Globus: Wege über ${esc(K.kurz)}; rot umrandet: Beteiligte. Status: belegt = freigegebene Verbindung zum Knoten oder Zitat nennt den Knoten; abgeleitet = über freigegebene Verbindungen dahinter; Kandidat = über eine noch nicht freigegebene Verbindung.</p>`
     + gruppen + hafen
     + `<h3 class="kn-gruppe">Eigentümer bis oben (${letzte.length})</h3>${eignerListe}`
     + `<div class="folgen">`
-    + folge(`Tonnen über ${K.kurz}`, t.status, tonnen)
+    + folge(`Tonnen an ${K.kurz}`, t.status, tonnen)
     + folge('Wert in Euro', e.status, euro)
     + folge('Dauer eines Ausfalls', a.dauer.status, dauer)
     + folge('Ausweichwege', a.ausweich.alternativen.length ? 'BELEGT' : 'UNBEKANNT', ausweich)
     + `</div><p class="hinweis">${KA.regeln.map(esc).join(' ')}</p>`;
 }
-const GRUPPE_TEXT = {LIEFERANT: 'Liefern über den Hafen', HAENDLER: 'Händler', ABNEHMER: 'Abnehmer hinter dem Hafen', VORSTUFE: 'Vorstufen (Mine, Aufbereitung)',
-                     ABNEHMER_MITTELBAR: 'Abnehmer der Abnehmer', BETREIBER: 'Betreiber des Hafens'};
+const GRUPPE_TEXT = {LIEFERANT: 'Lieferanten des Knotens', HAENDLER: 'Händler', ABNEHMER: 'Abnehmer des Knotens', VORSTUFE: 'Vorstufen der Lieferanten',
+                     ABNEHMER_MITTELBAR: 'Abnehmer der Abnehmer', BETREIBER: 'Betreiber des Knotens'};
 
 function ausfallKnoepfe(daten) {
   const S = Object.fromEntries(daten.standorte.map(s => [s.id, s])), m = daten.ausfall.messung;
@@ -893,7 +897,7 @@ async function start() {
   $('glieder').addEventListener('click', e => { const b = e.target.closest('[data-glied]'); if (b) waehle({typ: 'standort', id: b.dataset.glied}); });
   $('liste').addEventListener('click', e => { const b = e.target.closest('[data-verbindung]'); if (b) waehle({typ: 'verbindung', id: b.dataset.verbindung}); });
   $('panel').addEventListener('click', e => { const b = e.target.closest('[data-alternative]'); if (b) waehle({typ: 'alternative', id: b.dataset.alternative}); });
-  $('panel').addEventListener('click', e => {   // Knopf "Ausfall simulieren" (Kasten oben und im Detail des Hafens); Beteiligte im Ergebnis öffnen ihr Glied
+  $('panel').addEventListener('click', e => {   // Knopf "Ausfall simulieren" (Kasten oben und im Detail jedes Knotens); Beteiligte im Ergebnis öffnen ihr Glied
     const k = e.target.closest('[data-knoten]');
     if (k) { waehle(status.auswahl?.typ === 'knoten' && status.auswahl.id === k.dataset.knoten && k.closest('#knoten-knoepfe') ? null : {typ: 'knoten', id: k.dataset.knoten}); $('detail').scrollIntoView({block: 'start'}); return; }
     const g = e.target.closest('[data-beteiligter] [data-glied]'); if (g) { e.stopPropagation(); waehle({typ: 'standort', id: g.dataset.glied}); }

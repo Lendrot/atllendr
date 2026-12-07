@@ -241,7 +241,7 @@ function seiteEins(daten, opt, qv, S) {
   const an = opt.ansicht === 'annahmen', zeigen = o => an || o.ebene !== 'ANNAHME', ek = daten.eigentumskette;
   // Mengen des Knoten-Ausfalls (Anteil über den Hafen, Anodenproduktion, Bahnkapazität, Fracht) stehen nur auf /kupferkette/?knoten=…,
   // nicht in der Glieder-Tabelle (Seite 1 hat keinen Platz; sie beantworten die Knotenfrage, nicht die Kette).
-  const nurKnoten = new Set((daten.knoten_ausfall?.knoten || []).flatMap(k => { const t = k.ansichten.belegt.tonnen; return [...(t.eingaben || []), t.kapazitaet, t.fracht]; }));
+  const nurKnoten = new Set((daten.knoten_ausfall?.knoten || []).flatMap(k => { const t = k.ansichten.belegt.tonnen; return t.art === 'MENGE' ? [t.kapazitaet, t.fracht] : [...(t.eingaben || []), t.kapazitaet, t.fracht]; }));
   const zeilen = daten.standorte.map(s => {
     const glied = [B(`${nrPdf(daten, s)}. ${s.kurz}`), s.land ? T(`(${s.land})`, 'n', F.muted) : null];
     const mengen = s.mengen.filter(zeigen).filter(m => m.groesse !== 'BETREIBER' && !nurKnoten.has(m.id));
