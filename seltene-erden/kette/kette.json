@@ -1495,11 +1495,11 @@
   ]
  },
  "eingaben": {
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "e720e088c7aaef44b687807f1d394c2b7ce8a4cf4fe74833e4d6035898f24135",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "1bb0333ad70ec476d3e60339ae406a139e7f55dec2b246aca4c7ff1a3691adde",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/mengen/annahmen-snapshot.json": "5169bc01abcdff017b11b6e2e0bdb0abbc934a843f86a8fbbf4dbdd3585165b1",
-  "analysis/rohstoffe/mengen/mengen.json": "83eb82f85ec56a551a01ebaf57c79d4b74add31b00a61c29c297c7b171af3cc8",
-  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "06547833fe40ebe5a2c1b6da97cbe1b45bc454f47b5d9d9b0da7592481390ef2",
+  "analysis/rohstoffe/mengen/mengen.json": "f900bb556005c27bd07f3b5ca50d99650f9e441884779dc4d349fd1a16326fc9",
+  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "f6552c56d6c0b6fd59b256ff07d4e9bcecd49aed001184e6480877fd85c9adbf",
   "analysis/rohstoffe/seltene-erden/kandidaten.json": "a5202855d2bd42654475a6577d173498a3f1da70f754c76f6cb54e1772e1648b",
   "analysis/rohstoffe/seltene-erden/markt.json": "d8c04d2dd60eb2cf0200450597debce98f8fc4d602063b8b6757a4e79a469d9e"
  },
@@ -1522,6 +1522,21 @@
  },
  "preisbasis": null,
  "preisbasis_grund": "Keine tägliche Notierung aus lesbarer, freigegebener Quelle (Oxidpreise nur bei Preisagenturen, lizenzpflichtig); auch kein Jahres-Mischpreis im Repo, Wert bleibt unbekannt.",
+ "referenzpreis": {
+  "art": "Durchschnittlicher Verkaufspreis Lynas, alle Seltenerdprodukte (ohne Preisanpassungen)",
+  "datum": "2026-09-30",
+  "einheit": "A$/kg",
+  "freigabe": "FREIGEGEBEN",
+  "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-09 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
+  "hinweis": "Mischpreis über alle Produkte eines Herstellers (NdPr, SEG/HRE u. a.), keine Börsennotierung.",
+  "quelle": "Lynas Rare Earths Ltd, Quarterly Report for the period ended 30 September 2026",
+  "stand": "2026-12-09",
+  "takt": "QUARTAL",
+  "url": "https://announcements.asx.com.au/asxpdf/20261029/pdf/075xzndxqk7000.pdf",
+  "wert": 102.1,
+  "zeitraum": "Quartal Juli bis September 2026",
+  "zitat": "FOR THE PERIOD ENDED 30 SEPTEMBER 2026 … rare earth products during the period was a record A$102.1/kg."
+ },
  "regeln": [
   "Nur freigegebene Flüsse (analysis/rohstoffe/fluss-freigaben.jsonl); jedes Zitat steht wörtlich in der gepinnten Textkopie.",
   "Evidenzstatus wie im Generator-Datensatz: FACT nur für freigegebene Flüsse nach Eddies Entscheidung vom 2026-11-16 (fakt-entscheidung.json), nie VERIFIED oder APPROVED.",
@@ -2005,8 +2020,42 @@
     "status": "APPROVED (HQ_CITY)",
     "url": "https://www.wikidata.org/wiki/Q569907"
    },
-   "risiko": [],
-   "risiko_grund": "Länderanteil nur für Förderstufe",
+   "risiko": [
+    {
+     "art": "BETRIEB",
+     "art_text": "Störung/Betriebsrisiko",
+     "belege": [
+      {
+       "abgerufen": "2026-12-09",
+       "fundstelle": "PDF-Seite 23, Abschnitt Kosten (管理费用变动原因说明)",
+       "herausgeber": "China Northern Rare Earth (Group) High-Tech Co., Ltd. (北方稀土, SSE 600111)",
+       "textkopie": "analysis/research/seltene-erden-flows-v1/raw/nr-ar-2025-p23.txt",
+       "titel": "2025年年度报告 (Jahresbericht 2025, cninfo)",
+       "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225118607.PDF",
+       "zitat": "管理费用变动原因说明：报告期内，公司职工薪酬、修理费和停产损 失同比增加。"
+      },
+      {
+       "abgerufen": "2026-12-09",
+       "fundstelle": "PDF-Seite 196, Anhang 64. 管理费用 (Tabelle, Textkopie -layout)",
+       "herausgeber": "China Northern Rare Earth (Group) High-Tech Co., Ltd. (北方稀土, SSE 600111)",
+       "textkopie": "analysis/research/seltene-erden-flows-v1/raw/nr-ar-2025-p196-layout.txt",
+       "titel": "2025年年度报告 (Jahresbericht 2025, cninfo)",
+       "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225118607.PDF",
+       "zitat": "其他说明：无 64.管理费用 √适用 □不适用 单位：元 币种：人民币 项目 本期发生额 上期发生额 … 停产损失 42,868,899.81 19,832,168.15"
+      }
+     ],
+     "bezug": "STANDORT",
+     "evidenz": "BELEGT",
+     "freigabe": "FREIGEGEBEN",
+     "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-09 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
+     "id": "SR-SE-03",
+     "quelle": "China Northern Rare Earth (Group) High-Tech Co., Ltd. (北方稀土, SSE 600111), 2025年年度报告 (Jahresbericht 2025, cninfo)",
+     "text": "China Northern Rare Earth weist für 2025 Stillstandsverluste (停产损失) von 42,9 Mio. RMB aus (2024: 19,8 Mio. RMB); laut Jahresbericht stiegen die Verwaltungskosten u. a. wegen höherer Reparaturkosten und Stillstandsverluste. Welche Werke stillstanden und wie lange, nennt der Bericht nicht.",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225118607.PDF",
+     "zitat": "管理费用变动原因说明：报告期内，公司职工薪酬、修理费和停产损 失同比增加。"
+    }
+   ],
+   "risiko_grund": null,
    "risiko_land": {
     "belege": [
      {
@@ -2489,7 +2538,7 @@
   }
  ],
  "tiefe": {
-  "belegt": 21,
+  "belegt": 22,
   "dimensionen": [
    "Eigentümer/Betreiber",
    "Standort",
@@ -2499,7 +2548,7 @@
    "Risiko"
   ],
   "gesamt": 30,
-  "mit_annahmen": 29,
+  "mit_annahmen": 30,
   "zeilen": [
    {
     "felder": {
@@ -2528,7 +2577,7 @@
      "Eigentümer/Betreiber": "belegt",
      "Lieferbeziehung": "belegt",
      "Menge": "unbekannt",
-     "Risiko": "unbekannt",
+     "Risiko": "belegt",
      "Standort": "belegt",
      "Wert": "belegt"
     },
@@ -2819,14 +2868,14 @@
   "mengen_freigegeben": 0,
   "mengen_in_tonnen": 0,
   "mengen_mit_annahmen": 3,
-  "risiko_belegt": 4,
+  "risiko_belegt": 5,
   "risikoebene_belegt": 17,
   "risikoebene_felder": 20,
   "standorte": 5,
   "standorte_mit_ort": 5,
-  "tiefe_belegt": 21,
+  "tiefe_belegt": 22,
   "tiefe_gesamt": 30,
-  "tiefe_mit_annahmen": 29,
+  "tiefe_mit_annahmen": 30,
   "verbindungen": 3,
   "verbindungen_auf_globus": 3,
   "verbindungen_freigegeben": 3,

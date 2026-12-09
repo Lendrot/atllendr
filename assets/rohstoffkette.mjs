@@ -170,10 +170,17 @@ function mengeWertDetail(v) {
   }
   return h;
 }
+// Referenzpreis (Datenregel R9): Quartals- bzw. Monatspreis eines Betreibers mit Zeitraum, Quelle und Stand; nur freigegeben in kette.json.
+function referenzHtml(r) {
+  if (!r) return '';
+  return `<p class="hinweis" id="referenzpreis" data-takt="${esc(r.takt)}" data-datum="${esc(r.datum)}"><b>Referenzpreis (${r.takt === 'QUARTAL' ? 'Quartal' : 'Monat'}):</b> `
+    + `${esc(r.art)} <b>${zahl(r.wert)} ${esc(r.einheit)}</b>, ${esc(r.zeitraum)} (bis ${esc(r.datum)}) · ${link(r.url, r.quelle)}, gelesen ${esc(r.stand)} · ${esc(r.freigabe_herkunft)}`
+    + `${r.hinweis ? ` · ${esc(r.hinweis)}` : ''}</p>`;
+}
 // Tagespreis (Abnahmeliste Punkt 9): Notierung mit Handelstag und EZB-Kurs, fertig aus kette.json; ohne Tagesnotierung der Grund.
 function preisbasisHtml(d) {
   const pb = d.preisbasis;
-  if (!pb) return `<p class="hinweis" id="preisbasis" data-preisbasis="KEIN"><b>Tagespreis:</b> <span class="unbekannt">keiner</span> – ${esc(d.preisbasis_grund)}</p>`;
+  if (!pb) return `<p class="hinweis" id="preisbasis" data-preisbasis="KEIN"><b>Tagespreis:</b> <span class="unbekannt">keiner</span> – ${esc(d.preisbasis_grund)}</p>` + referenzHtml(d.referenzpreis);
   const p = pb.preis, k = pb.kurs, v = p.veraenderung_pct;
   return `<p class="hinweis" id="preisbasis" data-preisbasis="TAG" data-handelstag="${esc(p.datum)}"><b>Tagespreis:</b> ${esc(p.art)} <b>${zahl(p.wert)} ${esc(p.einheit)}</b>, Handelstag ${esc(p.datum)}`
     + `${v !== null && v !== undefined ? ` (${v > 0 ? '+' : ''}${zahl(v)} % zum Vortag)` : ''} · ${link(p.url, p.herausgeber)}, gelesen ${esc(p.abgerufen)} · `

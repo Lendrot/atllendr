@@ -2751,11 +2751,11 @@
   ]
  },
  "eingaben": {
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "e720e088c7aaef44b687807f1d394c2b7ce8a4cf4fe74833e4d6035898f24135",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "1bb0333ad70ec476d3e60339ae406a139e7f55dec2b246aca4c7ff1a3691adde",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/mengen/annahmen-snapshot.json": "5169bc01abcdff017b11b6e2e0bdb0abbc934a843f86a8fbbf4dbdd3585165b1",
-  "analysis/rohstoffe/mengen/mengen.json": "83eb82f85ec56a551a01ebaf57c79d4b74add31b00a61c29c297c7b171af3cc8",
-  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "06547833fe40ebe5a2c1b6da97cbe1b45bc454f47b5d9d9b0da7592481390ef2",
+  "analysis/rohstoffe/mengen/mengen.json": "f900bb556005c27bd07f3b5ca50d99650f9e441884779dc4d349fd1a16326fc9",
+  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "f6552c56d6c0b6fd59b256ff07d4e9bcecd49aed001184e6480877fd85c9adbf",
   "analysis/rohstoffe/uran/kandidaten.json": "11d15a665ba735e90f2b95f5c78921f67413244c684cadafba90f48fa7418b57",
   "analysis/rohstoffe/uran/markt.json": "2041c8a09e8ee623ffc75d7495c78f6c01307a6257184939f41a5fc8d59367ef"
  },
@@ -2778,6 +2778,21 @@
  },
  "preisbasis": null,
  "preisbasis_grund": "Keine tägliche Notierung aus lesbarer, freigegebener Quelle: der U3O8-Spotpreis erscheint bei UxC und TradeTech nur für Abonnenten. Wert mit Annahmen nutzt den Durchschnittserlös Paladin GJ 2025/26.",
+ "referenzpreis": {
+  "art": "Durchschnittlicher realisierter Preis Boss Energy, U3O8",
+  "datum": "2025-12-31",
+  "einheit": "US$/lb U3O8",
+  "freigabe": "FREIGEGEBEN",
+  "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-09 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
+  "hinweis": "Neuester auf announcements.asx.com.au lesbarer Quartalswert; Paladin- und Boss-Berichte zum Quartal bis 30.9.2026 aus der Cloud nicht auffindbar. Zählt nach R9 nur bis 31.12.2026 (12 Monate).",
+  "quelle": "Boss Energy Limited, Q2 December FY26 Quarterly Report (ASX Release 28 January 2026)",
+  "stand": "2026-12-09",
+  "takt": "QUARTAL",
+  "url": "https://announcements.asx.com.au/asxpdf/20260128/pdf/06vmy3hvr654zb.pdf",
+  "wert": 74.0,
+  "zeitraum": "Quartal Oktober bis Dezember 2025",
+  "zitat": "Q2 December FY26 Quarterly Report … During the quarter, Boss recorded $39.3M (US$25.9M) of sales for 350 klbs at an average realised price … of $112.2/lb (US$74.0/lb)."
+ },
  "regeln": [
   "Nur freigegebene Flüsse (analysis/rohstoffe/fluss-freigaben.jsonl); jedes Zitat steht wörtlich in der gepinnten Textkopie.",
   "Evidenzstatus wie im Generator-Datensatz: FACT nur für freigegebene Flüsse nach Eddies Entscheidung vom 2026-11-16 (fakt-entscheidung.json), nie VERIFIED oder APPROVED.",

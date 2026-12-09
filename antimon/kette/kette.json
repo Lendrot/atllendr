@@ -1258,11 +1258,11 @@
  "eingaben": {
   "analysis/rohstoffe/antimon/kandidaten.json": "955d4a3a4c2bcd286394a8f8747c4f2c3eb18dd34d2bf839b0c23177c2349ce7",
   "analysis/rohstoffe/antimon/markt.json": "1ce538ffabf9d98288f1fe28d373d9eba5b97d2b11a3ce5ee5abdacfaa84d616",
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "e720e088c7aaef44b687807f1d394c2b7ce8a4cf4fe74833e4d6035898f24135",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "1bb0333ad70ec476d3e60339ae406a139e7f55dec2b246aca4c7ff1a3691adde",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/mengen/annahmen-snapshot.json": "5169bc01abcdff017b11b6e2e0bdb0abbc934a843f86a8fbbf4dbdd3585165b1",
-  "analysis/rohstoffe/mengen/mengen.json": "83eb82f85ec56a551a01ebaf57c79d4b74add31b00a61c29c297c7b171af3cc8",
-  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "06547833fe40ebe5a2c1b6da97cbe1b45bc454f47b5d9d9b0da7592481390ef2"
+  "analysis/rohstoffe/mengen/mengen.json": "f900bb556005c27bd07f3b5ca50d99650f9e441884779dc4d349fd1a16326fc9",
+  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "f6552c56d6c0b6fd59b256ff07d4e9bcecd49aed001184e6480877fd85c9adbf"
  },
  "erzeugt_von": "scripts/analysis/rohstoffe/rohstoffkette.py",
  "kette": {
@@ -1283,6 +1283,7 @@
  },
  "preisbasis": null,
  "preisbasis_grund": "Keine tägliche Notierung aus lesbarer, freigegebener Quelle: Antimonpreise nur bei Preisagenturen (lizenzpflichtig). Wert mit Annahmen nutzt den Jahresmittelpreis 2025 für Antimon-Metall (USGS MCS 2026), nur für Mengen als Antimon-Inhalt.",
+ "referenzpreis": null,
  "regeln": [
   "Nur freigegebene Flüsse (analysis/rohstoffe/fluss-freigaben.jsonl); jedes Zitat steht wörtlich in der gepinnten Textkopie.",
   "Evidenzstatus wie im Generator-Datensatz: FACT nur für freigegebene Flüsse nach Eddies Entscheidung vom 2026-11-16 (fakt-entscheidung.json), nie VERIFIED oder APPROVED.",

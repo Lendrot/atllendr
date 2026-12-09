@@ -3109,13 +3109,13 @@
   ]
  },
  "eingaben": {
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "e720e088c7aaef44b687807f1d394c2b7ce8a4cf4fe74833e4d6035898f24135",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "1bb0333ad70ec476d3e60339ae406a139e7f55dec2b246aca4c7ff1a3691adde",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/graphit/kandidaten.json": "82b42a882bd5a84fb26482c511e223c960d6729d3e4c5f3b495682bdfa6d109e",
   "analysis/rohstoffe/graphit/markt.json": "4278fd32ff895333b148c239d65e328c3c256f9123dcd28bbf7b32d2a540f896",
   "analysis/rohstoffe/mengen/annahmen-snapshot.json": "5169bc01abcdff017b11b6e2e0bdb0abbc934a843f86a8fbbf4dbdd3585165b1",
-  "analysis/rohstoffe/mengen/mengen.json": "83eb82f85ec56a551a01ebaf57c79d4b74add31b00a61c29c297c7b171af3cc8",
-  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "06547833fe40ebe5a2c1b6da97cbe1b45bc454f47b5d9d9b0da7592481390ef2"
+  "analysis/rohstoffe/mengen/mengen.json": "f900bb556005c27bd07f3b5ca50d99650f9e441884779dc4d349fd1a16326fc9",
+  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "f6552c56d6c0b6fd59b256ff07d4e9bcecd49aed001184e6480877fd85c9adbf"
  },
  "erzeugt_von": "scripts/analysis/rohstoffe/rohstoffkette.py",
  "kette": {
@@ -3138,6 +3138,21 @@
  },
  "preisbasis": null,
  "preisbasis_grund": "Keine tägliche Notierung aus lesbarer, freigegebener Quelle: Flockengraphit wird nicht an einer Börse gehandelt, Tagespreise nur bei Preisagenturen (lizenzpflichtig). Wert mit Annahmen nutzt den Importwert 2025 (USGS MCS 2026).",
+ "referenzpreis": {
+  "art": "Gewichteter Durchschnittspreis Syrah, Naturgraphit an Drittkunden (CIF)",
+  "datum": "2026-06-30",
+  "einheit": "US$/t Naturgraphit (CIF)",
+  "freigabe": "FREIGEGEBEN",
+  "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-09 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
+  "hinweis": "Mischpreis über Flocken- und Feingraphit eines Quartals mit nur 7 kt Absatz; der Bericht zum Quartal bis 30.9.2026 war aus der Cloud nicht lesbar.",
+  "quelle": "Syrah Resources Limited, Quarterly Activities Report for the three months ending 30 June 2026 (ASX Announcement 23 July 2026)",
+  "stand": "2026-12-09",
+  "takt": "QUARTAL",
+  "url": "https://company-announcements.afr.com/asx/syr/fd6aa8e8-8625-11f1-91f8-56ba1befffc4.pdf",
+  "wert": 736,
+  "zeitraum": "Quartal April bis Juni 2026",
+  "zitat": "FOR THE THREE MONTHS ENDING 30 JUNE 2026 … 7kt natural graphite sold and shipped to third-party customers at US$736 per tonne (CIF)1 weighted average sales price"
+ },
  "regeln": [
   "Nur freigegebene Flüsse (analysis/rohstoffe/fluss-freigaben.jsonl); jedes Zitat steht wörtlich in der gepinnten Textkopie.",
   "Evidenzstatus wie im Generator-Datensatz: FACT nur für freigegebene Flüsse nach Eddies Entscheidung vom 2026-11-16 (fakt-entscheidung.json), nie VERIFIED oder APPROVED.",
