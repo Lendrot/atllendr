@@ -110,7 +110,7 @@ export function countryReport(key,{rows,links,info,locate,ware}){
   for(const l of links){
     const f=here(l.from),t=here(l.to);if(!f&&!t)continue;
     const x=info(l.id)||{},waren=WAREN_TYPEN.has(l.type);
-    const item={link:l,info:x,ware:waren?ware(l,x):null,tonnen:x.j&&x.j[1]===1?x.j[0]:null,weg:waren?transportArt(l,x):null};
+    const item={link:l,info:x,ware:waren?ware(l,x):null,tonnen:x.j&&x.j[1]===1&&!x.k?x.j[0]:null,weg:waren?transportArt(l,x):null};
     if(f&&t)inland.push(item);
     else if(!waren)continue;
     else if(f){item.partner=locate(l.to);item.ort=l.from;item.gegen=l.to;aus.push(item);}

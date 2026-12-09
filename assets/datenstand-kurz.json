@@ -9,17 +9,17 @@
  "schema": "atlas.datenstand-kurz/1",
  "taeglich": {
   "kupfer": {
-   "abgerufen": "2026-11-19",
-   "datum": "2026-11-17",
-   "drei_monate_usd_t": 13211.0,
+   "abgerufen": "2026-12-09",
+   "datum": "2026-12-08",
+   "drei_monate_usd_t": 12160.0,
    "herausgeber": "London Metal Exchange (LME), wiedergegeben von Westmetall",
-   "kasse_eur_t": 12035.22,
-   "kasse_usd_t": 13225.5,
-   "kurs_datum": "2026-11-17",
-   "kurs_usd_je_eur": 1.0989,
-   "lagerbestand_t": 327600,
+   "kasse_eur_t": 11152.04,
+   "kasse_usd_t": 12095.5,
+   "kurs_datum": "2026-12-08",
+   "kurs_usd_je_eur": 1.0846,
+   "lagerbestand_t": 338925,
    "quelle_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash",
-   "veraenderung_kasse_pct": -1.12
+   "veraenderung_kasse_pct": 0.17
   },
   "meldungen": {
    "abgerufen": "2026-11-19",
@@ -29,7 +29,7 @@
   },
   "quellen": [
    {
-    "abgerufen": "2026-11-19",
+    "abgerufen": "2026-12-09",
     "id": "ezb-referenzkurs-usd",
     "status": "GELADEN",
     "titel": "EZB-Referenzkurs US-Dollar je Euro (täglich, über Eurostat ert_bil_eur_d)"
@@ -41,13 +41,13 @@
     "titel": "Presse-Meldungen zu Lieferengpässen (täglich, GDELT, nur Hinweise)"
    },
    {
-    "abgerufen": "2026-11-19",
+    "abgerufen": "2026-12-09",
     "id": "lbma-gold-westmetall",
     "status": "GELADEN",
     "titel": "Gold London Fixing (LBMA), US$ je Feinunze (täglich, über Westmetall)"
    },
    {
-    "abgerufen": "2026-11-19",
+    "abgerufen": "2026-12-09",
     "id": "lme-kupfer-westmetall",
     "status": "GELADEN",
     "titel": "LME Kupfer: Kassakurs, 3-Monats-Kurs und Lagerbestand (täglich, über Westmetall)"

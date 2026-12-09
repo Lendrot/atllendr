@@ -13,3 +13,10 @@ body.lese-globus-seite>.lese-split{flex:1;min-height:0;display:grid;grid-templat
 .lese-split{display:flex;flex-direction:column}
 .lese-split>.lese-globus{order:-1;height:46dvh;min-height:260px;border-bottom:1px solid #d8e5ef}
 }
+/* Layout "große Mitte" (Design-Audit 2026-11-27, ersetzt 50/50 vom 14.11.): eingebetteter Hauptglobus in der großen Mitte (~64 %),
+   Lesespalte rechts (36 %, 360–580 px). Handy unverändert: Globus oben, Text darunter. */
+@media(min-width:761px){
+body.lese-globus-seite>.lese-split{grid-template-columns:minmax(0,1fr) clamp(360px,36vw,580px)}
+.lese-split>main{grid-column:2}
+.lese-split>.lese-globus{grid-column:1;border-left:0;border-right:1px solid #d8e5ef}
+}

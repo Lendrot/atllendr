@@ -2751,11 +2751,11 @@
   ]
  },
  "eingaben": {
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "1bb0333ad70ec476d3e60339ae406a139e7f55dec2b246aca4c7ff1a3691adde",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "34f6eef4c3cfffdaa179e8f4d94bfa209e20c2547229b04675f0e5bd690ec84c",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/mengen/annahmen-snapshot.json": "5169bc01abcdff017b11b6e2e0bdb0abbc934a843f86a8fbbf4dbdd3585165b1",
-  "analysis/rohstoffe/mengen/mengen.json": "f900bb556005c27bd07f3b5ca50d99650f9e441884779dc4d349fd1a16326fc9",
-  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "f6552c56d6c0b6fd59b256ff07d4e9bcecd49aed001184e6480877fd85c9adbf",
+  "analysis/rohstoffe/mengen/mengen.json": "50f23632ea5a8fce064b52f97cbe3ded1db23c813daa24cc8ddf18e7be967477",
+  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "2a6b45eef9b1a212fd07e6006642da322b526e4e701e059a963d7b33b24a2b78",
   "analysis/rohstoffe/uran/kandidaten.json": "11d15a665ba735e90f2b95f5c78921f67413244c684cadafba90f48fa7418b57",
   "analysis/rohstoffe/uran/markt.json": "2041c8a09e8ee623ffc75d7495c78f6c01307a6257184939f41a5fc8d59367ef"
  },
@@ -4354,6 +4354,7 @@
    "freigabe_herkunft": "Claude (delegiert durch Eddie Sablah); Prüfbericht pruefbericht-2026-11-08.pdf",
    "id": "V2",
    "menge": {
+    "art": null,
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": false,

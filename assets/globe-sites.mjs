@@ -44,7 +44,7 @@ export async function attachSites(engine,host){
  function apply(){
   engine.setSites(records.filter(r=>r&&state[r.dataset.id]));
   const drawn=linkFilter?allLinks.flatMap(l=>{const c=linkFilter(l);return c==null?[]:[{...l,color:c}];}):links.filter(l=>state[l.dataset.id]);
-  const jt=l=>{const j=data.link_info?.[l.id]?.j;return j&&j[1]===1?j[0]:null;},sk=skala(drawn.map(jt));
+  const jt=l=>{const x=data.link_info?.[l.id],j=x?.j;return j&&j[1]===1&&!x.k?j[0]:null;},sk=skala(drawn.map(jt));
   engine.setSiteLinks?.(drawn.map(l=>({...l,width:sk.f(jt(l))})));
   legende.innerHTML=drawn.length?legendeHtml(sk,drawn.length,false):'';
   const url=new URL(location.href),on=datasets.filter(d=>state[d.id]).map(d=>d.id);
@@ -64,7 +64,7 @@ export async function attachSites(engine,host){
  // Menge entfällt nur bei Eigentum, Betrieb und Kontrolle (dort zählt der Anteil, es wird keine Ware bewegt).
  const OHNE_MENGE=new Set(['OWNS','PARTIALLY_OWNS','OPERATES','CONTROLS','HEADQUARTERS','betreibt']);
  // Menge und Wert (Eddie 2026-11-11): Wert = Menge laut Quelle × Referenzpreis (menge-wert.mjs), nur bei passender Preisbasis; sonst unbekannt.
- const mengeVon=x=>mengeWert({t:x.j?.[0],jahr:x.j?.[1]===1,text:x.q,basis:x.b,wertQuelle:x.g,umrechnung:x.j?.[2]},false);
+ const mengeVon=x=>mengeWert({t:x.j?.[0],jahr:x.j?.[1]===1,text:x.q,basis:x.b,wertQuelle:x.g,umrechnung:x.j?.[2],art:x.k},false);
  function gleicheAngaben(l,x){return[...(OHNE_MENGE.has(l.type)?[]:mengeVon(x).zeilen),['Stand',x.t||'unbekannt'],...(x.l?[['Länderstrom (Handelsstatistik, keine Firmenmenge)',x.l.map(z=>z[0]).join(' · ')]]:[])];}
  // Länderstrom (2026-11-11): amtlicher Länderhandel als Rahmen, nie Menge dieser Verbindung; Link zur gespeicherten Eurostat-Abfrage.
  const laenderLinks=x=>(x.l||[]).filter(z=>z[1]&&/^https:\/\//.test(z[1])).map((z,i)=>`<a class="vk-laenderstrom" href="${esc(z[1])}" target="_blank" rel="noopener">Eurostat-Abfrage${x.l.length>1?' '+(i+1):''} ↗</a>`).join(' · ');

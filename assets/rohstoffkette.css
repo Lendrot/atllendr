@@ -45,3 +45,6 @@ table.rmatrix{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;ta
 .chip.d{background:#e8f1f8;color:#1d4f73}.ab{color:#1d4f73;font-style:normal}.abgeleitet-box{border:1px solid #9cc0dc;border-radius:6px;padding:6px 8px;margin:6px 0;background:#f3f8fc;font-size:13px}
 .schild[data-art=D]{background:rgba(232,241,248,.94);color:#1d4f73;border:1px solid #9cc0dc}
 .chip.g{background:#f3e8fb;color:#5b2d82}.schaetz-box{border:1px dashed #b493d3;border-radius:6px;padding:6px 8px;margin:6px 0;background:#faf5fe;font-size:13px}
+/* Layout "große Mitte" (Design-Audit 2026-11-27, Entscheidung Claude nach Eddies "Das Layout entscheidest du"): Globus bekommt
+   die große Mitte (~64 %), die Lesespalte steht rechts als Detailspalte (36 %, 360–580 px). Handy (bis 820 px) unverändert. */
+@media(min-width:821px){.wrap{grid-template-columns:minmax(0,1fr) clamp(360px,36vw,580px)}#globus{grid-column:1}aside{grid-column:2;border-right:0;border-left:1px solid var(--line)}}

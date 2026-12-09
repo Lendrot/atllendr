@@ -95,20 +95,21 @@ export function legendeHtml(sk, n, annahme) {
  *  Gibt {zeilen: [[Bezeichnung, Klartext]], kurz: eine Zeile für Tooltip und Listen, quelleHtml: Link zur Preisquelle oder ''}. */
 export function mengeWert(m, annahme) {
   const z = [['Menge', m.wertQuelle && m.t == null ? 'unbekannt (die Quelle nennt einen Geldbetrag, keine Menge)'
-    : (m.t != null && isFinite(m.t) ? tonnenText(m.t) + (m.jahr ? ' pro Jahr' : '') + ' · laut Quelle ' : '') + (m.text || 'unbekannt')]];
+    : (m.t != null && isFinite(m.t) ? tonnenText(m.t) + (m.jahr ? ' pro Jahr' : '') + ' · laut Quelle ' : '') + (m.text || 'unbekannt')
+      + (m.art ? ' · ' + m.art + ', keine Liefermenge: zählt nicht für Bogenstärke, Summen und Wert' : '')]];
   let w = null, wt, wq = null;
   if (m.wertQuelle) {
     wq = euroMitQuelle(m.wertQuelle[0], m.wertQuelle[1], m.wertQuelle[2]);
     wt = wq.eur == null ? 'Euro unbekannt (' + wq.detail + ')' : wq.text + ' (laut Quelle ' + wq.quelle + ')';
   } else {
     w = wert(m.t, m.basis, m.jahr);
-    wt = w ? w.text + (annahme ? ' (Schätzung aus angenommener Menge)' : ' (Schätzung)') : 'unbekannt' + (m.t != null && !m.basis ? ' (kein Referenzpreis für diese Ware)' : '');
+    wt = w ? w.text + (annahme ? ' (Schätzung aus angenommener Menge)' : ' (Schätzung)') : 'unbekannt' + (m.art ? ' (' + m.art + ' ist keine Liefermenge)' : m.t != null && !m.basis ? ' (kein Referenzpreis für diese Ware)' : '');
   }
   z.push(['Wert', wt]);
   if (wq && wq.eur != null) z.push(['Kurs', wq.kursText + ' (EZB-Referenzkurs über Eurostat)']);
   if (w) z.push(['Rechnung', (m.umrechnung ? m.umrechnung + '; ' : '') + w.rechnung]);
   else if (m.umrechnung) z.push(['Rechnung', m.umrechnung]);
-  const kurz = 'Menge ' + (m.t != null && isFinite(m.t) ? tonnenText(m.t) + (m.jahr ? ' pro Jahr' : '') : m.wertQuelle ? 'unbekannt' : (m.text || 'unbekannt')) + ' · Wert ' + (wq ? (wq.eur == null ? 'Euro unbekannt' : wq.text) : wt);
+  const kurz = 'Menge ' + (m.t != null && isFinite(m.t) ? tonnenText(m.t) + (m.jahr ? ' pro Jahr' : '') + (m.art ? ' (' + m.art + ')' : '') : m.wertQuelle ? 'unbekannt' : (m.text || 'unbekannt')) + ' · Wert ' + (wq ? (wq.eur == null ? 'Euro unbekannt' : wq.text) : wt);
   const quelleHtml = w ? '<span class="mw-quelle">Preis: <a href="' + w.url + '" target="_blank" rel="noopener">' + w.quelle + ' ↗</a></span>' : '';
   return {zeilen: z, kurz, quelleHtml, wert: w};
 }

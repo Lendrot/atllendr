@@ -3109,13 +3109,13 @@
   ]
  },
  "eingaben": {
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "1bb0333ad70ec476d3e60339ae406a139e7f55dec2b246aca4c7ff1a3691adde",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "34f6eef4c3cfffdaa179e8f4d94bfa209e20c2547229b04675f0e5bd690ec84c",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/graphit/kandidaten.json": "82b42a882bd5a84fb26482c511e223c960d6729d3e4c5f3b495682bdfa6d109e",
   "analysis/rohstoffe/graphit/markt.json": "4278fd32ff895333b148c239d65e328c3c256f9123dcd28bbf7b32d2a540f896",
   "analysis/rohstoffe/mengen/annahmen-snapshot.json": "5169bc01abcdff017b11b6e2e0bdb0abbc934a843f86a8fbbf4dbdd3585165b1",
-  "analysis/rohstoffe/mengen/mengen.json": "f900bb556005c27bd07f3b5ca50d99650f9e441884779dc4d349fd1a16326fc9",
-  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "f6552c56d6c0b6fd59b256ff07d4e9bcecd49aed001184e6480877fd85c9adbf"
+  "analysis/rohstoffe/mengen/mengen.json": "50f23632ea5a8fce064b52f97cbe3ded1db23c813daa24cc8ddf18e7be967477",
+  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "2a6b45eef9b1a212fd07e6006642da322b526e4e701e059a963d7b33b24a2b78"
  },
  "erzeugt_von": "scripts/analysis/rohstoffe/rohstoffkette.py",
  "kette": {
@@ -3655,8 +3655,33 @@
     "status": null,
     "url": null
    },
-   "risiko": [],
-   "risiko_grund": "Länderanteil nur für Förderstufe",
+   "risiko": [
+    {
+     "art": "BETRIEB",
+     "art_text": "Störung/Betriebsrisiko",
+     "belege": [
+      {
+       "abgerufen": "2026-12-09",
+       "fundstelle": "PDF-Seite 3, Abschnitt Background (pdftotext ohne -layout)",
+       "herausgeber": "Graphex Group Limited (HKEX 6128)",
+       "textkopie": "analysis/rohstoffe/eigentum/raw/grx-ann-2025-12-01-p003.txt",
+       "titel": "Discloseable Transaction: Possible Disposal of the Entire Interests in Graphex Technologies LLC (HKEX-Mitteilung 1.12.2025)",
+       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1202/2025120200003.pdf#page=3",
+       "zitat": "had entered into a joint venture agreement with an energy company in Michigan, United States with the plan to develop and operate a single plant … funding for the abovementioned project had not been forthcoming rendering it unachievable or even is no longer feasible."
+      }
+     ],
+     "bezug": "STANDORT",
+     "evidenz": "BELEGT",
+     "freigabe": "FREIGEGEBEN",
+     "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-09 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
+     "id": "SR-GR-03",
+     "quelle": "Graphex Group Limited (HKEX 6128), Discloseable Transaction: Possible Disposal of the Entire Interests in Graphex Technologies LLC (HKEX-Mitteilung 1.12.2025)",
+     "text": "Graphex teilte am 1.12.2025 mit, dass die Finanzierung des geplanten Anodenmaterial-Werks seiner US-Tochter (Joint Venture in Michigan) wegen neuer US-Gesetze (Inflation Reduction Act), Zollstreit und Spannungen zwischen den USA und China nicht zustande kam und das Projekt nicht mehr machbar ist; Graphex verhandelt über den Verkauf der Tochter. Ob der Syrah-Abnahmevertrag über diese Tochter läuft, sagt die Mitteilung nicht.",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1202/2025120200003.pdf#page=3",
+     "zitat": "had entered into a joint venture agreement with an energy company in Michigan, United States with the plan to develop and operate a single plant … funding for the abovementioned project had not been forthcoming rendering it unachievable or even is no longer feasible."
+    }
+   ],
+   "risiko_grund": null,
    "risiko_land": {
     "belege": [],
     "herkunft": "Land des Glieds im Generator-Datensatz",
@@ -5126,7 +5151,7 @@
   }
  ],
  "tiefe": {
-  "belegt": 36,
+  "belegt": 37,
   "dimensionen": [
    "Eigentümer/Betreiber",
    "Standort",
@@ -5136,7 +5161,7 @@
    "Risiko"
   ],
   "gesamt": 66,
-  "mit_annahmen": 49,
+  "mit_annahmen": 50,
   "zeilen": [
    {
     "felder": {
@@ -5165,7 +5190,7 @@
      "Eigentümer/Betreiber": "belegt",
      "Lieferbeziehung": "belegt",
      "Menge": "unbekannt",
-     "Risiko": "unbekannt",
+     "Risiko": "belegt",
      "Standort": "unbekannt",
      "Wert": "unbekannt"
     },
@@ -5445,6 +5470,7 @@
    "freigabe_herkunft": "Claude (delegiert durch Eddie Sablah); Prüfbericht pruefbericht-2026-11-09.pdf",
    "id": "V3",
    "menge": {
+    "art": null,
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": false,
@@ -5852,6 +5878,7 @@
    "freigabe_herkunft": "Claude (delegiert durch Eddie Sablah); Prüfbericht pruefbericht-runde2-2026-11-09.pdf",
    "id": "V9",
    "menge": {
+    "art": null,
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": true,
@@ -6023,14 +6050,14 @@
   "mengen_freigegeben": 0,
   "mengen_in_tonnen": 3,
   "mengen_mit_annahmen": 8,
-  "risiko_belegt": 3,
+  "risiko_belegt": 4,
   "risikoebene_belegt": 34,
   "risikoebene_felder": 44,
   "standorte": 11,
   "standorte_mit_ort": 9,
-  "tiefe_belegt": 36,
+  "tiefe_belegt": 37,
   "tiefe_gesamt": 66,
-  "tiefe_mit_annahmen": 49,
+  "tiefe_mit_annahmen": 50,
   "verbindungen": 10,
   "verbindungen_auf_globus": 8,
   "verbindungen_freigegeben": 10,

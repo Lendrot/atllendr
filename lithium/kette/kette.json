@@ -9811,13 +9811,13 @@
   ]
  },
  "eingaben": {
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "1bb0333ad70ec476d3e60339ae406a139e7f55dec2b246aca4c7ff1a3691adde",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "34f6eef4c3cfffdaa179e8f4d94bfa209e20c2547229b04675f0e5bd690ec84c",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/lithium/kandidaten.json": "f5c23d3ae23edae33a67eeac555ca8336c0df5385e471aaeb5d7bac5880de53c",
   "analysis/rohstoffe/lithium/markt.json": "7a16c8ab88fda7ebdb65896703bbc07c8b47658a3f351d8c08df37313ea69303",
   "analysis/rohstoffe/mengen/annahmen-snapshot.json": "5169bc01abcdff017b11b6e2e0bdb0abbc934a843f86a8fbbf4dbdd3585165b1",
-  "analysis/rohstoffe/mengen/mengen.json": "f900bb556005c27bd07f3b5ca50d99650f9e441884779dc4d349fd1a16326fc9",
-  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "f6552c56d6c0b6fd59b256ff07d4e9bcecd49aed001184e6480877fd85c9adbf"
+  "analysis/rohstoffe/mengen/mengen.json": "50f23632ea5a8fce064b52f97cbe3ded1db23c813daa24cc8ddf18e7be967477",
+  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "2a6b45eef9b1a212fd07e6006642da322b526e4e701e059a963d7b33b24a2b78"
  },
  "erzeugt_von": "scripts/analysis/rohstoffe/rohstoffkette.py",
  "kette": {
@@ -12728,8 +12728,33 @@
     "status": "APPROVED (HQ_CITY)",
     "url": "https://www.wikidata.org/wiki/Q362959"
    },
-   "risiko": [],
-   "risiko_grund": "Länderanteil nur für Förderstufe",
+   "risiko": [
+    {
+     "art": "BETRIEB",
+     "art_text": "Störung/Betriebsrisiko",
+     "belege": [
+      {
+       "abgerufen": "2026-12-09",
+       "fundstelle": "PDF-Seite 141, Report of the Directors, Major risks and uncertainties Nr. 6 (pdftotext ohne -layout)",
+       "herausgeber": "Ganfeng Lithium Group Co., Ltd.",
+       "textkopie": "analysis/rohstoffe/eigentum/raw/gfl-ar-2025-p141.txt",
+       "titel": "2025 Annual Report (HKEX)",
+       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043002396.pdf#page=141",
+       "zitat": "Risks concerning overseas operations … multiple countries worldwide, including Australia, Argentina, Mexico, Ireland, Mali, and others. … Some overseas governments’ equity ownership policies may also adversely affect the shareholding structure of the Company’s local investment projects."
+      }
+     ],
+     "bezug": "STANDORT",
+     "evidenz": "BELEGT",
+     "freigabe": "FREIGEGEBEN",
+     "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-09 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
+     "id": "SR-LI-03",
+     "quelle": "Ganfeng Lithium Group Co., Ltd., 2025 Annual Report (HKEX)",
+     "text": "Ganfeng nennt im Jahresbericht 2025 als eines seiner Hauptrisiken die Auslandsprojekte (u. a. Australien, Argentinien, Mexiko, Irland, Mali): Integration, Betrieb, Wechselkurs, Management und Schulden bringen große Unsicherheit; Beteiligungsvorgaben ausländischer Regierungen können die Eigentümerstruktur lokaler Projekte beeinträchtigen.",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043002396.pdf#page=141",
+     "zitat": "Risks concerning overseas operations … multiple countries worldwide, including Australia, Argentina, Mexico, Ireland, Mali, and others. … Some overseas governments’ equity ownership policies may also adversely affect the shareholding structure of the Company’s local investment projects."
+    }
+   ],
+   "risiko_grund": null,
    "risiko_land": {
     "belege": [
      {
@@ -14753,7 +14778,7 @@
   }
  ],
  "tiefe": {
-  "belegt": 111,
+  "belegt": 112,
   "dimensionen": [
    "Eigentümer/Betreiber",
    "Standort",
@@ -14763,7 +14788,7 @@
    "Risiko"
   ],
   "gesamt": 168,
-  "mit_annahmen": 147,
+  "mit_annahmen": 148,
   "zeilen": [
    {
     "felder": {
@@ -14935,7 +14960,7 @@
      "Eigentümer/Betreiber": "belegt",
      "Lieferbeziehung": "belegt",
      "Menge": "belegt",
-     "Risiko": "unbekannt",
+     "Risiko": "belegt",
      "Standort": "belegt",
      "Wert": "unbekannt"
     },
@@ -15275,6 +15300,7 @@
    "freigabe_herkunft": "Eddie Sablah; Prüfbericht pruefbericht-2026-11-07.pdf",
    "id": "V2",
    "menge": {
+    "art": null,
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": true,
@@ -15390,6 +15416,7 @@
    "freigabe_herkunft": "Eddie Sablah; Prüfbericht pruefbericht-2026-11-07.pdf",
    "id": "V3",
    "menge": {
+    "art": null,
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": true,
@@ -15684,6 +15711,7 @@
    "freigabe_herkunft": "Eddie Sablah; Prüfbericht pruefbericht-2026-11-07.pdf",
    "id": "V6",
    "menge": {
+    "art": null,
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": false,
@@ -15920,6 +15948,7 @@
    "freigabe_herkunft": "Eddie Sablah; Prüfbericht pruefbericht-2026-11-07.pdf",
    "id": "V9",
    "menge": {
+    "art": null,
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": true,
@@ -16184,6 +16213,7 @@
    "freigabe_herkunft": "Claude (delegiert durch Eddie Sablah); Prüfbericht pruefbericht-2026-11-08.pdf",
    "id": "V12",
    "menge": {
+    "art": null,
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": false,
@@ -16299,6 +16329,7 @@
    "freigabe_herkunft": "Claude (delegiert durch Eddie Sablah); Prüfbericht pruefbericht-2026-11-08.pdf",
    "id": "V13",
    "menge": {
+    "art": "Zielwert, ca.",
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": true,
@@ -16322,60 +16353,7 @@
     "rechnung": "",
     "text": "unbekannt"
    },
-   "wert_abgeleitet": {
-    "art": "produkt",
-    "eingaenge": [
-     {
-      "einheit": "t",
-      "freigabe": "FREIGEGEBEN",
-      "hoch": 1,
-      "name": "Menge",
-      "quelle": "10.000 t/Monat (Zielwert, ca.)",
-      "ref": "flow:LIF-13",
-      "wert": 120000.0
-     },
-     {
-      "einheit": "US$ je t Spodumenkonzentrat (6 % Li2O)",
-      "freigabe": "FREIGEGEBEN",
-      "hoch": 1,
-      "name": "Preis",
-      "quelle": "U.S. Geological Survey, Mineral Commodity Summaries 2026, Lithium",
-      "ref": "preis:spodumen",
-      "wert": [
-       800.0,
-       970.0
-      ]
-     },
-     {
-      "einheit": "US$ je €",
-      "freigabe": "AMTLICH",
-      "hoch": -1,
-      "name": "Kurs",
-      "quelle": "EZB-Jahresmittel 2025: 1,1300 US$ je €",
-      "ref": "ezb:USD:2025",
-      "wert": 1.13
-     }
-    ],
-    "einheit": "€",
-    "ergebnis": [
-     84955752.2123894,
-     103008849.55752213
-    ],
-    "eur": null,
-    "eur_spanne": [
-     84955752.2123894,
-     103008849.55752213
-    ],
-    "evidenz": "ABGELEITET",
-    "hinweis": "Marktwert zum Jahrespreis; der tatsächliche Vertragspreis ist unbekannt.",
-    "preis_basis": "spodumen",
-    "preis_jahr": 2025,
-    "preis_quelle": "U.S. Geological Survey, Mineral Commodity Summaries 2026, Lithium",
-    "preis_url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf",
-    "preis_zitat": "Spodumene (6% lithium oxide) prices in Australia (f.o.b.) increased from approximately $800 per … ton in January to approximately $970 per ton in November.",
-    "rechenweg": "120.000 t (10.000 t/Monat (Zielwert, ca.)) × 800 bis 970 US$ je t Spodumenkonzentrat (6 % Li2O) (Spanne Januar bis November 2025 (f.o.b. Australien)) ÷ EZB-Jahresmittel 2025: 1,1300 US$ je €",
-    "text": "≈ 85 Mio. € bis 103 Mio. € pro Jahr"
-   },
+   "wert_abgeleitet": null,
    "wert_annahme": {
     "annahme_art": "RECHNUNG",
     "eur": null,
@@ -16414,6 +16392,7 @@
    "freigabe_herkunft": "Claude (delegiert durch Eddie Sablah); Prüfbericht pruefbericht-2026-11-08b.pdf",
    "id": "V14",
    "menge": {
+    "art": "Kapazität",
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": true,
@@ -16489,6 +16468,7 @@
    "freigabe_herkunft": "Claude (delegiert durch Eddie Sablah); Prüfbericht pruefbericht-2026-11-08b.pdf",
    "id": "V15",
    "menge": {
+    "art": null,
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": true,
@@ -17085,18 +17065,18 @@
   "mengen_freigegeben": 3,
   "mengen_in_tonnen": 11,
   "mengen_mit_annahmen": 20,
-  "risiko_belegt": 13,
+  "risiko_belegt": 14,
   "risikoebene_belegt": 95,
   "risikoebene_felder": 112,
   "standorte": 28,
   "standorte_mit_ort": 28,
-  "tiefe_belegt": 111,
+  "tiefe_belegt": 112,
   "tiefe_gesamt": 168,
-  "tiefe_mit_annahmen": 147,
+  "tiefe_mit_annahmen": 148,
   "verbindungen": 20,
   "verbindungen_auf_globus": 20,
   "verbindungen_freigegeben": 20,
-  "werte_abgeleitet": 6,
+  "werte_abgeleitet": 5,
   "werte_belegt": 1,
   "werte_in_euro": 1,
   "werte_mit_annahmen": 20

@@ -1476,11 +1476,11 @@
   ]
  },
  "eingaben": {
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "1bb0333ad70ec476d3e60339ae406a139e7f55dec2b246aca4c7ff1a3691adde",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "34f6eef4c3cfffdaa179e8f4d94bfa209e20c2547229b04675f0e5bd690ec84c",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/mengen/annahmen-snapshot.json": "5169bc01abcdff017b11b6e2e0bdb0abbc934a843f86a8fbbf4dbdd3585165b1",
-  "analysis/rohstoffe/mengen/mengen.json": "f900bb556005c27bd07f3b5ca50d99650f9e441884779dc4d349fd1a16326fc9",
-  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "f6552c56d6c0b6fd59b256ff07d4e9bcecd49aed001184e6480877fd85c9adbf",
+  "analysis/rohstoffe/mengen/mengen.json": "50f23632ea5a8fce064b52f97cbe3ded1db23c813daa24cc8ddf18e7be967477",
+  "analysis/rohstoffe/mengen/zweitpruefung.jsonl": "2a6b45eef9b1a212fd07e6006642da322b526e4e701e059a963d7b33b24a2b78",
   "analysis/rohstoffe/wolfram/kandidaten.json": "7160b56628f84b169b4de4aa4ef1f2a7a41dbcc2921c7e0aa7c428167d7d97ca",
   "analysis/rohstoffe/wolfram/markt.json": "2c55a7bff2ec69921bea2e3e8d3f549c7aaeed67705b81adb8b446028df1111c"
  },
@@ -2245,8 +2245,33 @@
     "status": "APPROVED (FACILITY)",
     "url": "https://www.sciencebase.gov/catalog/item/65caa1aed34ef4b119cb3427"
    },
-   "risiko": [],
-   "risiko_grund": "Länderanteil nur für Förderstufe",
+   "risiko": [
+    {
+     "art": "BETRIEB",
+     "art_text": "Störung/Betriebsrisiko",
+     "belege": [
+      {
+       "abgerufen": "2026-12-09",
+       "fundstelle": "PDF-Seite 4, Abschnitt Production, Bismuth and Cobalt (pdftotext ohne -layout)",
+       "herausgeber": "U.S. Geological Survey",
+       "textkopie": "analysis/rohstoffe/eigentum/raw/usgs-myb2024-vietnam-p4.txt",
+       "titel": "2024 Minerals Yearbook, Vietnam (Volume III, Area Reports: International)",
+       "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-vietnam.pdf#page=4",
+       "zitat": "Bismuth and Cobalt.—Masan High-Tech Materials Corp. wholly produced mined bismuth and cobalt in Vietnam. … Production of polymetallic ore from the Nui Phao tungsten-fluorspar-bismuth-copper-cobalt mine decreased to about 3.3 million metric tons (Mt) in 2024 from 3.5 Mt in 2023. … In July 2024, resumption of blasting and mining activities ramped up to 15,000 bank cubic meters per day following regulatory approval of a revised mine design and blasting plan from 3,000 bank cubic meters per day in March"
+      }
+     ],
+     "bezug": "STANDORT",
+     "evidenz": "BELEGT",
+     "freigabe": "FREIGEGEBEN",
+     "freigabe_herkunft": "Zweitprüfung BESTAETIGT 2026-12-09 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
+     "id": "SR-W-01",
+     "quelle": "U.S. Geological Survey, 2024 Minerals Yearbook, Vietnam (Volume III, Area Reports: International)",
+     "text": "Laut USGS-Jahrbuch 2024 sank die Erzförderung der Nui-Phao-Mine von Masan High-Tech Materials 2024 auf rund 3,3 Mio. t (2023: 3,5 Mio. t); Sprengung und Abbau liefen im März nur mit 3.000 m³ je Tag und stiegen erst im Juli nach behördlicher Genehmigung eines geänderten Abbau- und Sprengplans auf 15.000 m³ je Tag.",
+     "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-vietnam.pdf#page=4",
+     "zitat": "Bismuth and Cobalt.—Masan High-Tech Materials Corp. wholly produced mined bismuth and cobalt in Vietnam. … Production of polymetallic ore from the Nui Phao tungsten-fluorspar-bismuth-copper-cobalt mine decreased to about 3.3 million metric tons (Mt) in 2024 from 3.5 Mt in 2023. … In July 2024, resumption of blasting and mining activities ramped up to 15,000 bank cubic meters per day following regulatory approval of a revised mine design and blasting plan from 3,000 bank cubic meters per day in March"
+    }
+   ],
+   "risiko_grund": null,
    "risiko_land": {
     "belege": [
      {
@@ -2519,7 +2544,7 @@
   }
  ],
  "tiefe": {
-  "belegt": 23,
+  "belegt": 24,
   "dimensionen": [
    "Eigentümer/Betreiber",
    "Standort",
@@ -2529,7 +2554,7 @@
    "Risiko"
   ],
   "gesamt": 36,
-  "mit_annahmen": 24,
+  "mit_annahmen": 25,
   "zeilen": [
    {
     "felder": {
@@ -2580,7 +2605,7 @@
      "Eigentümer/Betreiber": "unbekannt",
      "Lieferbeziehung": "belegt",
      "Menge": "unbekannt",
-     "Risiko": "unbekannt",
+     "Risiko": "belegt",
      "Standort": "belegt",
      "Wert": "unbekannt"
     },
@@ -2838,6 +2863,7 @@
    "freigabe_herkunft": "Claude (delegiert durch Eddie Sablah); Prüfbericht pruefbericht-2026-11-10.pdf",
    "id": "V4",
    "menge": {
+    "art": null,
     "evidenz": "BELEGT",
     "grund": null,
     "pro_jahr": true,
@@ -2902,14 +2928,14 @@
   "mengen_freigegeben": 1,
   "mengen_in_tonnen": 2,
   "mengen_mit_annahmen": 2,
-  "risiko_belegt": 2,
+  "risiko_belegt": 3,
   "risikoebene_belegt": 17,
   "risikoebene_felder": 24,
   "standorte": 6,
   "standorte_mit_ort": 5,
-  "tiefe_belegt": 23,
+  "tiefe_belegt": 24,
   "tiefe_gesamt": 36,
-  "tiefe_mit_annahmen": 24,
+  "tiefe_mit_annahmen": 25,
   "verbindungen": 4,
   "verbindungen_auf_globus": 3,
   "verbindungen_freigegeben": 4,

@@ -402,6 +402,7 @@ html:root{background:var(--flaeche);color:#b4d3e8}
 :root .lese-globus iframe{background:var(--oberflaeche-2)}
 @media(min-width:761px){:root .lese-split>.lese-globus{border-left:1px solid var(--linie)}}
 @media(max-width:760px){:root .lese-split>.lese-globus{border-bottom:1px solid var(--linie)}}
+@media(min-width:761px){:root .lese-split>.lese-globus{border-right:1px solid var(--linie)}}
 /* lesehaelfte.css */
 @media(min-width:761px){:root body.lesehaelfte #app .lese-ebenen{background:var(--flaeche);border-right:1px solid var(--linie)}:root body.lesehaelfte #app .workspace.detail-offen .lese-detail{background:var(--flaeche);border-right:1px solid var(--linie)}:root body.lesehaelfte #app .lese-detail .selection-card{background:var(--flaeche)}:root body.lesehaelfte #app .lese-ebenen .direction-key{background:var(--flaeche);border:1px solid var(--linie)}}
 @media(min-width:761px) and (max-width:1199px){:root body.lesehaelfte #app .lese-ebenen{border-top:1px solid var(--linie)}}
