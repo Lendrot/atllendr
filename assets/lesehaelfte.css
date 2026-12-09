@@ -51,3 +51,14 @@ body:not(.lesehaelfte) .lese-ebenen,body:not(.lesehaelfte) .lese-detail{display:
    Steht hier, weil embed.css unter Bestandsschutz (preservation-v295) liegt. */
 html.embedded header.ss-kopf[data-site-shell],html.embedded nav.ss-unter[data-site-shell]{display:none!important}
 body.lesehaelfte #app .lese-ebenen .sites-toggle .layer-switch{flex-wrap:wrap;max-width:100%}
+/* Layout "große Mitte" (Design-Audit 2026-11-27, ersetzt die Drittelung 3:2:5 vom 14.11.): Seitenleiste und Ebenen-Spalte
+   schmal mit festen Grenzen, der Globus bekommt den Rest (ab 1440 px rund 60 % statt 50 %). Handy: Seitenleiste scrollt,
+   damit Filter und Liste erreichbar bleiben (Mangel M9). */
+@media(min-width:1200px){
+body.lesehaelfte #app .workspace{grid-template-columns:clamp(300px,23vw,400px) clamp(240px,17vw,300px) minmax(0,1fr)}
+body.lesehaelfte[data-world=mines] .workspace{grid-template-columns:clamp(300px,23vw,400px) clamp(220px,15vw,270px) minmax(0,1fr)}
+}
+@media(min-width:761px) and (max-width:1199px){
+body.lesehaelfte #app .workspace,body.lesehaelfte[data-world=mines] .workspace{grid-template-columns:clamp(280px,38vw,400px) minmax(0,1fr)}
+}
+@media(max-width:760px){body[data-world=mines] .sidebar{overflow-y:auto;overscroll-behavior:contain}body[data-world=mines] .sidebar>.overview{max-height:none;overflow:visible;flex:none}body[data-world=mines] .sidebar>.mine-list{flex:none;max-height:55dvh}}

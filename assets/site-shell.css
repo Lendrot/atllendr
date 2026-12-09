@@ -124,3 +124,10 @@ header.ss-kopf .ss-suche-info a{color:var(--interaktion)}
 
 /* Kettenseiten: Wege zu Rohstoffseite, Markt und Globus (früher in der eigenen Kopfzeile) */
 .kette-wege{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 10px;font-size:13px}.kette-wege a{color:var(--interaktion);text-decoration:none}.kette-wege a:hover{text-decoration:underline}
+
+/* Textspalte einklappen (Layout "große Mitte", Design-Audit 2026-11-27): Knopf oben rechts im Globus, nur Desktop */
+.ss-textspalte{display:none;position:absolute;top:10px;right:10px;z-index:6;font:600 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:8px;border:1px solid var(--linie-stark);background:var(--oberflaeche);color:var(--text);cursor:pointer}
+.ss-textspalte:hover{background:var(--oberflaeche-2)}.ss-textspalte:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.lese-split>.lese-globus{position:relative}
+@media(min-width:821px){.ss-textspalte-k{display:block}body.ss-text-zu .wrap{grid-template-columns:minmax(0,1fr) 0}body.ss-text-zu .wrap>aside{display:none}}
+@media(min-width:761px){.ss-textspalte-l{display:block}body.ss-text-zu.lese-globus-seite>.lese-split{grid-template-columns:minmax(0,1fr)}body.ss-text-zu .lese-split>main{display:none}}

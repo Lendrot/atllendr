@@ -421,6 +421,29 @@
     }).observe(document.body, {childList: true, subtree: true});
   }
   try { bewegung(); } catch { /* Bewegung ist Zierde, darf nie die Seite stören */ }
+  // Textspalte einklappen (Design-Audit 2026-11-27, Layout "große Mitte"): auf Ketten- und Rohstoffseiten mit Globus links
+  // blendet ein Knopf die Lesespalte aus, der Globus nimmt dann die ganze Breite. Nur Desktop; Wahl bleibt im Browser gespeichert.
+  function textspalte() {
+    var globus = document.querySelector('.wrap > #globus'), art = 'k';
+    if (!globus || !document.querySelector('.wrap > aside')) { globus = document.querySelector('body.lese-globus-seite > .lese-split > .lese-globus'); art = 'l'; }
+    if (!globus) return;
+    var knopf = document.createElement('button');
+    knopf.type = 'button'; knopf.className = 'ss-textspalte ss-textspalte-' + art; knopf.setAttribute('data-site-shell', '');
+    function setze(zu, merken) {
+      document.body.classList.toggle('ss-text-zu', zu);
+      knopf.setAttribute('aria-pressed', zu ? 'true' : 'false');
+      knopf.textContent = zu ? '◀ Text einblenden' : 'Text ausblenden ▶';
+      knopf.title = zu ? 'Lesespalte wieder anzeigen' : 'Lesespalte ausblenden, Globus über die ganze Breite';
+      if (merken) { try { localStorage.setItem('atlas-textspalte', zu ? 'zu' : 'auf'); } catch { /* privat: nur für diese Seite */ } }
+      window.dispatchEvent(new Event('resize'));
+    }
+    knopf.addEventListener('click', function () { setze(!document.body.classList.contains('ss-text-zu'), true); });
+    globus.appendChild(knopf);
+    var gemerkt = null;
+    try { gemerkt = localStorage.getItem('atlas-textspalte'); } catch { /* ohne Speicher offen */ }
+    setze(gemerkt === 'zu', false);
+  }
+  try { textspalte(); } catch { /* Bedienhilfe, darf nie die Seite stören */ }
   window.SiteShell = {begriffe: BEGRIFFE};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
