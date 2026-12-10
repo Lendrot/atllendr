@@ -135,45 +135,82 @@
     kopf.appendChild(knopf);
     return kopf;
   }
-  // Firmensuche im Seitenkopf (Eddie 2026-11-10: „eine direkte Suchleiste nach einer bestimmten Firma fehlt“).
-  // Keine zweite Suche: sie nutzt den Suchindex der Unternehmensakte (/unternehmen/akte/daten/suche.json) und lädt ihn erst,
-  // wenn jemand ins Feld tippt. Treffer öffnen die Akte; „Globus“ springt zur Firma auf dem Hauptglobus (?firma=).
-  var AKTE = '/unternehmen/akte/';
+  // Suche im Seitenkopf (Eddie 2026-11-10: „eine direkte Suchleiste nach einer bestimmten Firma fehlt“; Design-Audit M18: auch
+  // Standorte, Rohstoffe und Seiten). Keine zweite Firmensuche: Firmen kommen aus dem Suchindex der Unternehmensakte
+  // (/unternehmen/akte/daten/suche.json), Kettenglieder aus /assets/suche-orte.json (suchindex.py), Seiten aus dem Menü oben.
+  // Beide Dateien lädt erst die Eingabe. Firmentreffer öffnen die Akte; „Globus“ springt zur Firma auf dem Hauptglobus (?firma=).
+  var AKTE = '/unternehmen/akte/', ORTE = '/assets/suche-orte.json';
   function nrm(s) { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  // Seiten und Rohstoffe aus Menü und Bereichsleisten: [Titel, Pfad, Bereich], jede Seite einmal
+  function seitenListe() {
+    var r = [], da = {};
+    function dazu(pf, t, b) { if (KETTEN.indexOf(pf) >= 0) t = 'Lieferkette ' + t; if (!da[pf]) { da[pf] = 1; r.push([t, pf, b, nrm(t + ' ' + b)]); } }
+    MENUE.forEach(function (m) { dazu(m[0], m[1], m[1]); });
+    Object.keys(UNTER).forEach(function (k) {
+      var m = MENUE.filter(function (x) { return x[2].indexOf(k) >= 0; })[0];
+      UNTER[k].forEach(function (x) { dazu(x[0], x[1], m ? m[1] : ''); });
+    });
+    return r;
+  }
+  var GRUPPEN = {seite: 3, ort: 4};   // höchstens so viele Seiten bzw. Kettenglieder, der Rest der 8 Plätze für Firmen
   function sucheBauen() {
     var form = el('form', {'class': 'ss-suche', role: 'search', action: AKTE, 'data-site-shell-suche': ''});
-    form.innerHTML = '<button type="button" class="ss-suche-auf" aria-label="Firma suchen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>' +
+    form.innerHTML = '<button type="button" class="ss-suche-auf" aria-label="Suchen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>' +
       '<label class="ss-suche-feld"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>' +
-      '<span class="ss-weg">Firma suchen</span><input type="search" name="firma" placeholder="Firma suchen" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ss-suche-liste"></label>' +
-      '<div class="ss-suche-liste" id="ss-suche-liste" role="listbox" aria-label="Gefundene Unternehmen" hidden></div>';
+      '<span class="ss-weg">Firma, Standort, Rohstoff oder Seite suchen</span><input type="search" name="firma" placeholder="Firma, Standort, Rohstoff …" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ss-suche-liste"></label>' +
+      '<div class="ss-suche-liste" id="ss-suche-liste" role="listbox" aria-label="Suchtreffer" hidden></div>';
     var auf = form.querySelector('.ss-suche-auf'), feld = form.querySelector('input'), liste = form.querySelector('.ss-suche-liste');
-    var index = null, laedt = null, treffer = [], aktiv = -1, timer = null, gezeigt = '';
+    var index = null, orte = [], seiten = seitenListe(), laedt = null, treffer = [], aktiv = -1, timer = null, gezeigt = '';
     function laden() {
-      if (!laedt) laedt = fetch(AKTE + 'daten/suche.json').then(function (r) { if (!r.ok) throw Error('Suchindex'); return r.json(); })
-        .then(function (d) { index = d.akten.map(function (a) { return [a, nrm(a[1])]; }); zeigen(); })
-        .catch(function () { laedt = null; liste.innerHTML = '<p class="ss-suche-info">Der Suchindex konnte nicht geladen werden. <a href="' + AKTE + '">Zur Unternehmensakte</a></p>'; offen(true); });
+      if (!laedt) laedt = Promise.all([
+        fetch(AKTE + 'daten/suche.json').then(function (r) { if (!r.ok) throw Error('Suchindex'); return r.json(); }),
+        // Kettenglieder sind eine Ergänzung: fehlt die Datei, sucht der Kopf weiter in Firmen und Seiten
+        fetch(ORTE).then(function (r) { return r.ok ? r.json() : {orte: []}; }).catch(function () { return {orte: []}; })
+      ]).then(function (d) {
+        index = d[0].akten.map(function (a) { return [a, nrm(a[1])]; });
+        orte = (d[1].orte || []).map(function (o) { return [o, nrm(o[0] + ' ' + o[1] + ' ' + o[4])]; });
+        zeigen();
+      }).catch(function () { laedt = null; liste.innerHTML = '<p class="ss-suche-info">Der Suchindex konnte nicht geladen werden. <a href="' + AKTE + '">Zur Unternehmensakte</a></p>'; offen(true); });
       return laedt;
     }
     function offen(an) { liste.hidden = !an; feld.setAttribute('aria-expanded', String(an)); }
-    function suchen(t) {
+    function firmen(t) {
       var r = [];
       for (var i = 0; i < index.length; i++) { var x = index[i]; if (x[1].indexOf(t) >= 0 || (x[0][2] && x[0][2].indexOf(t) >= 0)) r.push(x); }
       // Wie die Akte: Namensanfang zuerst, dann Firmen mit mehr belegten Antworten, dann kürzere Namen
       r.sort(function (a, b) { var x = a[1].indexOf(t) === 0 ? 0 : 1, y = b[1].indexOf(t) === 0 ? 0 : 1; return x - y || b[0][4].replace(/U/g, '').length - a[0][4].replace(/U/g, '').length || a[1].length - b[1].length; });
       return r;
     }
+    function passend(liste_, t, n) {
+      return liste_.filter(function (x) { return x[x.length - 1].indexOf(t) >= 0; })
+        .sort(function (a, b) { return (a[a.length - 1].indexOf(t) === 0 ? 0 : 1) - (b[b.length - 1].indexOf(t) === 0 ? 0 : 1); }).slice(0, n);
+    }
+    function suchen(t) {
+      var s = passend(seiten, t, GRUPPEN.seite).map(function (x) {
+        return {art: 'seite', href: x[1], html: '<a href="' + esc(x[1]) + '"><b>' + esc(x[0]) + '</b><small>Seite · ' + esc(x[2]) + '</small></a>'};
+      });
+      var o = passend(orte, t, GRUPPEN.ort).map(function (x) {
+        var a = x[0];
+        return {art: 'ort', href: a[5], html: '<a href="' + esc(a[5]) + '"><b>' + esc(a[0]) + '</b><small>' + esc([a[2], a[3], 'Kette ' + a[4]].filter(Boolean).join(' · ')) + '</small></a>'};
+      });
+      var f = firmen(t);
+      var fz = f.slice(0, Math.max(8 - s.length - o.length, 2)).map(function (x) {
+        var a = x[0], belegt = a[4].replace(/U/g, '').length;
+        return {art: 'firma', href: AKTE + '#' + a[0], html: '<a href="' + AKTE + '#' + esc(a[0]) + '"><b>' + esc(a[1]) + '</b><small>' + esc(a[3] || 'Land unbekannt') + ' · ' + belegt + ' von 6 Fragen belegt</small></a>' +
+          '<a class="ss-globus" href="/atlas/?firma=' + encodeURIComponent(a[1]) + '&amp;akte=' + esc(a[0]) + '" title="' + esc(a[1]) + ' auf dem Globus zeigen">Globus</a>'};
+      });
+      return {liste: s.concat(o, fz), firmen: f.length};
+    }
     function zeigen() {
       var t = nrm(feld.value); aktiv = -1; feld.removeAttribute('aria-activedescendant');
       if (t.length < 2) { offen(false); liste.innerHTML = ''; treffer = []; return; }
       if (!index) { liste.innerHTML = '<p class="ss-suche-info">Suchindex wird geladen …</p>'; offen(true); laden(); return; }
-      var alle = suchen(t); treffer = alle.slice(0, 8); gezeigt = t;
+      var e = suchen(t); treffer = e.liste; gezeigt = t;
       liste.innerHTML = treffer.length ? treffer.map(function (x, i) {
-        var a = x[0], belegt = a[4].replace(/U/g, '').length;
-        return '<div class="ss-treffer" role="option" id="ss-treffer-' + i + '" aria-selected="false"><a href="' + AKTE + '#' + esc(a[0]) + '"><b>' + esc(a[1]) + '</b><small>' + esc(a[3] || 'Land unbekannt') + ' · ' + belegt + ' von 6 Fragen belegt</small></a>' +
-          '<a class="ss-globus" href="/atlas/?firma=' + encodeURIComponent(a[1]) + '&amp;akte=' + esc(a[0]) + '" title="' + esc(a[1]) + ' auf dem Globus zeigen">Globus</a></div>';
-      }).join('') + '<p class="ss-suche-info">' + alle.length.toLocaleString('de-DE') + ' Treffer in ' + index.length.toLocaleString('de-DE') + ' Unternehmensakten' + (alle.length > 8 ? ' · die 8 besten' : '') + '</p>'
-        : '<p class="ss-suche-info">Kein Unternehmen mit diesem Namen im Atlas. Das heißt nicht, dass es die Firma nicht gibt.</p>';
+        return '<div class="ss-treffer" role="option" id="ss-treffer-' + i + '" aria-selected="false" data-art="' + x.art + '">' + x.html + '</div>';
+      }).join('') + '<p class="ss-suche-info">' + e.firmen.toLocaleString('de-DE') + (e.firmen === 1 ? ' Firma in ' : ' Firmen in ') + index.length.toLocaleString('de-DE') + ' Unternehmensakten · Standorte aus ' + orte.length + ' Kettengliedern · Seiten aus dem Menü</p>'
+        : '<p class="ss-suche-info">Kein Treffer im Atlas. Das heißt nicht, dass es die Firma oder den Standort nicht gibt.</p>';
       offen(true);
     }
     function markieren(i) {
@@ -194,7 +231,7 @@
       e.preventDefault(); clearTimeout(timer);
       if (index && nrm(feld.value) !== gezeigt) zeigen();
       var z = treffer[aktiv < 0 ? 0 : aktiv];
-      if (z) location.href = AKTE + '#' + z[0][0]; else if (!index) laden().then(function () { if (treffer[0]) location.href = AKTE + '#' + treffer[0][0][0]; });
+      if (z) location.href = z.href; else if (!index) laden().then(function () { if (treffer[0]) location.href = treffer[0].href; });
     });
     // Handy: die Lupe öffnet das Feld unter dem Kopf
     auf.addEventListener('click', function () {
@@ -444,6 +481,46 @@
     setze(gemerkt === 'zu', false);
   }
   try { textspalte(); } catch { /* Bedienhilfe, darf nie die Seite stören */ }
+  // Kartensymbole (Design-Audit M19): Unicode-Zeichen vor Kartentiteln (◆, ⚠, ▤ …) werden je nach Schrift unterschiedlich
+  // gezeichnet und von Screenreadern vorgelesen ("schwarze Raute"). Ersetzt durch ein kleines SVG-Set, aria-hidden.
+  // Ohne JavaScript bleibt das Zeichen stehen. Unbekannte Zeichen bleiben unverändert.
+  var ICONS = {
+    '◆': '<path d="M12 3l8 9-8 9-8-9z"/>',
+    '◇': '<path d="M12 4l7 8-7 8-7-8z" fill="none"/>',
+    '⚠': '<path d="M12 3l10 18H2z" fill="none"/><path d="M12 10v5M12 18v.5"/>',
+    '✓': '<path d="M4 12.5l5 5L20 6" fill="none"/>',
+    '☑': '<rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none"/><path d="M7.5 12.5l3 3 6-7" fill="none"/>',
+    '●': '<circle cx="12" cy="12" r="6"/>',
+    '◌': '<circle cx="12" cy="12" r="8" fill="none" stroke-dasharray="3 3"/>',
+    '◔': '<circle cx="12" cy="12" r="8.5" fill="none"/><path d="M12 12V3.5A8.5 8.5 0 0 1 20.5 12z"/>',
+    '◷': '<circle cx="12" cy="12" r="8.5" fill="none"/><path d="M12 7v5h4" fill="none"/>',
+    '⇄': '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" fill="none"/>',
+    '⇢': '<path d="M3 12h3M9 12h3M15 12h5M16 8l4 4-4 4" fill="none"/>',
+    '✕': '<path d="M6 6l12 12M18 6L6 18"/>',
+    '▤': '<rect x="4.5" y="3.5" width="15" height="17" rx="2" fill="none"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    '▣': '<rect x="3.5" y="3.5" width="17" height="17" rx="2" fill="none"/><rect x="8" y="8" width="8" height="8"/>',
+    '⊕': '<circle cx="12" cy="12" r="8.5" fill="none"/><path d="M12 7v10M7 12h10"/>',
+    '?': '<circle cx="12" cy="12" r="8.5" fill="none"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17v.3" fill="none"/>',
+    '§': '<path d="M12 4v16M5 7h14M7 7l-3 7h6zM17 7l-3 7h6zM8 20h8" fill="none"/>'
+  };
+  function kartensymbole(wurzel) {
+    Array.prototype.forEach.call(wurzel.querySelectorAll('.card > strong'), function (st) {
+      var t = st.firstChild;
+      if (!t || t.nodeType !== 3) return;
+      var m = /^\s*(\S)\s+/.exec(t.nodeValue);
+      if (!m || !ICONS[m[1]]) return;
+      // Symbol und erstes Wort bleiben zusammen, damit das Symbol nie allein in einer Zeile steht
+      var rest = t.nodeValue.slice(m[0].length), w = /^\S*/.exec(rest)[0];
+      t.nodeValue = rest.slice(w.length);
+      var paar = document.createElement('span');
+      paar.className = 'ss-icon-wort';
+      paar.innerHTML = '<svg class="ss-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" ' +
+        'fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[m[1]] + '</svg>';
+      paar.appendChild(document.createTextNode(w));
+      st.insertBefore(paar, t);
+    });
+  }
+  try { kartensymbole(document); } catch { /* Zierde, darf nie die Seite stören */ }
   window.SiteShell = {begriffe: BEGRIFFE};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

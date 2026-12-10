@@ -9811,7 +9811,7 @@
   ]
  },
  "eingaben": {
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "2dd7ecc520d7b7de66e8d308571fd05ee4a250c4bcc28f142765fd7281c0aed9",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "ee39c345ae0aeac6772d500ab2ff6f78fa930196889fe2fbec8dc33d72e24de9",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/lithium/kandidaten.json": "f5c23d3ae23edae33a67eeac555ca8336c0df5385e471aaeb5d7bac5880de53c",
   "analysis/rohstoffe/lithium/markt.json": "7a16c8ab88fda7ebdb65896703bbc07c8b47658a3f351d8c08df37313ea69303",

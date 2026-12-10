@@ -131,3 +131,6 @@ header.ss-kopf .ss-suche-info a{color:var(--interaktion)}
 .lese-split>.lese-globus{position:relative}
 @media(min-width:821px){.ss-textspalte-k{display:block}body.ss-text-zu .wrap{grid-template-columns:minmax(0,1fr) 0}body.ss-text-zu .wrap>aside{display:none}}
 @media(min-width:761px){.ss-textspalte-l{display:block}body.ss-text-zu.lese-globus-seite>.lese-split{grid-template-columns:minmax(0,1fr)}body.ss-text-zu .lese-split>main{display:none}}
+/* Kartensymbole als SVG (M19) */
+.card > strong > .ss-icon-wort{white-space:nowrap}
+.card > strong .ss-icon{display:inline-block;width:1em;height:1em;margin-right:.45em;vertical-align:-.13em;color:var(--interaktion,#2fb8d6);flex:none}

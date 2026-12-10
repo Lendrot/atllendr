@@ -42,8 +42,8 @@
   "eigentum_angaben": 11,
   "eigentum_freigegeben": 5,
   "risiko_angaben": 9,
-  "quellen": 89,
-  "belege": 191,
+  "quellen": 90,
+  "belege": 192,
   "alternativen": 15,
   "alternativen_kapazitaet_belegt": 11,
   "annahmen_alternativen_durchsatz": 6,
@@ -135,10 +135,10 @@
   "ezb-referenzkurs-usd": {
    "quelle_id": "ezb-referenzkurs-usd",
    "herausgeber": "Europäische Zentralbank (EZB), Referenzkurs, wiedergegeben von Eurostat (ert_bil_eur_d)",
-   "titel": "EZB-Referenzkurs US-Dollar je Euro, 2026-12-08",
+   "titel": "EZB-Referenzkurs US-Dollar je Euro, 2026-12-09",
    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ert_bil_eur_d?currency=USD&statinfo=AVG&lastTimePeriod=30&format=JSON&lang=EN",
    "art": "TAGESKURS",
-   "veroeffentlicht": "2026-12-08",
+   "veroeffentlicht": "2026-12-09",
    "abgerufen": "2026-12-10",
    "textkopie": "analysis/aktualitaet/stand/ezb-referenzkurs-usd.json",
    "textkopie_sha256": null
@@ -703,6 +703,17 @@
    "abgerufen": "2026-11-11",
    "textkopie": "analysis/kupferkette/raw/trafigura-pm-2024-07-15-lobito.txt",
    "textkopie_sha256": "94a88f44549b6e9206e5808b943f53060ac5e5db5f39f8d6caec8f4642263399"
+  },
+  "kk-usgs-gis-afrika-2021-lobito": {
+   "quelle_id": "kk-usgs-gis-afrika-2021-lobito",
+   "herausgeber": "U.S. Geological Survey",
+   "titel": "Compilation of Geospatial Data (GIS) for the Mineral Industries and Related Infrastructure of Africa (2021), Tabelle AFR_Infra_Transport_Ports",
+   "url": "https://www.sciencebase.gov/catalog/item/607611a9d34e018b3201cbbf",
+   "art": "GOVERNMENT",
+   "veroeffentlicht": "2021",
+   "abgerufen": "2026-12-10",
+   "textkopie": "analysis/kupferkette/raw/usgs-gis-afrika-2021-lobito.txt",
+   "textkopie_sha256": "bfe3b495d42718248008ad532e92ea71f6069195aab2797ddbe320609491fe82"
   },
   "kk-usgs-myb-2019-poland": {
    "quelle_id": "kk-usgs-myb-2019-poland",
@@ -2283,7 +2294,7 @@
     }
    ],
    "eigentum": [],
-   "eigentum_unbekannt": "Eigentümer des Hafens Lobito ist im Atlas nicht belegt.",
+   "eigentum_unbekannt": "Anteile am Hafen Lobito sind im Eigentums-Ledger nicht belegt; Eigentümer laut USGS-GIS (ohne Anteil und ohne Datenstand) steht in der Eigentümerkette.",
    "risiken": [],
    "risiko_unbekannt": null,
    "ersatz": [],
@@ -3549,24 +3560,24 @@
       "id": "A-MENGE-WEG",
       "art": "RECHNUNG",
       "konfidenz": 0.35,
-      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-08. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
+      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-09. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
       "quelle": "annahmen-atlas"
      },
-     "wert": 336.2,
+     "wert": 335.1,
      "wert_von": null,
      "wert_bis": null,
      "einheit": "Mio. €/Jahr",
      "zeitraum": null,
      "evidenz": "ANNAHME",
      "freigabe": "ANNAHME",
-     "freigabe_herkunft": "Rechnung: 29,9 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 336,2 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-08)",
+     "freigabe_herkunft": "Rechnung: 29,9 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 335,1 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-09)",
      "stand": "2026-12-09",
      "grund_unbekannt": null,
      "belege": [],
      "rechnung": {
       "formel": "Lieferwert (Mio. €/Jahr) = Liefermenge (kt/Jahr) × 1.000 × LME-Kasse (US$/t) ÷ EZB-Referenzkurs (US$ je €) ÷ 1.000.000",
-      "kurs_datum": "2026-12-08",
-      "kurs_usd_je_eur": 1.0846,
+      "kurs_datum": "2026-12-09",
+      "kurs_usd_je_eur": 1.088,
       "menge_einheit": "kt Cu/Jahr",
       "menge_id": "M-V1-LIEFERMENGE-ANNAHME",
       "menge_kt": 29.9,
@@ -3578,7 +3589,7 @@
        "lme-kupfer-westmetall",
        "ezb-referenzkurs-usd"
       ],
-      "text": "29,9 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 336,2 Mio. €/Jahr"
+      "text": "29,9 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 335,1 Mio. €/Jahr"
      }
     }
    ],
@@ -3680,24 +3691,24 @@
       "id": "A-MENGE-WEG",
       "art": "RECHNUNG",
       "konfidenz": 0.35,
-      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-08. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
+      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-09. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
       "quelle": "annahmen-atlas"
      },
-     "wert": 336.2,
+     "wert": 335.1,
      "wert_von": null,
      "wert_bis": null,
      "einheit": "Mio. €/Jahr",
      "zeitraum": null,
      "evidenz": "ANNAHME",
      "freigabe": "ANNAHME",
-     "freigabe_herkunft": "Rechnung: 29,9 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 336,2 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-08)",
+     "freigabe_herkunft": "Rechnung: 29,9 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 335,1 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-09)",
      "stand": "2026-12-09",
      "grund_unbekannt": null,
      "belege": [],
      "rechnung": {
       "formel": "Lieferwert (Mio. €/Jahr) = Liefermenge (kt/Jahr) × 1.000 × LME-Kasse (US$/t) ÷ EZB-Referenzkurs (US$ je €) ÷ 1.000.000",
-      "kurs_datum": "2026-12-08",
-      "kurs_usd_je_eur": 1.0846,
+      "kurs_datum": "2026-12-09",
+      "kurs_usd_je_eur": 1.088,
       "menge_einheit": "kt Cu/Jahr",
       "menge_id": "M-V2-LIEFERMENGE-ANNAHME",
       "menge_kt": 29.9,
@@ -3709,7 +3720,7 @@
        "lme-kupfer-westmetall",
        "ezb-referenzkurs-usd"
       ],
-      "text": "29,9 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 336,2 Mio. €/Jahr"
+      "text": "29,9 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 335,1 Mio. €/Jahr"
      }
     }
    ],
@@ -3811,24 +3822,24 @@
       "id": "A-MENGE-WEG",
       "art": "RECHNUNG",
       "konfidenz": 0.35,
-      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-08. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
+      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-09. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
       "quelle": "annahmen-atlas"
      },
-     "wert": 95.6,
+     "wert": 95.3,
      "wert_von": null,
      "wert_bis": null,
      "einheit": "Mio. €/Jahr",
      "zeitraum": null,
      "evidenz": "ANNAHME",
      "freigabe": "ANNAHME",
-     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-08)",
+     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-09)",
      "stand": "2026-12-09",
      "grund_unbekannt": null,
      "belege": [],
      "rechnung": {
       "formel": "Lieferwert (Mio. €/Jahr) = Liefermenge (kt/Jahr) × 1.000 × LME-Kasse (US$/t) ÷ EZB-Referenzkurs (US$ je €) ÷ 1.000.000",
-      "kurs_datum": "2026-12-08",
-      "kurs_usd_je_eur": 1.0846,
+      "kurs_datum": "2026-12-09",
+      "kurs_usd_je_eur": 1.088,
       "menge_einheit": "kt Cu/Jahr",
       "menge_id": "M-V3-LIEFERMENGE-ANNAHME",
       "menge_kt": 8.5,
@@ -3840,7 +3851,7 @@
        "lme-kupfer-westmetall",
        "ezb-referenzkurs-usd"
       ],
-      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr"
+      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr"
      }
     }
    ],
@@ -3955,24 +3966,24 @@
       "id": "A-MENGE-WEG",
       "art": "RECHNUNG",
       "konfidenz": 0.35,
-      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-08. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
+      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-09. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
       "quelle": "annahmen-atlas"
      },
-     "wert": 95.6,
+     "wert": 95.3,
      "wert_von": null,
      "wert_bis": null,
      "einheit": "Mio. €/Jahr",
      "zeitraum": null,
      "evidenz": "ANNAHME",
      "freigabe": "ANNAHME",
-     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-08)",
+     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-09)",
      "stand": "2026-12-09",
      "grund_unbekannt": null,
      "belege": [],
      "rechnung": {
       "formel": "Lieferwert (Mio. €/Jahr) = Liefermenge (kt/Jahr) × 1.000 × LME-Kasse (US$/t) ÷ EZB-Referenzkurs (US$ je €) ÷ 1.000.000",
-      "kurs_datum": "2026-12-08",
-      "kurs_usd_je_eur": 1.0846,
+      "kurs_datum": "2026-12-09",
+      "kurs_usd_je_eur": 1.088,
       "menge_einheit": "kt Cu/Jahr",
       "menge_id": "M-V4-LIEFERMENGE-ANNAHME",
       "menge_kt": 8.5,
@@ -3984,7 +3995,7 @@
        "lme-kupfer-westmetall",
        "ezb-referenzkurs-usd"
       ],
-      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr"
+      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr"
      }
     }
    ],
@@ -4086,24 +4097,24 @@
       "id": "A-MENGE-WEG",
       "art": "RECHNUNG",
       "konfidenz": 0.35,
-      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-08. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
+      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-09. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
       "quelle": "annahmen-atlas"
      },
-     "wert": 95.6,
+     "wert": 95.3,
      "wert_von": null,
      "wert_bis": null,
      "einheit": "Mio. €/Jahr",
      "zeitraum": null,
      "evidenz": "ANNAHME",
      "freigabe": "ANNAHME",
-     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-08)",
+     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-09)",
      "stand": "2026-12-09",
      "grund_unbekannt": null,
      "belege": [],
      "rechnung": {
       "formel": "Lieferwert (Mio. €/Jahr) = Liefermenge (kt/Jahr) × 1.000 × LME-Kasse (US$/t) ÷ EZB-Referenzkurs (US$ je €) ÷ 1.000.000",
-      "kurs_datum": "2026-12-08",
-      "kurs_usd_je_eur": 1.0846,
+      "kurs_datum": "2026-12-09",
+      "kurs_usd_je_eur": 1.088,
       "menge_einheit": "kt Cu/Jahr",
       "menge_id": "M-V5-LIEFERMENGE-ANNAHME",
       "menge_kt": 8.5,
@@ -4115,7 +4126,7 @@
        "lme-kupfer-westmetall",
        "ezb-referenzkurs-usd"
       ],
-      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr"
+      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr"
      }
     }
    ],
@@ -4223,24 +4234,24 @@
       "id": "A-MENGE-WEG",
       "art": "RECHNUNG",
       "konfidenz": 0.35,
-      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-08. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
+      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-09. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
       "quelle": "annahmen-atlas"
      },
-     "wert": 95.6,
+     "wert": 95.3,
      "wert_von": null,
      "wert_bis": null,
      "einheit": "Mio. €/Jahr",
      "zeitraum": null,
      "evidenz": "ANNAHME",
      "freigabe": "ANNAHME",
-     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-08)",
+     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-09)",
      "stand": "2026-12-09",
      "grund_unbekannt": null,
      "belege": [],
      "rechnung": {
       "formel": "Lieferwert (Mio. €/Jahr) = Liefermenge (kt/Jahr) × 1.000 × LME-Kasse (US$/t) ÷ EZB-Referenzkurs (US$ je €) ÷ 1.000.000",
-      "kurs_datum": "2026-12-08",
-      "kurs_usd_je_eur": 1.0846,
+      "kurs_datum": "2026-12-09",
+      "kurs_usd_je_eur": 1.088,
       "menge_einheit": "kt Cu/Jahr",
       "menge_id": "M-V7-LIEFERMENGE-ANNAHME",
       "menge_kt": 8.5,
@@ -4252,7 +4263,7 @@
        "lme-kupfer-westmetall",
        "ezb-referenzkurs-usd"
       ],
-      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr"
+      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr"
      }
     }
    ],
@@ -4317,24 +4328,24 @@
       "id": "A-MENGE-WEG",
       "art": "RECHNUNG",
       "konfidenz": 0.35,
-      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-08. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
+      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-09. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
       "quelle": "annahmen-atlas"
      },
-     "wert": 95.6,
+     "wert": 95.3,
      "wert_von": null,
      "wert_bis": null,
      "einheit": "Mio. €/Jahr",
      "zeitraum": null,
      "evidenz": "ANNAHME",
      "freigabe": "ANNAHME",
-     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-08)",
+     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-09)",
      "stand": "2026-12-09",
      "grund_unbekannt": null,
      "belege": [],
      "rechnung": {
       "formel": "Lieferwert (Mio. €/Jahr) = Liefermenge (kt/Jahr) × 1.000 × LME-Kasse (US$/t) ÷ EZB-Referenzkurs (US$ je €) ÷ 1.000.000",
-      "kurs_datum": "2026-12-08",
-      "kurs_usd_je_eur": 1.0846,
+      "kurs_datum": "2026-12-09",
+      "kurs_usd_je_eur": 1.088,
       "menge_einheit": "kt Cu/Jahr",
       "menge_id": "M-V9-LIEFERMENGE-ANNAHME",
       "menge_kt": 8.5,
@@ -4346,7 +4357,7 @@
        "lme-kupfer-westmetall",
        "ezb-referenzkurs-usd"
       ],
-      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr"
+      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr"
      }
     }
    ],
@@ -4411,24 +4422,24 @@
       "id": "A-MENGE-WEG",
       "art": "RECHNUNG",
       "konfidenz": 0.35,
-      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-08. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
+      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-09. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
       "quelle": "annahmen-atlas"
      },
-     "wert": 264.2,
+     "wert": 263.4,
      "wert_von": null,
      "wert_bis": null,
      "einheit": "Mio. €/Jahr",
      "zeitraum": null,
      "evidenz": "ANNAHME",
      "freigabe": "ANNAHME",
-     "freigabe_herkunft": "Rechnung: 23,5 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 264,2 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-08)",
+     "freigabe_herkunft": "Rechnung: 23,5 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 263,4 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-09)",
      "stand": "2026-12-09",
      "grund_unbekannt": null,
      "belege": [],
      "rechnung": {
       "formel": "Lieferwert (Mio. €/Jahr) = Liefermenge (kt/Jahr) × 1.000 × LME-Kasse (US$/t) ÷ EZB-Referenzkurs (US$ je €) ÷ 1.000.000",
-      "kurs_datum": "2026-12-08",
-      "kurs_usd_je_eur": 1.0846,
+      "kurs_datum": "2026-12-09",
+      "kurs_usd_je_eur": 1.088,
       "menge_einheit": "kt Cu/Jahr",
       "menge_id": "M-V10-LIEFERMENGE-ANNAHME",
       "menge_kt": 23.5,
@@ -4440,7 +4451,7 @@
        "lme-kupfer-westmetall",
        "ezb-referenzkurs-usd"
       ],
-      "text": "23,5 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 264,2 Mio. €/Jahr"
+      "text": "23,5 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 263,4 Mio. €/Jahr"
      }
     }
    ],
@@ -4542,24 +4553,24 @@
       "id": "A-MENGE-WEG",
       "art": "RECHNUNG",
       "konfidenz": 0.35,
-      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-08. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
+      "begruendung": "Rechnung aus der Mengen-Annahme A-MENGE-WEG (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-09. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
       "quelle": "annahmen-atlas"
      },
-     "wert": 95.6,
+     "wert": 95.3,
      "wert_von": null,
      "wert_bis": null,
      "einheit": "Mio. €/Jahr",
      "zeitraum": null,
      "evidenz": "ANNAHME",
      "freigabe": "ANNAHME",
-     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-08)",
+     "freigabe_herkunft": "Rechnung: 8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-09)",
      "stand": "2026-12-09",
      "grund_unbekannt": null,
      "belege": [],
      "rechnung": {
       "formel": "Lieferwert (Mio. €/Jahr) = Liefermenge (kt/Jahr) × 1.000 × LME-Kasse (US$/t) ÷ EZB-Referenzkurs (US$ je €) ÷ 1.000.000",
-      "kurs_datum": "2026-12-08",
-      "kurs_usd_je_eur": 1.0846,
+      "kurs_datum": "2026-12-09",
+      "kurs_usd_je_eur": 1.088,
       "menge_einheit": "kt Cu/Jahr",
       "menge_id": "M-V6-LIEFERMENGE-ANNAHME",
       "menge_kt": 8.5,
@@ -4571,7 +4582,7 @@
        "lme-kupfer-westmetall",
        "ezb-referenzkurs-usd"
       ],
-      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 95,6 Mio. €/Jahr"
+      "text": "8,50 kt × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 95,3 Mio. €/Jahr"
      }
     }
    ],
@@ -4771,24 +4782,24 @@
       "id": "A-LIEFER-AUR-PRY",
       "art": "RECHNUNG",
       "konfidenz": 0.3,
-      "begruendung": "Rechnung aus der Mengen-Annahme A-LIEFER-AUR-PRY (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-08. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
+      "begruendung": "Rechnung aus der Mengen-Annahme A-LIEFER-AUR-PRY (Konfidenz übernommen): Metallwert des enthaltenen Kupfers zum LME-Kassakurs vom 2026-12-09, umgerechnet mit dem EZB-Referenzkurs vom 2026-12-09. Echte Lieferpreise weichen ab (Konzentrat und Anoden: Abzüge für Verhüttung und Raffination; Draht: Aufschlag für Verarbeitung und Prämie).",
       "quelle": "annahmen-atlas"
      },
-     "wert": 1124.4,
-     "wert_von": 674.6,
-     "wert_bis": 1742.8,
+     "wert": 1120.9,
+     "wert_von": 672.5,
+     "wert_bis": 1737.3,
      "einheit": "Mio. €/Jahr",
      "zeitraum": null,
      "evidenz": "ANNAHME",
      "freigabe": "ANNAHME",
-     "freigabe_herkunft": "Rechnung: 100 kt (60 bis 155 kt) × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 1.124,4 Mio. €/Jahr (674,6 bis 1.742,8) (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-08)",
+     "freigabe_herkunft": "Rechnung: 100 kt (60 bis 155 kt) × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 1.120,9 Mio. €/Jahr (672,5 bis 1.737,3) (LME-Kasse 2026-12-09, EZB-Referenzkurs 2026-12-09)",
      "stand": "2026-12-09",
      "grund_unbekannt": null,
      "belege": [],
      "rechnung": {
       "formel": "Lieferwert (Mio. €/Jahr) = Liefermenge (kt/Jahr) × 1.000 × LME-Kasse (US$/t) ÷ EZB-Referenzkurs (US$ je €) ÷ 1.000.000",
-      "kurs_datum": "2026-12-08",
-      "kurs_usd_je_eur": 1.0846,
+      "kurs_datum": "2026-12-09",
+      "kurs_usd_je_eur": 1.088,
       "menge_einheit": "kt Kupferdraht/Jahr",
       "menge_id": "M-V8-LIEFERMENGE-ANNAHME",
       "menge_kt": 100.0,
@@ -4800,7 +4811,7 @@
        "lme-kupfer-westmetall",
        "ezb-referenzkurs-usd"
       ],
-      "text": "100 kt (60 bis 155 kt) × 1.000 × 12.195 US$/t ÷ 1,0846 US$/€ = 1.124,4 Mio. €/Jahr (674,6 bis 1.742,8)"
+      "text": "100 kt (60 bis 155 kt) × 1.000 × 12.195 US$/t ÷ 1,0880 US$/€ = 1.120,9 Mio. €/Jahr (672,5 bis 1.737,3)"
      }
     }
    ],
@@ -6395,16 +6406,16 @@
  "wert": {
   "preisbasis": {
    "auftrag": "Abnahmeliste \"kontaktreif\" Punkte 5 und 9 (2026-11-12): jeder Bogen zeigt Tonnen/Jahr und Euro/Jahr. Wert = Menge x taeglicher LME-Kupferpreis (Kasse), umgerechnet mit dem EZB-Referenzkurs.",
-   "eur_je_t": 11243.78,
+   "eur_je_t": 11208.64,
    "formel": "Lieferwert (Mio. €/Jahr) = Liefermenge (kt/Jahr) × 1.000 × LME-Kasse (US$/t) ÷ EZB-Referenzkurs (US$ je €) ÷ 1.000.000",
    "kurs": {
     "abgerufen": "2026-12-10",
     "art": "EZB-Referenzkurs",
-    "datum": "2026-12-08",
+    "datum": "2026-12-09",
     "einheit": "US$ je €",
     "herkunft_beleg": "preisbasis:EZB-KURS",
     "quelle": "ezb-referenzkurs-usd",
-    "wert": 1.0846,
+    "wert": 1.088,
     "herkunft_belege": [
      {
       "rolle": "hauptbeleg",
@@ -6680,6 +6691,18 @@
       "quelle": "kk-ivanhoe-aif-2025-s156"
      }
     ],
+    "oberste": null
+   },
+   "K-EPL": {
+    "name": "Empresa Portuária do Lobito, E.P.",
+    "art": "GESELLSCHAFT",
+    "art_text": "Gesellschaft",
+    "land": "AO",
+    "lei": null,
+    "atlas_id": null,
+    "hinweis": null,
+    "offen": "Wem die Hafengesellschaft gehört, nennt keine gelesene Quelle; „E.P.“ im Namen (Empresa Pública) ist kein Beleg für einen Anteil. Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt.",
+    "belege": [],
     "oberste": null
    },
    "K-FARRINGFORD": {
@@ -8080,18 +8103,33 @@
     "betreiber": null
    },
    "S5": {
-    "status": "UNBEKANNT",
-    "status_text": "Eigentümer unbekannt",
-    "wurzel": null,
-    "bezug": null,
-    "bezug_text": null,
-    "bezug_freigabe": null,
+    "status": "OFFEN",
+    "status_text": "Kette endet ohne Beleg",
+    "wurzel": "K-EPL",
+    "bezug": "ZUGEHOERIG",
+    "bezug_text": "Das Glied gehört laut Quelle zu",
+    "bezug_freigabe": "KANDIDAT",
     "bezug_herkunft": null,
-    "bezug_belege": [],
-    "einschraenkung": null,
-    "grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt.",
+    "bezug_belege": [
+     {
+      "rolle": "hauptbeleg",
+      "zitat": "AGp02a | AGp02 | Angola | Lobito | Bulk Commodities Port | Copper | Unspecified | <Null> | Empresa Portuaria Do Lobito, E.P.",
+      "fundstelle": "africa.gdb.zip, Tabelle AFR_Infra_Transport_Ports, Zeilen AGp02a–c, Spalte OwnerName; Datenstand der Hafentabelle nicht genannt (Quelle laut Zeile NGA World Port Index Pub. 150)",
+      "quelle": "kk-usgs-gis-afrika-2021-lobito"
+     }
+    ],
+    "einschraenkung": "USGS-GIS (Afrika 2021) führt die Empresa Portuária do Lobito, E.P. als Eigentümer (OwnerName) des Hafens, auch für die Zeile Kupfer; einen Datenstand nennt die Hafentabelle nicht. Wem die Hafengesellschaft gehört, belegt keine gelesene Quelle (Kette endet dort); Hafen- und Gesetzesseiten Angolas sind aus der Cloud gesperrt.",
+    "grund": null,
     "ebenen": 0,
-    "baum": null,
+    "baum": {
+     "knoten": "K-EPL",
+     "kante": null,
+     "effektiv": 100.0,
+     "pflicht": true,
+     "schluss": "OFFEN",
+     "schluss_text": "endet ohne Beleg",
+     "kinder": []
+    },
     "betreiber": {
      "text": "betreibt das Mineralterminal im Hafen Lobito",
      "belege": [
@@ -8989,9 +9027,9 @@
    "vollstaendig": 7,
    "vollstaendig_freigegeben": 7,
    "vollstaendig_kandidat": 0,
-   "offen": 0,
-   "unbekannt": 1,
-   "knoten": 28,
+   "offen": 1,
+   "unbekannt": 0,
+   "knoten": 29,
    "kanten": 24,
    "kanten_freigegeben": 24,
    "kanten_kandidat": 0,
@@ -9015,6 +9053,7 @@
    "offene_knoten": [
     "BlackRock Inc.",
     "Crystal River Global Limited",
+    "Empresa Portuária do Lobito, E.P.",
     "Mota-Engil",
     "Vecturis SA"
    ],
@@ -9036,7 +9075,7 @@
      "ebenen": 3
     },
     "S5": {
-     "status": "UNBEKANNT",
+     "status": "OFFEN",
      "ebenen": 0
     },
     "S6": {
@@ -9302,9 +9341,9 @@
         }
        },
        "je_jahr": {
-        "mio_eur": 0.65,
-        "von": 0.07,
-        "bis": 1.83
+        "mio_eur": 0.64,
+        "von": 0.06,
+        "bis": 1.82
        },
        "annahmen": [
         "A-AUSFALL-AUFSCHLAG",
@@ -9314,15 +9353,15 @@
        ],
        "konfidenz": 0.3,
        "kurs": {
-        "wert": 1.0846,
-        "datum": "2026-12-08",
+        "wert": 1.088,
+        "datum": "2026-12-09",
         "quelle": "ezb-referenzkurs-usd"
        },
-       "rechnung": "fehlende Tonnen 3,69 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0846 US$/€ = 0,65 Mio. €/Jahr; Spanne 0,07–1,83 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); über die angenommene Dauer 4,0 Monate: 0,22 Mio. € (Spanne 0,00–1,13 mit 0,7–7,4 Monaten)",
+       "rechnung": "fehlende Tonnen 3,69 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0880 US$/€ = 0,64 Mio. €/Jahr; Spanne 0,06–1,82 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); über die angenommene Dauer 4,0 Monate: 0,21 Mio. € (Spanne 0,00–1,12 mit 0,7–7,4 Monaten)",
        "ueber_dauer": {
-        "mio_eur": 0.22,
+        "mio_eur": 0.21,
         "von": 0.0,
-        "bis": 1.13
+        "bis": 1.12
        }
       },
       "dauer": {
@@ -9659,11 +9698,11 @@
        ],
        "konfidenz": 0.3,
        "kurs": {
-        "wert": 1.0846,
-        "datum": "2026-12-08",
+        "wert": 1.088,
+        "datum": "2026-12-09",
         "quelle": "ezb-referenzkurs-usd"
        },
-       "rechnung": "fehlende Tonnen 1,17 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0846 US$/€ = 0,20 Mio. €/Jahr; Spanne 0,02–0,58 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); Dauer unbekannt, deshalb nur als Jahresrate",
+       "rechnung": "fehlende Tonnen 1,17 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0880 US$/€ = 0,20 Mio. €/Jahr; Spanne 0,02–0,58 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); Dauer unbekannt, deshalb nur als Jahresrate",
        "ueber_dauer": null
       },
       "dauer": {
@@ -9977,11 +10016,11 @@
        ],
        "konfidenz": 0.3,
        "kurs": {
-        "wert": 1.0846,
-        "datum": "2026-12-08",
+        "wert": 1.088,
+        "datum": "2026-12-09",
         "quelle": "ezb-referenzkurs-usd"
        },
-       "rechnung": "fehlende Tonnen 2,33 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0846 US$/€ = 0,41 Mio. €/Jahr; Spanne 0,04–1,15 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); über die angenommene Dauer 2,0 Monate: 0,07 Mio. € (Spanne 0,00–0,57 mit 1,0–6,0 Monaten)",
+       "rechnung": "fehlende Tonnen 2,33 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0880 US$/€ = 0,41 Mio. €/Jahr; Spanne 0,04–1,15 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); über die angenommene Dauer 2,0 Monate: 0,07 Mio. € (Spanne 0,00–0,57 mit 1,0–6,0 Monaten)",
        "ueber_dauer": {
         "mio_eur": 0.07,
         "von": 0.0,
@@ -10369,11 +10408,11 @@
        ],
        "konfidenz": 0.3,
        "kurs": {
-        "wert": 1.0846,
-        "datum": "2026-12-08",
+        "wert": 1.088,
+        "datum": "2026-12-09",
         "quelle": "ezb-referenzkurs-usd"
        },
-       "rechnung": "fehlende Tonnen 0,39 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0846 US$/€ = 0,07 Mio. €/Jahr; Spanne 0,01–0,19 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); Dauer unbekannt, deshalb nur als Jahresrate",
+       "rechnung": "fehlende Tonnen 0,39 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0880 US$/€ = 0,07 Mio. €/Jahr; Spanne 0,01–0,19 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); Dauer unbekannt, deshalb nur als Jahresrate",
        "ueber_dauer": null
       },
       "dauer": {
@@ -10772,11 +10811,11 @@
        ],
        "konfidenz": 0.3,
        "kurs": {
-        "wert": 1.0846,
-        "datum": "2026-12-08",
+        "wert": 1.088,
+        "datum": "2026-12-09",
         "quelle": "ezb-referenzkurs-usd"
        },
-       "rechnung": "fehlende Tonnen 2,14 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0846 US$/€ = 0,37 Mio. €/Jahr; Spanne 0,04–1,06 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); Dauer unbekannt, deshalb nur als Jahresrate",
+       "rechnung": "fehlende Tonnen 2,14 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0880 US$/€ = 0,37 Mio. €/Jahr; Spanne 0,04–1,06 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); Dauer unbekannt, deshalb nur als Jahresrate",
        "ueber_dauer": null
       },
       "dauer": {
@@ -11136,11 +11175,11 @@
        ],
        "konfidenz": 0.3,
        "kurs": {
-        "wert": 1.0846,
-        "datum": "2026-12-08",
+        "wert": 1.088,
+        "datum": "2026-12-09",
         "quelle": "ezb-referenzkurs-usd"
        },
-       "rechnung": "fehlende Tonnen 0,78 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0846 US$/€ = 0,14 Mio. €/Jahr; Spanne 0,01–0,38 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); Dauer unbekannt, deshalb nur als Jahresrate",
+       "rechnung": "fehlende Tonnen 0,78 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0880 US$/€ = 0,14 Mio. €/Jahr; Spanne 0,01–0,38 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); Dauer unbekannt, deshalb nur als Jahresrate",
        "ueber_dauer": null
       },
       "dauer": {
@@ -11474,9 +11513,9 @@
         }
        },
        "je_jahr": {
-        "mio_eur": 17.52,
-        "von": 1.77,
-        "bis": 49.59
+        "mio_eur": 17.46,
+        "von": 1.76,
+        "bis": 49.43
        },
        "annahmen": [
         "A-AUSFALL-AUFSCHLAG",
@@ -11485,15 +11524,15 @@
        ],
        "konfidenz": 0.3,
        "kurs": {
-        "wert": 1.0846,
-        "datum": "2026-12-08",
+        "wert": 1.088,
+        "datum": "2026-12-09",
         "quelle": "ezb-referenzkurs-usd"
        },
-       "rechnung": "fehlende Tonnen 100,00 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0846 US$/€ = 17,52 Mio. €/Jahr; Spanne 1,77–49,59 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); über die angenommene Dauer 2,0 Monate: 2,92 Mio. € (Spanne 0,15–24,80 mit 1,0–6,0 Monaten)",
+       "rechnung": "fehlende Tonnen 100,00 kt × Mehrpreis 190 US$/t ÷ EZB-Kurs 1,0880 US$/€ = 17,46 Mio. €/Jahr; Spanne 1,76–49,43 (niedrigste Tonnen × niedrigster Mehrpreis bis höchste × höchster); über die angenommene Dauer 2,0 Monate: 2,91 Mio. € (Spanne 0,15–24,71 mit 1,0–6,0 Monaten)",
        "ueber_dauer": {
-        "mio_eur": 2.92,
+        "mio_eur": 2.91,
         "von": 0.15,
-        "bis": 24.8
+        "bis": 24.71
        }
       },
       "dauer": {
@@ -12071,9 +12110,9 @@
          ]
         ],
         "ueber": [],
-        "gesellschaft": null,
+        "gesellschaft": "Empresa Portuária do Lobito, E.P.",
         "eigentuemer": [],
-        "eigentuemer_grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt."
+        "eigentuemer_grund": null
        },
        {
         "id": "S6",
@@ -12719,16 +12758,16 @@
       },
       "euro": {
        "status": "ABGELEITET",
-       "wert": 4372.0,
+       "wert": 4358.4,
        "einheit": "Mio. € (Metallwert)",
        "zeitraum": [
         "2025-01-01",
         "2025-12-31"
        ],
        "rechnung": {
-        "formel": "388.841 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0846 US$ je € (EZB-Referenzkurs, 2026-12-08) = 4.372,0 Mio. €",
+        "formel": "388.841 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0880 US$ je € (EZB-Referenzkurs, 2026-12-09) = 4.358,4 Mio. €",
         "preis_usd_t": 12195.0,
-        "kurs_usd_je_eur": 1.0846,
+        "kurs_usd_je_eur": 1.088,
         "tonnen": 388841
        },
        "hinweis": "Ableitung (nie Fakt): Menge freigegeben (Freigabe-Ledger bzw. Zweitprüfung) mal LME-Kasse ÷ EZB-Kurs. Metallwert des enthaltenen Kupfers, kein Lieferpreis; Mengenzeitraum und Preisdatum fallen auseinander."
@@ -13109,9 +13148,9 @@
          ]
         ],
         "ueber": [],
-        "gesellschaft": null,
+        "gesellschaft": "Empresa Portuária do Lobito, E.P.",
         "eigentuemer": [],
-        "eigentuemer_grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt."
+        "eigentuemer_grund": null
        },
        {
         "id": "S6",
@@ -13757,16 +13796,16 @@
       },
       "euro": {
        "status": "ABGELEITET",
-       "wert": 4372.0,
+       "wert": 4358.4,
        "einheit": "Mio. € (Metallwert)",
        "zeitraum": [
         "2025-01-01",
         "2025-12-31"
        ],
        "rechnung": {
-        "formel": "388.841 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0846 US$ je € (EZB-Referenzkurs, 2026-12-08) = 4.372,0 Mio. €",
+        "formel": "388.841 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0880 US$ je € (EZB-Referenzkurs, 2026-12-09) = 4.358,4 Mio. €",
         "preis_usd_t": 12195.0,
-        "kurs_usd_je_eur": 1.0846,
+        "kurs_usd_je_eur": 1.088,
         "tonnen": 388841
        },
        "hinweis": "Ableitung (nie Fakt): Menge freigegeben (Freigabe-Ledger bzw. Zweitprüfung) mal LME-Kasse ÷ EZB-Kurs. Metallwert des enthaltenen Kupfers, kein Lieferpreis; Mengenzeitraum und Preisdatum fallen auseinander."
@@ -14173,9 +14212,9 @@
          ]
         ],
         "ueber": [],
-        "gesellschaft": null,
+        "gesellschaft": "Empresa Portuária do Lobito, E.P.",
         "eigentuemer": [],
-        "eigentuemer_grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt."
+        "eigentuemer_grund": null
        },
        {
         "id": "S6",
@@ -15153,9 +15192,9 @@
          ]
         ],
         "ueber": [],
-        "gesellschaft": null,
+        "gesellschaft": "Empresa Portuária do Lobito, E.P.",
         "eigentuemer": [],
-        "eigentuemer_grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt."
+        "eigentuemer_grund": null
        },
        {
         "id": "S6",
@@ -16077,9 +16116,9 @@
          ]
         ],
         "ueber": [],
-        "gesellschaft": null,
+        "gesellschaft": "Empresa Portuária do Lobito, E.P.",
         "eigentuemer": [],
-        "eigentuemer_grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt."
+        "eigentuemer_grund": null
        },
        {
         "id": "S6",
@@ -16820,16 +16859,16 @@
       },
       "euro": {
        "status": "ABGELEITET",
-       "wert": 2035.0,
+       "wert": 2028.7,
        "einheit": "Mio. € (Metallwert)",
        "zeitraum": [
         "2026-01-01",
         "2026-09-30"
        ],
        "rechnung": {
-        "formel": "180.991 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0846 US$ je € (EZB-Referenzkurs, 2026-12-08) = 2.035,0 Mio. €",
+        "formel": "180.991 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0880 US$ je € (EZB-Referenzkurs, 2026-12-09) = 2.028,7 Mio. €",
         "preis_usd_t": 12195.0,
-        "kurs_usd_je_eur": 1.0846,
+        "kurs_usd_je_eur": 1.088,
         "tonnen": 180991
        },
        "hinweis": "Ableitung (nie Fakt): Menge freigegeben (Freigabe-Ledger bzw. Zweitprüfung) mal LME-Kasse ÷ EZB-Kurs. Metallwert des enthaltenen Kupfers, kein Lieferpreis; Mengenzeitraum und Preisdatum fallen auseinander."
@@ -17068,9 +17107,9 @@
          ]
         ],
         "ueber": [],
-        "gesellschaft": null,
+        "gesellschaft": "Empresa Portuária do Lobito, E.P.",
         "eigentuemer": [],
-        "eigentuemer_grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt."
+        "eigentuemer_grund": null
        },
        {
         "id": "S6",
@@ -17811,16 +17850,16 @@
       },
       "euro": {
        "status": "ABGELEITET",
-       "wert": 2035.0,
+       "wert": 2028.7,
        "einheit": "Mio. € (Metallwert)",
        "zeitraum": [
         "2026-01-01",
         "2026-09-30"
        ],
        "rechnung": {
-        "formel": "180.991 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0846 US$ je € (EZB-Referenzkurs, 2026-12-08) = 2.035,0 Mio. €",
+        "formel": "180.991 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0880 US$ je € (EZB-Referenzkurs, 2026-12-09) = 2.028,7 Mio. €",
         "preis_usd_t": 12195.0,
-        "kurs_usd_je_eur": 1.0846,
+        "kurs_usd_je_eur": 1.088,
         "tonnen": 180991
        },
        "hinweis": "Ableitung (nie Fakt): Menge freigegeben (Freigabe-Ledger bzw. Zweitprüfung) mal LME-Kasse ÷ EZB-Kurs. Metallwert des enthaltenen Kupfers, kein Lieferpreis; Mengenzeitraum und Preisdatum fallen auseinander."
@@ -19158,9 +19197,9 @@
          ]
         ],
         "ueber": [],
-        "gesellschaft": null,
+        "gesellschaft": "Empresa Portuária do Lobito, E.P.",
         "eigentuemer": [],
-        "eigentuemer_grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt."
+        "eigentuemer_grund": null
        },
        {
         "id": "S7",
@@ -21177,9 +21216,9 @@
        }
       ],
       "eigentuemer_knoten": {
-       "status": "UNBEKANNT",
-       "grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt.",
-       "gesellschaft": null,
+       "status": "BELEGT",
+       "grund": null,
+       "gesellschaft": "Empresa Portuária do Lobito, E.P.",
        "eigentuemer": []
       },
       "tonnen": {
@@ -21203,16 +21242,16 @@
       },
       "euro": {
        "status": "ABGELEITET",
-       "wert": 407.0,
+       "wert": 405.7,
        "einheit": "Mio. € (Metallwert)",
        "zeitraum": [
         "2026-01-01",
         "2026-09-30"
        ],
        "rechnung": {
-        "formel": "36.198 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0846 US$ je € (EZB-Referenzkurs, 2026-12-08) = 407,0 Mio. €",
+        "formel": "36.198 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0880 US$ je € (EZB-Referenzkurs, 2026-12-09) = 405,7 Mio. €",
         "preis_usd_t": 12195.0,
-        "kurs_usd_je_eur": 1.0846,
+        "kurs_usd_je_eur": 1.088,
         "tonnen": 36198
        },
        "hinweis": "Ableitung (nie Fakt): beide Eingänge zweitgeprüft und freigegeben (Auto-Zweitprüfung, blindes Zweitmodell + Programm). Metallwert zur LME-Kasse, kein Lieferpreis; Anteil ist eine Erwartung der Quelle, kein gemessener Durchsatz."
@@ -22426,9 +22465,9 @@
        }
       ],
       "eigentuemer_knoten": {
-       "status": "UNBEKANNT",
-       "grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt.",
-       "gesellschaft": null,
+       "status": "BELEGT",
+       "grund": null,
+       "gesellschaft": "Empresa Portuária do Lobito, E.P.",
        "eigentuemer": []
       },
       "tonnen": {
@@ -22452,16 +22491,16 @@
       },
       "euro": {
        "status": "ABGELEITET",
-       "wert": 407.0,
+       "wert": 405.7,
        "einheit": "Mio. € (Metallwert)",
        "zeitraum": [
         "2026-01-01",
         "2026-09-30"
        ],
        "rechnung": {
-        "formel": "36.198 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0846 US$ je € (EZB-Referenzkurs, 2026-12-08) = 407,0 Mio. €",
+        "formel": "36.198 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0880 US$ je € (EZB-Referenzkurs, 2026-12-09) = 405,7 Mio. €",
         "preis_usd_t": 12195.0,
-        "kurs_usd_je_eur": 1.0846,
+        "kurs_usd_je_eur": 1.088,
         "tonnen": 36198
        },
        "hinweis": "Ableitung (nie Fakt): beide Eingänge zweitgeprüft und freigegeben (Auto-Zweitprüfung, blindes Zweitmodell + Programm). Metallwert zur LME-Kasse, kein Lieferpreis; Anteil ist eine Erwartung der Quelle, kein gemessener Durchsatz."
@@ -25147,16 +25186,16 @@
       },
       "euro": {
        "status": "ABGELEITET",
-       "wert": 9770.8,
+       "wert": 9740.3,
        "einheit": "Mio. € (Metallwert)",
        "zeitraum": [
         "2024-10-01",
         "2025-09-30"
        ],
        "rechnung": {
-        "formel": "869.000 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0846 US$ je € (EZB-Referenzkurs, 2026-12-08) = 9.770,8 Mio. €",
+        "formel": "869.000 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0880 US$ je € (EZB-Referenzkurs, 2026-12-09) = 9.740,3 Mio. €",
         "preis_usd_t": 12195.0,
-        "kurs_usd_je_eur": 1.0846,
+        "kurs_usd_je_eur": 1.088,
         "tonnen": 869000
        },
        "hinweis": "Ableitung (nie Fakt): Menge freigegeben (Freigabe-Ledger bzw. Zweitprüfung) mal LME-Kasse ÷ EZB-Kurs. Metallwert des enthaltenen Kupfers, kein Lieferpreis; Mengenzeitraum und Preisdatum fallen auseinander."
@@ -25319,9 +25358,9 @@
          ]
         ],
         "ueber": [],
-        "gesellschaft": null,
+        "gesellschaft": "Empresa Portuária do Lobito, E.P.",
         "eigentuemer": [],
-        "eigentuemer_grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt."
+        "eigentuemer_grund": null
        },
        {
         "id": "S6",
@@ -26136,16 +26175,16 @@
       },
       "euro": {
        "status": "ABGELEITET",
-       "wert": 9770.8,
+       "wert": 9740.3,
        "einheit": "Mio. € (Metallwert)",
        "zeitraum": [
         "2024-10-01",
         "2025-09-30"
        ],
        "rechnung": {
-        "formel": "869.000 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0846 US$ je € (EZB-Referenzkurs, 2026-12-08) = 9.770,8 Mio. €",
+        "formel": "869.000 t × 12.195,0 US$/t (LME Kupfer Kasse (Grade A), 2026-12-09) ÷ 1,0880 US$ je € (EZB-Referenzkurs, 2026-12-09) = 9.740,3 Mio. €",
         "preis_usd_t": 12195.0,
-        "kurs_usd_je_eur": 1.0846,
+        "kurs_usd_je_eur": 1.088,
         "tonnen": 869000
        },
        "hinweis": "Ableitung (nie Fakt): Menge freigegeben (Freigabe-Ledger bzw. Zweitprüfung) mal LME-Kasse ÷ EZB-Kurs. Metallwert des enthaltenen Kupfers, kein Lieferpreis; Mengenzeitraum und Preisdatum fallen auseinander."
@@ -27569,9 +27608,9 @@
          ]
         ],
         "ueber": [],
-        "gesellschaft": null,
+        "gesellschaft": "Empresa Portuária do Lobito, E.P.",
         "eigentuemer": [],
-        "eigentuemer_grund": "Eigentümer des Hafens Lobito ist nicht belegt: die gelesenen Quellen nennen nur den Betreiber des Mineralterminals; Hafen- und Gesetzesseiten Angolas (portodolobito.co.ao, lex.ao) sind aus der Cloud gesperrt."
+        "eigentuemer_grund": null
        },
        {
         "id": "S6",
@@ -28170,7 +28209,7 @@
      "tonnen": "RECHNUNG",
      "euro": "ABGELEITET",
      "dauer": "BELEGT",
-     "eigentuemer_knoten": "UNBEKANNT"
+     "eigentuemer_knoten": "BELEGT"
     },
     {
      "standort": "S6",

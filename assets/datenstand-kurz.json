@@ -13,10 +13,10 @@
    "datum": "2026-12-09",
    "drei_monate_usd_t": 12265.0,
    "herausgeber": "London Metal Exchange (LME), wiedergegeben von Westmetall",
-   "kasse_eur_t": 11243.78,
+   "kasse_eur_t": 11208.64,
    "kasse_usd_t": 12195.0,
-   "kurs_datum": "2026-12-08",
-   "kurs_usd_je_eur": 1.0846,
+   "kurs_datum": "2026-12-09",
+   "kurs_usd_je_eur": 1.088,
    "lagerbestand_t": 336525,
    "quelle_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash",
    "veraenderung_kasse_pct": 0.82

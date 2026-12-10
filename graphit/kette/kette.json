@@ -2144,36 +2144,66 @@
     "wurzel": "R-GRAPHEX"
    },
    "S4": {
-    "baum": null,
-    "belegt": false,
+    "baum": {
+     "effektiv": 100.0,
+     "kante": null,
+     "kinder": [],
+     "knoten": "R-CFM",
+     "pflicht": true,
+     "schluss": "OFFEN",
+     "schluss_text": "endet ohne Beleg"
+    },
+    "belegt": true,
     "betreiber": null,
-    "bezug": null,
-    "bezug_belege": [],
-    "bezug_freigabe": null,
-    "bezug_herkunft": null,
-    "bezug_text": null,
+    "bezug": "ZUGEHOERIG",
+    "bezug_belege": [
+     {
+      "fundstelle": "africa.gdb.zip, Tabelle AFR_Infra_Transport_Ports, Spalte OwnerName (Zeilen MZp03a–e, MZp04a, NAp02a–b); Datenstand der Hafentabelle nicht genannt (Quelle laut Zeile NGA World Port Index Pub. 150)",
+      "quelle": "rk-usgs-gis-afrika-2021-haefen",
+      "rolle": "hauptbeleg",
+      "zitat": "MZp03a | MZp03 | Mozambique | Nacala | Bulk Commodities Port | Graphite | Unspecified | Northern Development Corridor (CDN) | Portos e Caminhos de Ferro de Moçambique, E.P."
+     }
+    ],
+    "bezug_freigabe": "KANDIDAT",
+    "bezug_herkunft": "Quelle gelesen, Zitat gegen Textkopie geprüft; Zweitprüfung offen",
+    "bezug_text": "Das Glied gehört laut Quelle zu",
     "ebenen": 0,
-    "einschraenkung": null,
-    "grund": "Eigentümer des Hafens ist mit keiner gelesenen Quelle belegt; Hafen- und Behördenseiten sind aus der Cloud gesperrt.",
-    "status": "UNBEKANNT",
-    "status_text": "Eigentümer unbekannt",
-    "wurzel": null
+    "einschraenkung": "USGS-GIS (Afrika 2021) führt CFM als Eigentümer (OwnerName) und Northern Development Corridor (CDN) als Betreiber (OperateNam) des Graphit-Umschlags in Nacala; Datenstand der Hafentabelle nicht genannt. Wem CFM gehört, belegt keine gelesene Quelle.",
+    "grund": null,
+    "status": "OFFEN",
+    "status_text": "Kette endet ohne Beleg",
+    "wurzel": "R-CFM"
    },
    "S5": {
-    "baum": null,
-    "belegt": false,
+    "baum": {
+     "effektiv": 100.0,
+     "kante": null,
+     "kinder": [],
+     "knoten": "R-CFM",
+     "pflicht": true,
+     "schluss": "OFFEN",
+     "schluss_text": "endet ohne Beleg"
+    },
+    "belegt": true,
     "betreiber": null,
-    "bezug": null,
-    "bezug_belege": [],
-    "bezug_freigabe": null,
-    "bezug_herkunft": null,
-    "bezug_text": null,
+    "bezug": "ZUGEHOERIG",
+    "bezug_belege": [
+     {
+      "fundstelle": "africa.gdb.zip, Tabelle AFR_Infra_Transport_Ports, Spalte OwnerName (Zeilen MZp03a–e, MZp04a, NAp02a–b); Datenstand der Hafentabelle nicht genannt (Quelle laut Zeile NGA World Port Index Pub. 150)",
+      "quelle": "rk-usgs-gis-afrika-2021-haefen",
+      "rolle": "hauptbeleg",
+      "zitat": "MZp04a | MZp04 | Mozambique | Pemba | Oil and Gas Terminal | Oil and Gas Products | Liquefied Natural Gas (LNG) | Empresa Nacional de Hidrocarbonetos (ENH) | Portos e Caminhos de Ferro de Moçambique, E.P."
+     }
+    ],
+    "bezug_freigabe": "KANDIDAT",
+    "bezug_herkunft": "Quelle gelesen, Zitat gegen Textkopie geprüft; Zweitprüfung offen",
+    "bezug_text": "Das Glied gehört laut Quelle zu",
     "ebenen": 0,
-    "einschraenkung": null,
-    "grund": "Eigentümer des Hafens ist mit keiner gelesenen Quelle belegt; Hafen- und Behördenseiten sind aus der Cloud gesperrt.",
-    "status": "UNBEKANNT",
-    "status_text": "Eigentümer unbekannt",
-    "wurzel": null
+    "einschraenkung": "Die einzige USGS-Zeile für Pemba betrifft das Öl- und Gasterminal (Betreiber ENH); Eigentümer (OwnerName) ist CFM. Für den Stückgutumschlag des Graphits nennt die Tabelle keine eigene Zeile. Datenstand nicht genannt; wem CFM gehört, belegt keine gelesene Quelle.",
+    "grund": null,
+    "status": "OFFEN",
+    "status_text": "Kette endet ohne Beleg",
+    "wurzel": "R-CFM"
    },
    "S6": {
     "baum": {
@@ -2351,6 +2381,18 @@
     "land": "CN",
     "lei": null,
     "name": "BTR New Materials Group Co Ltd",
+    "oberste": null,
+    "offen": null
+   },
+   "R-CFM": {
+    "art": "GESELLSCHAFT",
+    "art_text": "Gesellschaft",
+    "atlas_id": null,
+    "belege": [],
+    "hinweis": null,
+    "land": "MZ",
+    "lei": null,
+    "name": "Portos e Caminhos de Ferro de Moçambique, E.P. (CFM)",
     "oberste": null,
     "offen": null
    },
@@ -2692,8 +2734,8 @@
   },
   "messung": {
    "glieder": 11,
-   "glieder_eigentum_belegt": 7,
-   "glieder_unbekannt_mit_grund": 2,
+   "glieder_eigentum_belegt": 9,
+   "glieder_unbekannt_mit_grund": 0,
    "je_glied": {
     "S1": {
      "ebenen": 0,
@@ -2717,11 +2759,11 @@
     },
     "S4": {
      "ebenen": 0,
-     "status": "UNBEKANNT"
+     "status": "OFFEN"
     },
     "S5": {
      "ebenen": 0,
-     "status": "UNBEKANNT"
+     "status": "OFFEN"
     },
     "S6": {
      "ebenen": 0,
@@ -2745,7 +2787,7 @@
    "kanten_kandidat": 0,
    "kanten_mit_anteil": 2,
    "kanten_zu_pruefen_r8": 0,
-   "knoten": 10,
+   "knoten": 11,
    "letzte_eigentuemer": [],
    "oberste_gesellschaften": [
     "China Baoan Group Co., Ltd. (中国宝安集团股份有限公司)",
@@ -2754,18 +2796,18 @@
     "POSCO Holdings Inc.",
     "Tesla, Inc."
    ],
-   "offen": 4,
+   "offen": 6,
    "offene_knoten": [
     "NextSource Materials Inc.",
     "Syrah Resources Limited",
     "Westwater Resources, Inc."
    ],
    "schwelle_prozent": 10.0,
-   "unbekannt": 2,
+   "unbekannt": 0,
    "vollstaendig": 5,
    "vollstaendig_freigegeben": 5,
    "vollstaendig_kandidat": 0,
-   "zweitpruefung_offen": 0
+   "zweitpruefung_offen": 2
   },
   "quellen": {
    "rk-baoan-ar-2025-s034": {
@@ -2907,6 +2949,16 @@
     "text_artifact_sha256": "fb8491d268e7c22bd9a038cd5a53487149e758897472f5a913be0f283ef00798",
     "titel": "2023 Annual Report",
     "url": "https://announcements.asx.com.au/asxpdf/20240325/pdf/061vgw6zdgfyqx.pdf#page=13"
+   },
+   "rk-usgs-gis-afrika-2021-haefen": {
+    "abgerufen": "2026-12-10",
+    "art": "GOVERNMENT",
+    "fundstelle": "africa.gdb.zip, Tabelle AFR_Infra_Transport_Ports, Spalte OwnerName (Zeilen MZp03a–e, MZp04a, NAp02a–b); Datenstand der Hafentabelle nicht genannt (Quelle laut Zeile NGA World Port Index Pub. 150)",
+    "herausgeber": "U.S. Geological Survey",
+    "text_artifact": "analysis/rohstoffe/eigentum/raw/usgs-gis-afrika-2021-haefen.txt",
+    "text_artifact_sha256": "360c94e7bc90bff879b0cdc0da4bc3930c5bf12e26ce1233d9983c95a49f8f2f",
+    "titel": "Compilation of Geospatial Data (GIS) for the Mineral Industries and Related Infrastructure of Africa (2021), Tabelle AFR_Infra_Transport_Ports",
+    "url": "https://www.sciencebase.gov/catalog/item/607611a9d34e018b3201cbbf"
    }
   },
   "schwelle_prozent": 10.0,
@@ -3194,7 +3246,7 @@
   ]
  },
  "eingaben": {
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "2dd7ecc520d7b7de66e8d308571fd05ee4a250c4bcc28f142765fd7281c0aed9",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "ee39c345ae0aeac6772d500ab2ff6f78fa930196889fe2fbec8dc33d72e24de9",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/graphit/kandidaten.json": "82b42a882bd5a84fb26482c511e223c960d6729d3e4c5f3b495682bdfa6d109e",
   "analysis/rohstoffe/graphit/markt.json": "4278fd32ff895333b148c239d65e328c3c256f9123dcd28bbf7b32d2a540f896",
@@ -4070,7 +4122,7 @@
          "zitat": "\"stand\":\"2026-11-10\""
         }
        ],
-       "text": "Kein Namenstreffer für Hafen Nacala auf den Listen EU (Stand 2026-10-23) und UK (Stand 2026-11-10). Abgleich nur über den Namen ohne Rechtsform; Tochterfirmen und Eigentumsregeln (z. B. 50-%-Regel) nicht geprüft, daher kein Nachweis der Unbedenklichkeit. Nicht abgeglichen: OFAC, UN."
+       "text": "Kein Namenstreffer für Portos e Caminhos de Ferro de Moçambique, E.P. (CFM) auf den Listen EU (Stand 2026-10-23) und UK (Stand 2026-11-10). Abgleich nur über den Namen ohne Rechtsform; Tochterfirmen und Eigentumsregeln (z. B. 50-%-Regel) nicht geprüft, daher kein Nachweis der Unbedenklichkeit. Nicht abgeglichen: OFAC, UN."
       }
      ],
      "grund": null,
@@ -4252,7 +4304,7 @@
          "zitat": "\"stand\":\"2026-11-10\""
         }
        ],
-       "text": "Kein Namenstreffer für Hafen Pemba auf den Listen EU (Stand 2026-10-23) und UK (Stand 2026-11-10). Abgleich nur über den Namen ohne Rechtsform; Tochterfirmen und Eigentumsregeln (z. B. 50-%-Regel) nicht geprüft, daher kein Nachweis der Unbedenklichkeit. Nicht abgeglichen: OFAC, UN."
+       "text": "Kein Namenstreffer für Portos e Caminhos de Ferro de Moçambique, E.P. (CFM) auf den Listen EU (Stand 2026-10-23) und UK (Stand 2026-11-10). Abgleich nur über den Namen ohne Rechtsform; Tochterfirmen und Eigentumsregeln (z. B. 50-%-Regel) nicht geprüft, daher kein Nachweis der Unbedenklichkeit. Nicht abgeglichen: OFAC, UN."
       }
      ],
      "grund": null,
@@ -5261,7 +5313,7 @@
   }
  ],
  "tiefe": {
-  "belegt": 38,
+  "belegt": 40,
   "dimensionen": [
    "Eigentümer/Betreiber",
    "Standort",
@@ -5271,7 +5323,7 @@
    "Risiko"
   ],
   "gesamt": 66,
-  "mit_annahmen": 51,
+  "mit_annahmen": 53,
   "zeilen": [
    {
     "felder": {
@@ -5308,7 +5360,7 @@
    },
    {
     "felder": {
-     "Eigentümer/Betreiber": "unbekannt",
+     "Eigentümer/Betreiber": "belegt",
      "Lieferbeziehung": "belegt",
      "Menge": "unbekannt",
      "Risiko": "unbekannt",
@@ -5319,7 +5371,7 @@
    },
    {
     "felder": {
-     "Eigentümer/Betreiber": "unbekannt",
+     "Eigentümer/Betreiber": "belegt",
      "Lieferbeziehung": "belegt",
      "Menge": "belegt",
      "Risiko": "belegt",
@@ -6148,7 +6200,7 @@
   "ausfall_mit_ausweich_menge": 11,
   "belege": 17,
   "dauer_geschaetzt": 1,
-  "eigentum_belegt": 7,
+  "eigentum_belegt": 9,
   "eigentum_kandidaten": 1,
   "eigentumskette_freigegeben": 5,
   "eigentumskette_kanten": 2,
@@ -6166,9 +6218,9 @@
   "risikoebene_felder": 44,
   "standorte": 11,
   "standorte_mit_ort": 10,
-  "tiefe_belegt": 38,
+  "tiefe_belegt": 40,
   "tiefe_gesamt": 66,
-  "tiefe_mit_annahmen": 51,
+  "tiefe_mit_annahmen": 53,
   "verbindungen": 10,
   "verbindungen_auf_globus": 9,
   "verbindungen_freigegeben": 10,

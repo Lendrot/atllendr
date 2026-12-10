@@ -518,6 +518,7 @@ function knotenHtml(daten, id) {
   const prozent = x => x == null ? 'Anteil unbekannt' : `${zahl(x)} %`;
   const eigner = b => b.eigentuemer.length ? `<div class="kn-eigner"><small>Eigentümer${b.gesellschaft ? ` von ${esc(b.gesellschaft)}` : ''}:</small> `
       + b.eigentuemer.filter(x => x.tiefe <= 2 || x.letzter).map(x => `${esc(x.name)} <small>(${x.effektiv != null ? zahl(x.effektiv) + ' % durchgerechnet' : x.text ? esc(x.text) : prozent(x.anteil)}${x.freigabe === 'FREIGEGEBEN' ? '' : ', Kandidat'})</small>`).join(' · ') + '</div>'
+    : b.gesellschaft ? `<div class="ub"><b>${esc(b.gesellschaft)}</b> <small>(Gesellschaft laut Quelle)</small><br><b>Wem sie gehört:</b> <span class="unbekannt">unbekannt</span> ${esc(b.eigentuemer_grund || '')}</div>`
     : `<div class="ub"><b>Eigentümer:</b> <span class="unbekannt">unbekannt</span> ${esc(b.eigentuemer_grund || '')}</div>`;
   const zeile = b => {
     const belege = b.typ === 'firma' ? (b.belege || []) : [];
