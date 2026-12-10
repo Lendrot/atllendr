@@ -223,6 +223,8 @@ html:root{background:var(--flaeche);color:#b4d3e8}
 :root .schild[data-art=D]{background:#162b3bf0;color:#8dbfe2}
 :root .chip.g{background:#2c163b;color:#ba95da}
 :root .schaetz-box{background:var(--oberflaeche-2)}
+:root .testmodus{background:var(--oberflaeche)}
+:root .testmodus button{background:var(--oberflaeche-2)}
 /* world-switch.css */
 :root .world-switch{background:var(--oberflaeche);border:1px solid var(--linie)}
 :root .world-switch a{color:#9dc0d2}
@@ -551,8 +553,6 @@ html:root{color:#b4d3e8;background:var(--flaeche)}
 :root .rs-a{background:var(--oberflaeche-2);color:var(--text)}
 :root .buendel{background:#3b2f16;color:#fff1d5;border:1px solid var(--linie)}
 :root .kurz{background:#3b3016;border:1px solid #b08526}
-:root .testmodus{background:var(--oberflaeche)}
-:root .testmodus button{background:var(--oberflaeche-2)}
 :root body{background:var(--flaeche);color:var(--text)}
 :root h2{border-top:1px solid var(--linie)}
 :root a{color:#76bbf9}

@@ -11,7 +11,7 @@
 .schild[data-art=U]{background:rgba(255,243,224,.9);color:#8a5a00;border-style:dotted}.schild[aria-pressed=true]{outline:2px solid #124c7f}
 .schild-l{font-weight:400;font-size:12px;background:#fff8e8;color:#4a3200;border:1px solid #c9a24a;border-radius:8px;padding:0 4px;margin-right:3px}
 .legende{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(6,18,28,.8);color:#e8f1f7;border-radius:8px;padding:7px 9px;font-size:12px;display:grid;gap:2px;z-index:3}
-.legende i{display:inline-block;width:22px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}.legende i.gs{border-top-style:dashed}
+.legende i{display:inline-block;width:22px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}.legende i.gs{border-top-style:dashed}.legende i.dk{border-top-width:5px}.legende i.du{border-top-width:1.5px}
 aside{background:var(--panel);overflow-y:auto;border-right:1px solid var(--line);padding:18px 28px 40px;grid-column:1;grid-row:1;min-width:0}
 h1{font-size:20px;margin:0 0 4px}.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:0 0 6px;text-transform:uppercase}h2.zw{font-size:15px;margin:14px 0 0}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.kpi{border:1px solid var(--line);border-radius:10px;padding:8px}.kpi strong{display:block;font-size:20px;color:#124c7f}.kpi span{font-size:12px;color:var(--muted)}
@@ -49,3 +49,5 @@ table.rmatrix{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;ta
 /* Layout "große Mitte" (Design-Audit 2026-11-27, Entscheidung Claude nach Eddies "Das Layout entscheidest du"): Globus bekommt
    die große Mitte (~64 %), die Lesespalte steht rechts als Detailspalte (36 %, 360–580 px). Handy (bis 820 px) unverändert. */
 @media(min-width:821px){.wrap{grid-template-columns:minmax(0,1fr) clamp(360px,36vw,580px)}#globus{grid-column:1}aside{grid-column:2;border-right:0;border-left:1px solid var(--line)}}
+/* Testmodus ?test=1 (Abnahmeliste Punkt 11), wie /kupferkette/ */
+.testmodus{position:fixed;left:8px;right:8px;bottom:8px;z-index:50;max-width:520px;margin:0 auto;background:#fff;color:var(--ink);border:2px solid var(--li);border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:14px;max-height:45vh;overflow:auto}.testmodus p{margin:4px 0}.testmodus button{padding:6px 10px!important;margin:4px 0!important}.testmodus button{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#f2f7fb;color:var(--ink);font-size:14px;cursor:pointer}.testmodus #test-start,.testmodus #test-kopie{background:var(--ink);color:#fff;text-align:center}.testmodus .test-zu,.testmodus .test-weiss-nicht{background:none;border-style:dashed;color:var(--muted);font-size:12.5px}.testmodus.zu>*:not(.test-zu){display:none}.testmodus.zu{padding:4px 8px}.testmodus textarea{width:100%;font:12px monospace;box-sizing:border-box}

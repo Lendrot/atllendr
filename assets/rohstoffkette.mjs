@@ -8,6 +8,8 @@ import {createGlobe} from './globe-scene.js';
 import {geoVector, vectorGeo} from './globe-math.mjs';
 
 const FARBE = {VERARBEITUNG: 0xe39b3c, TRANSPORT: 0x38a8e0, HANDEL: 0x9a7fd6, LIEFERUNG: 0xe8643c};
+// M11 (Design-Audit): Art nicht nur über Farbe, auch über Stärke (dick = Weiterverarbeitung, dünn = Transport; Handel gestrichelt)
+const STAERKE = {VERARBEITUNG: 0.85, TRANSPORT: 0.3, HANDEL: 0.55, LIEFERUNG: 0.55};
 const ART_TEXT = {VERARBEITUNG: 'Weiterverarbeitung (Lieferbeziehung)', TRANSPORT: 'Transport', HANDEL: 'Abnahmevertrag', LIEFERUNG: 'Lieferung'};
 const EVIDENZ_TEXT = {FACT: 'Fakt laut Quelle (freigegebener Fluss)', CANDIDATE: 'laut Quelle, Evidenzstatus vorläufig (Generator setzt nie FACT)', INFERENCE: 'Schlussfolgerung', UNKNOWN: 'unbekannt'};
 const KOPF = {'Eigentümer/Betreiber': 'Eigent.', 'Lieferbeziehung': 'Liefer.'};
@@ -241,7 +243,7 @@ function baueGlobus(d, waehle) {
     const gr = new THREE.Group(); gr.userData = {verbindung: v.id, farbe: FARBE[v.art], mat};
     const stuecke = gestrichelt ? [] : [pts];
     if (gestrichelt) for (let i = 0; i + 2 < pts.length; i += 4) stuecke.push(pts.slice(i, i + 3));
-    for (const st of stuecke) { const r = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(st), Math.max(2, st.length * 2), 0.55, 6, false), mat); r.userData.verbindung = v.id; gr.add(r); }
+    for (const st of stuecke) { const r = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(st), Math.max(2, st.length * 2), STAERKE[v.art] || 0.55, 6, false), mat); r.userData.verbindung = v.id; gr.add(r); }
     scene.add(gr); boegen.push(gr);
     const sch = document.createElement('button');
     sch.className = 'schild'; sch.type = 'button'; sch.dataset.schild = v.id; sch.dataset.art = schildArt(v);
@@ -524,6 +526,71 @@ function ausdruck(d) {
   });
 }
 
+// Testmodus ?test=1 (Abnahmeliste Punkt 11, wie /kupferkette/?test=1): drei Fragen, Zeit je Frage, Bildrate beim Drehen,
+// Ergebniszeile "K11 <slug> …" zum Eintragen in analysis/abnahme/fremdtest.json. Speichert und sendet nichts.
+function testmodus(d) {
+  const S = Object.fromEntries(d.standorte.map(s => [s.id, s])), g = d.kette.glieder;
+  const ort = s => `${s.kurz} (${s.land && s.land !== 'UNKNOWN' ? s.land : 'Land unbekannt'})`;
+  const erst = S[g[0]], letzt = S[g.at(-1)];
+  const anderer = d.standorte.find(s => !g.includes(s.id) && s.rolle !== erst.rolle) || d.standorte.find(s => !g.includes(s.id));
+  const mische = (arr, n) => { const k = (n * 2 + 1) % arr.length; return arr.slice(k).concat(arr.slice(0, k)); };   // richtige Antwort wandert
+  const weg = g.map(i => S[i].kurz);
+  const fragen = [
+    {id: 'F1', text: `Wo beginnt die ${d.rohstoff}kette (woher kommt der Rohstoff)?`, richtig: ort(erst),
+     falsch: [['ende', ort(letzt)], ...(anderer ? [['fremd', ort(anderer)]] : [])]},
+    {id: 'F2', text: 'Welchen Weg nimmt die Ware bis zum letzten Glied?', richtig: weg.join(' → '),
+     falsch: [['umgekehrt', [...weg].reverse().join(' → ')], ...(weg.length > 2 ? [['direkt', `${weg[0]} → ${weg.at(-1)} (direkt)`]] : [['ohne', `${weg[0]} (nur ein Glied, keine Lieferung)`]])]},
+    {id: 'F3', text: 'Was bedeutet ein Schild „? t“ an einem Bogen?', richtig: 'Die Menge steht in keiner gelesenen Quelle (unbekannt)',
+     falsch: [['null', 'Es wird nichts geliefert (0 t)'], ['geschaetzt', 'Die Menge ist geschätzt']]},
+  ];
+  const box = document.createElement('section');
+  box.id = 'testmodus'; box.className = 'testmodus'; box.setAttribute('aria-label', 'Verständnistest');
+  document.body.append(box);
+  const geraet = innerWidth < 600 ? 'handy' : 'laptop', erg = [];
+  let t0 = 0, tf = 0, i = 0;
+  const fps = {bilder: 0, ms: 0, schlimmstes: 0}; let druck = false, letztBild = 0;
+  const schleife = t => { if (!druck) return; if (letztBild) { const dt = t - letztBild; fps.bilder++; fps.ms += dt; fps.schlimmstes = Math.max(fps.schlimmstes, dt); } letztBild = t; requestAnimationFrame(schleife); };
+  $('globus').addEventListener('pointerdown', () => { if (!druck) { druck = true; letztBild = 0; requestAnimationFrame(schleife); } });
+  addEventListener('pointerup', () => { druck = false; });
+  addEventListener('pointercancel', () => { druck = false; });
+  new ResizeObserver(() => { document.body.style.paddingBottom = `${box.offsetHeight + 16}px`; }).observe(box);
+  const zeige = () => {
+    if (!t0) {
+      box.innerHTML = `<p><b>Verständnistest</b> (3 Fragen). Bitte ohne Hilfe beantworten; du darfst die Seite benutzen, den Globus drehen und antippen. Die Zeit läuft ab „Start“.</p><button type="button" id="test-start">Start</button>`;
+      return;
+    }
+    if (i < fragen.length) {
+      const f = fragen[i], opt = mische([['richtig', f.richtig], ...f.falsch], i);
+      box.innerHTML = `<p class="eyebrow">Frage ${i + 1} von ${fragen.length}</p><p><b>${esc(f.text)}</b></p>`
+        + opt.map(([code, o]) => `<button type="button" class="test-antwort" data-richtig="${code === 'richtig'}" data-code="${code}">${esc(o)}</button>`).join('')
+        + `<button type="button" class="test-weiss-nicht" data-richtig="false" data-weiss-nicht>Weiß ich nicht</button>`
+        + `<button type="button" class="test-zu" aria-expanded="true">einklappen</button>`;
+      return;
+    }
+    const sek = Math.round((performance.now() - t0) / 1000), ok = erg.filter(e => e.ok).length;
+    const f = fps.ms > 0 ? Math.round(fps.bilder / fps.ms * 1000) : null;
+    const zeile = `K11 ${d.slug} ${geraet} ${new Date().toISOString().slice(0, 16)}Z t=${sek}s richtig=${ok}/3 `
+      + erg.map(e => `${e.id}${e.ok ? '+' : e.wn ? '?' : `-${e.code}-`}${e.s}s`).join(' ')
+      + ` fps=${f === null ? 'nicht gedreht' : `${f} (gedreht ${(fps.ms / 1000).toFixed(1)}s, langsamstes Bild ${Math.round(fps.schlimmstes)}ms)`}`
+      + ` ansicht=${status.ansicht} fenster=${innerWidth}x${innerHeight} dpr=${devicePixelRatio}`;
+    status.test = {zeile, sek, richtig: ok, fps: f};
+    box.innerHTML = `<p><b>Fertig.</b> ${ok} von 3 richtig in ${sek} s. Bitte diese Zeile an Claude schicken:</p><textarea readonly id="test-zeile" rows="3">${esc(zeile)}</textarea><button type="button" id="test-kopie">Kopieren</button>`;
+  };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'test-start') { t0 = tf = performance.now(); zeige(); return; }
+    if (b.id === 'test-kopie') { const t = $('test-zeile'); t.select(); navigator.clipboard?.writeText(t.value).catch(() => {}); b.textContent = 'Kopiert'; return; }
+    if (b.classList.contains('test-zu')) { const zu = box.classList.toggle('zu'); b.textContent = zu ? 'Frage zeigen' : 'einklappen'; b.setAttribute('aria-expanded', String(!zu)); return; }
+    if (b.dataset.richtig !== undefined) {
+      const jetzt = performance.now();
+      erg.push({id: fragen[i].id, ok: b.dataset.richtig === 'true', wn: 'weissNicht' in b.dataset, code: b.dataset.code, s: Math.round((jetzt - tf) / 1000)});
+      tf = jetzt; i++; box.classList.remove('zu'); zeige();
+    }
+  });
+  status.test = {zeile: null, fragen: fragen.map(f => ({id: f.id, text: f.text, richtig: f.richtig, falsch: f.falsch.map(x => x[1])}))};
+  zeige();
+}
+
 (async () => {
   let d;
   try {
@@ -533,4 +600,5 @@ function ausdruck(d) {
   } catch (e) { $('titel').textContent = 'Kette konnte nicht geladen werden'; $('detail').innerHTML = `<p class="fehler">${esc(e.message)}</p>`; return; }
   render(d);
   ausdruck(d);
+  if (new URLSearchParams(location.search).get('test') === '1') testmodus(d);
 })();

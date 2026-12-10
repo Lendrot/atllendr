@@ -24,6 +24,8 @@ import {installRuhe} from './globe-ruhe.mjs';
 import {felderInTonnen, tonnenText} from './einheit.mjs';   // Anzeige in Tonnen (Datenbasis Stufe 4); Quellwert im Tooltip   // nach 7 s ohne Bedienung und ohne Auswahl: Afrika, Äquator waagerecht
 
 const FARBE = {VERARBEITUNG: 0xe39b3c, TRANSPORT: 0x38a8e0, HANDEL: 0x9a7fd6, LIEFERUNG: 0xe8643c};
+// M11 (Design-Audit): Art nicht nur über Farbe, auch über Stärke (dick = Weiterverarbeitung, dünn = Transport; Handel gestrichelt)
+const STAERKE = {VERARBEITUNG: 0.85, TRANSPORT: 0.3, HANDEL: 0.55, LIEFERUNG: 0.55};
 const FARBE_ANNAHME = 0xd9dee3;
 const FARBE_ALT = 0x26c6da;
 const BEZUG_TEXT = {BELEGTE_BEZIEHUNG: 'belegte Beziehung zur Kette', GLEICHE_ART: 'gleiche Art, keine belegte Beziehung zur Kette'};
@@ -288,7 +290,7 @@ function baueGlobus(daten, waehle) {
     const stuecke = gestrichelt ? [] : [pts];
     if (gestrichelt) for (let i = 0; i + 2 < pts.length; i += 4) stuecke.push(pts.slice(i, i + 3));
     for (const st of stuecke) {
-      const r = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(st), Math.max(2, st.length * 2), 0.55, 6, false), mat);
+      const r = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(st), Math.max(2, st.length * 2), STAERKE[v.art] || 0.55, 6, false), mat);
       r.userData.verbindung = v.id; gruppe.add(r);
     }
     scene.add(gruppe); boegen.push(gruppe);
@@ -739,7 +741,7 @@ function kurzHtml(daten) {
     + `<li data-kurz="weg"><b>Über welche Glieder?</b> Ware: ${esc(E.ware)}. `
     + `Transport der Anoden: ${esc(E.transport.join('; '))}${an ? '' : '; der Seeweg ab Lobito nach Hamburg ist nicht belegt'}. `
     + `${E.haendler.length ? esc(E.haendler.join('. ')) : `Handel: ${esc(E.handel.join('; '))}`}. `
-    + `<small>Orange Bögen = Ware wird dort weiterverarbeitet (Liefer­beziehung, kein Fahrweg); blau = Transport; lila = Handel.</small></li>`
+    + `<small>Orange, dicke Bögen = Ware wird dort weiterverarbeitet (Liefer­beziehung, kein Fahrweg); blau, dünn = Transport; lila, gestrichelt = Handel.</small></li>`
     + `<li data-kurz="ausfall"><b>Fällt ${esc(lief.kurz.replace(/ \(.*\)$/, ''))} aus?</b> ${fehlt}</li></ol>`
     + `<p class="hinweis">Gelb markiert = Annahme. Alles andere hat eine gelesene Quelle; was fehlt, steht als „unbekannt“ da.</p>`;
 }
