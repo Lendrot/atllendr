@@ -461,7 +461,7 @@ function injectCss(){
 .cv-map canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .cv-zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
 .cv-zoom button{width:36px;height:36px;border:1px solid #bbd4e3;border-radius:8px;background:#fff;color:#174a72;font:700 18px system-ui,sans-serif;cursor:pointer}
-.cv-credit{position:absolute;right:8px;bottom:4px;font:11px/1.3 system-ui,sans-serif;color:#cfe3ff;opacity:.8;pointer-events:none;text-shadow:0 1px 2px #000}
+.cv-credit{position:absolute;right:8px;bottom:4px;font:12px/1.3 system-ui,sans-serif;color:#cfe3ff;opacity:.8;pointer-events:none;text-shadow:0 1px 2px #000}
 .cv-legend{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:10px;padding:6px 10px;border-radius:8px;background:rgba(10,22,38,.75);color:#fff;font:12px system-ui,sans-serif;pointer-events:none}
 .cv-legend i{display:inline-block;width:18px;height:3px;margin-right:5px;vertical-align:middle}
 .cv-hover{position:absolute;z-index:3;display:flex;flex-direction:column;gap:2px;max-width:240px;padding:6px 9px;border-radius:7px;background:rgba(10,22,38,.9);color:#fff;font:12px/1.35 system-ui,sans-serif;pointer-events:none}

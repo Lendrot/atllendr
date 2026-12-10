@@ -50,7 +50,7 @@ nav.ss-unter a:hover{color:var(--interaktion)}
  body[data-ss-globus] nav.ss-unter[data-site-shell]{display:none}
 }
 @media (min-width:1200px){header.ss-kopf nav.ss-menue .ss-menue-unter{display:none}}
-code.ss-kennung{display:inline-block;padding:0 6px;border:1px solid var(--linie);border-radius:6px;background:#f2f7fb;color:var(--text-leise);font:500 .82em/1.6 ui-monospace,monospace;cursor:help;vertical-align:baseline}
+code.ss-kennung{display:inline-block;padding:0 6px;border:1px solid var(--linie);border-radius:6px;background:#f2f7fb;color:var(--text-leise);font:500 max(12px,.82em)/1.6 ui-monospace,monospace;cursor:help;vertical-align:baseline}
 /* Handy: lange Kennungen und Fachwörter dürfen umbrechen, damit nichts seitlich übersteht */
 @media (max-width:900px){main h1,main h2,main h3,main p,main li,main dd,main dt,main td,main th,article,.card,section p{overflow-wrap:anywhere}main pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 .atlas-freigabe-hinweis{margin:6px 0 2px;font:400 12px/1.45 var(--schrift);color:var(--text-leise)}

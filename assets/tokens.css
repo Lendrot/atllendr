@@ -110,3 +110,6 @@
   --schatten-1:0 3px 16px #00000040;
   --schatten-2:0 8px 28px #00000059;
 }
+
+/* M10 (2026-12-10): <small> ohne eigene Regel nicht unter --schrift-xs; :where() hält die Spezifität bei 0, Seitenregeln gehen vor. */
+:where(small){font-size:max(var(--schrift-xs),.833em)}

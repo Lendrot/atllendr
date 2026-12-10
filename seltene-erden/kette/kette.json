@@ -705,9 +705,95 @@
     "mit_menge": 2
    },
    "dauer": {
-    "evidenz": "UNKNOWN",
-    "grund": "Keine gelesene Quelle nennt eine Wiederanlauf- oder Ersatzzeit für dieses Glied.",
-    "luecke_grund": "NICHT_GESUCHT"
+    "evidenz": "GESCHAETZT",
+    "grund": "Keine gelesene Quelle nennt eine Wiederanlauf- oder Ersatzzeit für dieses Glied. Suchprotokoll abgearbeitet; Schätzung nur in der Ansicht „Mit Schätzungen“.",
+    "luecke_grund": "NICHT_VEROEFFENTLICHT",
+    "schaetzung": {
+     "anker": [
+      {
+       "freigabe": "FREIGEGEBEN",
+       "gliedart": "RAFFINERIE_CHEMIE",
+       "name": "Lynas Malaysia 2020: 44 Tage Stillstand ab 23. März auf behördliche Anordnung",
+       "quelle": "Lynas Corporation Limited, 2020 Annual Report (S. 8, Lynas Malaysia)",
+       "sha256": "c361b3940007f49cf7429283a8a4845fee778996ff024a6d3ca2a22783995396",
+       "textkopie": "analysis/research/wiederanlauf-v1/raw/lyc-ar-2020-p8.txt",
+       "url": "https://announcements.asx.com.au/asxpdf/20201006/pdf/44ncr2ms24rygv.pdf",
+       "ursache": "BEHOERDLICHE_ANORDNUNG",
+       "wert_text": "44 days",
+       "zitat": "production at Lynas Malaysia was temporarily halted for 44 days from 23 March 2020, in accordance with the Malaysian government’s COVID-19 Movement Control Order",
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-10",
+        "pruefmodell": "claude-sonnet-5-5",
+        "urteil": "BESTAETIGT",
+        "verfahren": "AUTO_ZWEITPRUEFUNG"
+       }
+      },
+      {
+       "freigabe": "FREIGEGEBEN",
+       "gliedart": "RAFFINERIE_CHEMIE",
+       "name": "USGS: 6-wöchiger Stillstand des LAMP ab Ende März 2020 (Movement Control Order)",
+       "quelle": "U.S. Geological Survey, 2020–21 Minerals Yearbook: Malaysia (S. 3, Rare Earths)",
+       "sha256": "c65d6a280faed1224ce77838f0cde42a60d42ef20c54f2a5d0709aef91980a3f",
+       "textkopie": "analysis/research/wiederanlauf-v1/raw/usgs-myb-2020-21-malaysia-p3.txt",
+       "url": "https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-malaysia.pdf",
+       "ursache": "BEHOERDLICHE_ANORDNUNG",
+       "wert_text": "6-week",
+       "zitat": "The decrease was due to the 6-week shutdown of the LAMP starting in late March in accordance with the Government’s pandemic-related movement control order",
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-10",
+        "pruefmodell": "claude-sonnet-5-5",
+        "urteil": "BESTAETIGT",
+        "verfahren": "AUTO_ZWEITPRUEFUNG"
+       }
+      }
+     ],
+     "anzeige": "geschätzt 6–7 Wochen (Tatsächliche Dauer oder Kosten realer Störungen gleicher Gliedart und Ursache; Konfidenz niedrig)",
+     "einheit": "Wochen",
+     "erstellt": "2026-12-10",
+     "gliedart": "RAFFINERIE_CHEMIE",
+     "konfidenz": "NIEDRIG",
+     "luecke_grund": "NICHT_VEROEFFENTLICHT",
+     "methode": "VERGLEICHSFALL",
+     "pruefen_ab": "2027-12-10",
+     "rechenweg": "Vergleichsfall am selben Werk: Stillstand auf Anordnung der malaysischen Regierung (Movement Control Order) ab 23. März 2020, Wiederanlauf am 4. Mai 2020. Untergrenze 6 Wochen: USGS nennt einen 6-wöchigen Stillstand. Obergrenze 7 Wochen: Lynas nennt 44 Tage (≈ 6,3 Wochen), aufgerundet auf volle Wochen. Nach dem Wiederanlauf lief das Werk laut Lynas zunächst mit etwa 70 % der Lynas-NEXT-Rate; die Spanne misst nur den Stillstand, nicht die Rückkehr zur vollen Leistung. Gilt nur für diese Ursache; Ausfälle aus anderen Gründen (Konzentratqualität, Lizenzgrenze, Anlage) sind nicht geschätzt.",
+     "spanne": [
+      6,
+      7
+     ],
+     "ursache": "BEHOERDLICHE_ANORDNUNG",
+     "ursache_text": "Stillstand des Werks auf behördliche Anordnung (hier: Ausgangs- und Betriebsbeschränkung der malaysischen Regierung)",
+     "wissen": "GESCHAETZT"
+    },
+    "suchprotokoll": {
+     "behoerde_register": {
+      "abgerufen": "2026-12-10",
+      "befund": "USGS-Länderbericht Malaysia 2024 gelesen: Lynas Malaysia als einziger Seltenerd-Verbindungshersteller; keine Störung und keine Wiederanlaufzeit genannt.",
+      "quelle": "usgs-myb-2024-malaysia",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-malaysia.pdf"
+     },
+     "boersenmitteilungen_12_monate": {
+      "abgerufen": "2026-12-10",
+      "befund": "Die Mitteilungsliste der ASX ist aus der Cloud gesperrt; nicht durchgesehen. Gelesen wurden Jahresbericht 2026 und vier Quartalsberichte; keine nennt eine Wiederanlaufzeit nach einem Ausfall.",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.lyc"
+     },
+     "jahresbericht": {
+      "abgerufen": "2026-12-10",
+      "befund": "Jahresbericht 2026 (GJ bis 30.6.2026) im Volltext nach Stillstand, Wiederanlauf und Unterbrechung durchsucht: nennt Qualitätsprobleme beim Mt-Weld-Konzentrat und Stromausfälle in Kalgoorlie, Risiken (Betriebsunterbrechung, Stromversorgung) ohne Dauer; keine Wiederanlaufzeit für Lynas Malaysia.",
+      "url": "https://announcements.asx.com.au/asxpdf/20260826/pdf/0737nx07s3tnf7.pdf"
+     },
+     "quartalsberichte_4": {
+      "abgerufen": "2026-12-10",
+      "befund": "Vier Quartalsberichte (Dezember 2025 bis September 2026) gelesen: geplante Großwartung Cracking & Leaching im Dezember-Quartal 2025, Wiederanlauf Anfang Januar 2026; für das Dezember-Quartal 2026 geplante Wartung mit Stillstand von etwa einem Monat (alle drei Jahre vorgeschriebene Elektroarbeiten). Das sind geplante Stillstände, keine Wiederanlaufzeit nach einem Ausfall.",
+      "quellen": [
+       "lyc-q-2025-12",
+       "lyc-q-2026-03",
+       "lyc-q-2026-06",
+       "lyc-q-2026-09"
+      ],
+      "url": "https://announcements.asx.com.au/asxpdf/20261029/pdf/075xzndxqk7000.pdf"
+     }
+    },
+    "wissen": "GESCHAETZT"
    },
    "ersatz": [
     {
@@ -2854,7 +2940,7 @@
  "zaehler": {
   "ausfall_mit_ausweich_menge": 5,
   "belege": 7,
-  "dauer_geschaetzt": 0,
+  "dauer_geschaetzt": 1,
   "eigentum_belegt": 5,
   "eigentum_kandidaten": 2,
   "eigentumskette_freigegeben": 5,

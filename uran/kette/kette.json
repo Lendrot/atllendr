@@ -543,9 +543,94 @@
     "mit_menge": 5
    },
    "dauer": {
-    "evidenz": "UNKNOWN",
-    "grund": "Keine gelesene Quelle nennt eine Wiederanlauf- oder Ersatzzeit für dieses Glied.",
-    "luecke_grund": "NICHT_GESUCHT"
+    "evidenz": "GESCHAETZT",
+    "grund": "Keine gelesene Quelle nennt eine Wiederanlauf- oder Ersatzzeit für dieses Glied. Suchprotokoll abgearbeitet; Schätzung nur in der Ansicht „Mit Schätzungen“.",
+    "luecke_grund": "NICHT_VEROEFFENTLICHT",
+    "schaetzung": {
+     "anker": [
+      {
+       "freigabe": "FREIGEGEBEN",
+       "gliedart": "MINE_TAGEBAU",
+       "name": "USGS: Langer Heinrich 2018 wegen niedriger Uranpreise geschlossen, kommerzielle Produktion ab März 2024",
+       "quelle": "U.S. Geological Survey, 2024 Minerals Yearbook: Namibia (S. 3, Uranium)",
+       "sha256": "e50f22c6311e74e0761f9e5be299d2d4391d3c536668aea7abb94313b0c76071",
+       "textkopie": "analysis/research/wiederanlauf-v1/raw/usgs-myb-2024-namibia-p3.txt",
+       "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-namibia.pdf",
+       "ursache": "MARKTBEDINGTE_STILLLEGUNG",
+       "wert_text": "March 2024",
+       "zitat": "which had been closed in 2018 due to low uranium prices. The mine returned to commercial production in March 2024.",
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-10",
+        "pruefmodell": "claude-sonnet-5-5",
+        "urteil": "BESTAETIGT",
+        "verfahren": "AUTO_ZWEITPRUEFUNG"
+       }
+      },
+      {
+       "freigabe": "FREIGEGEBEN",
+       "gliedart": "MINE_TAGEBAU",
+       "name": "Paladin: Wiederinbetriebnahme ab Juli 2022, erste Fässer im März 2024, Care and Maintenance seit 2018",
+       "quelle": "Paladin Energy Ltd, Annual Report 2024 (S. 8, Bericht der Geschäftsführung)",
+       "sha256": "6d9f50fafe9b0cdbbb7c3288e411a0e3b8f3484d9aad38f542197cb11169845f",
+       "textkopie": "analysis/research/wiederanlauf-v1/raw/pdn-ar-2024-p8.txt",
+       "url": "https://announcements.asx.com.au/asxpdf/20240829/pdf/0677tgvv7tsc00.pdf",
+       "ursache": "MARKTBEDINGTE_STILLLEGUNG",
+       "wert_text": "July 2022",
+       "zitat": "of uranium produced from the Langer Heinrich Mine in March 2024. … was the culmination of an extensive work package that commenced in July 2022 … existing LHM plant which was placed into Care and Maintenance in 2018.",
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-10",
+        "pruefmodell": "claude-sonnet-5-5",
+        "urteil": "BESTAETIGT",
+        "verfahren": "AUTO_ZWEITPRUEFUNG"
+       }
+      }
+     ],
+     "anzeige": "geschätzt 20–75 Monate (Tatsächliche Dauer oder Kosten realer Störungen gleicher Gliedart und Ursache; Konfidenz niedrig)",
+     "einheit": "Monate",
+     "erstellt": "2026-12-10",
+     "gliedart": "MINE_TAGEBAU",
+     "konfidenz": "NIEDRIG",
+     "luecke_grund": "NICHT_VEROEFFENTLICHT",
+     "methode": "VERGLEICHSFALL",
+     "pruefen_ab": "2027-12-10",
+     "rechenweg": "Vergleichsfall am selben Standort: Langer Heinrich wurde 2018 wegen niedriger Uranpreise stillgelegt (Care and Maintenance) und lieferte im März 2024 wieder (kommerzielle Produktion). Untergrenze 20 Monate: Dauer der technischen Wiederinbetriebnahme, Arbeitspaket ab Juli 2022 bis zu den ersten Fässern im März 2024 (Juli 2022 bis März 2024 ≈ 20 Monate). Obergrenze 75 Monate: gesamter Stillstand, frühestens Januar 2018 bis März 2024 ≈ 74,5 Monate, aufgerundet (spätestens Dezember 2018 gerechnet ≈ 63 Monate). Die Spanne gilt nur für diese Ursache; ob und wann ein Neustart beschlossen wird, hängt vom Preis ab und ist nicht geschätzt. Ausfälle aus anderen Gründen (Wasser, Strom, Hafen Walvis Bay) sind nicht geschätzt.",
+     "spanne": [
+      20,
+      75
+     ],
+     "ursache": "MARKTBEDINGTE_STILLLEGUNG",
+     "ursache_text": "Stilllegung (Care and Maintenance) wegen niedriger Preise und spätere Wiederinbetriebnahme",
+     "wissen": "GESCHAETZT"
+    },
+    "suchprotokoll": {
+     "behoerde_register": {
+      "abgerufen": "2026-12-10",
+      "befund": "USGS-Länderbericht Namibia 2024 gelesen: Stilllegung 2018 wegen niedriger Uranpreise, kommerzielle Produktion wieder ab März 2024; keine allgemeine Wiederanlaufzeit.",
+      "quelle": "usgs-myb-2024-namibia",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-namibia.pdf"
+     },
+     "boersenmitteilungen_12_monate": {
+      "abgerufen": "2026-12-10",
+      "befund": "Die Mitteilungsliste der ASX ist aus der Cloud gesperrt; nicht durchgesehen. Gelesen: Jahresbericht 2026, drei Zwischen- und Quartalsberichte; keine nennt eine Wiederanlaufzeit nach einem Ausfall.",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.pdn"
+     },
+     "jahresbericht": {
+      "abgerufen": "2026-12-10",
+      "befund": "Jahresbericht 2026 (GJ bis 30.6.2026) im Volltext nach Stillstand, Unterbrechung und Wiederanlauf durchsucht: Klimarisiken (Stromausfall, Hafen- und Straßensperrung, Wasserversorgung) ohne Dauer; keine Wiederanlaufzeit für künftige Ausfälle.",
+      "url": "https://announcements.asx.com.au/asxpdf/20260826/pdf/07374q7yc9qjxs.pdf"
+     },
+     "quartalsberichte_4": {
+      "abgerufen": "2026-12-10",
+      "befund": "Quartalsbericht Dezember 2024 (geplanter Anlagenstillstand im November, 12 Tage), Zwischenbericht September 2025 und Halbjahresbericht Dezember 2025 gelesen: nur geplante Stillstände, keine Wiederanlaufzeit nach einem Ausfall. Quartalsberichte März und September 2026 über die Suche auf announcements.asx.com.au nicht auffindbar; nicht geprüft.",
+      "quellen": [
+       "pdn-q-2024-12",
+       "pdn-q-2025-09",
+       "pdn-hy-2025-12"
+      ],
+      "url": "https://announcements.asx.com.au/asxpdf/20260212/pdf/06w76vgmnnz604.pdf"
+     }
+    },
+    "wissen": "GESCHAETZT"
    },
    "ersatz": [],
    "mehrkosten": {
@@ -4622,7 +4707,7 @@
  "zaehler": {
   "ausfall_mit_ausweich_menge": 6,
   "belege": 9,
-  "dauer_geschaetzt": 0,
+  "dauer_geschaetzt": 1,
   "eigentum_belegt": 6,
   "eigentum_kandidaten": 4,
   "eigentumskette_freigegeben": 5,

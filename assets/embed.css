@@ -18,5 +18,5 @@ html.embedded .hint{bottom:6px}
 .embed-filter-toggle{display:none}
 html.embedded .embed-filter-toggle{position:fixed;z-index:60;top:8px;left:10px;display:block;min-height:39px;padding:7px 12px;border:1px solid #95b4c7;border-radius:8px;color:#153b53;background:#fff;box-shadow:0 5px 18px #17374d32;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer}
 html.embedded .embed-filter-toggle:focus-visible{outline:3px solid #087fb2;outline-offset:2px}
-@media(max-width:500px){html.embedded .mine-identity{max-width:calc(100% - 70px)}html.embedded .legend{font-size:11px}html.embedded .space-top{top:54px}}
+@media(max-width:500px){html.embedded .mine-identity{max-width:calc(100% - 70px)}html.embedded .legend{font-size:12px}html.embedded .space-top{top:54px}}
 @media(prefers-reduced-motion:reduce){html.embedded .sidebar{transition:none}}

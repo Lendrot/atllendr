@@ -78,7 +78,7 @@ export function createTileLayer(THREE,scene,renderer,{invalidate,host,source=TIL
   let active=0,failures=0,disabled=off,shownKey='',lastPlan=null,tick=0;
   const credit=document.createElement('div');
   credit.className='globe-tile-credit';credit.textContent=`Bild: ${source.name}`;credit.hidden=true;
-  credit.style.cssText='position:absolute;right:8px;bottom:2px;font:11px/1.3 system-ui,sans-serif;color:#cfe3ff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #000;z-index:2';
+  credit.style.cssText='position:absolute;right:8px;bottom:2px;font:12px/1.3 system-ui,sans-serif;color:#cfe3ff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #000;z-index:2';
   if(host){if(getComputedStyle(host).position==='static')host.style.position='relative';host.appendChild(credit);}
   const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
   const key=(l,x,y)=>`${l}/${x}/${y}`;

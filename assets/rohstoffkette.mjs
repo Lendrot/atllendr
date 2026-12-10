@@ -477,7 +477,19 @@ function render(d) {
   $('risiko-an').addEventListener('click', () => risikoAn(!status.risiko));
   $('risiko-kategorien').addEventListener('click', e => { const b = e.target.closest('[data-risiko-kat]'); if (b) risikoAn(true, b.dataset.risikoKat); });
   $('risiko-matrix').addEventListener('click', e => { const b = e.target.closest('[data-risiko-feld]'); if (b) waehle({typ: 'risiko', id: b.dataset.risikoFeld}); });
-  $('legende-knopf').addEventListener('click', () => { const o = $('globus').classList.toggle('legende-offen'); $('legende-knopf').setAttribute('aria-expanded', String(o)); });
+  // Legende: Handy klappt auf (legende-offen), Desktop klappt zu (legende-zu, M16); Desktop-Zustand bleibt gespeichert
+  (() => {
+    const k = $('legende-knopf'), gl = $('globus'); if (!k || !gl) return;
+    const handy = () => matchMedia('(max-width:820px)').matches;
+    try { if (localStorage.getItem('atlas-legende') === 'zu') gl.classList.add('legende-zu'); } catch (_) {}
+    const zeige = () => k.setAttribute('aria-expanded', String(handy() ? gl.classList.contains('legende-offen') : !gl.classList.contains('legende-zu')));
+    zeige();
+    k.addEventListener('click', () => {
+      if (handy()) gl.classList.toggle('legende-offen');
+      else { const zu = gl.classList.toggle('legende-zu'); try { localStorage.setItem('atlas-legende', zu ? 'zu' : 'auf'); } catch (_) {} }
+      zeige();
+    });
+  })();
   try { globus = baueGlobus(d, waehle); } catch (e) { $('globus').insertAdjacentHTML('beforeend', `<p class="fehler">3D-Ansicht nicht verfügbar: ${esc(e.message)}</p>`); }
   const p = new URLSearchParams(location.search);
   if (['annahmen', 'schaetzungen'].includes(p.get('ansicht'))) $('umschalter').querySelector(`[data-ansicht=${p.get('ansicht')}]`).click();

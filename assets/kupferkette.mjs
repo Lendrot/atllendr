@@ -910,9 +910,19 @@ async function start() {
     const g = e.target.closest('[data-beteiligter] [data-glied]'); if (g) { e.stopPropagation(); waehle({typ: 'standort', id: g.dataset.glied}); }
   }, true);
   ausdruck(daten);
-  $('legende-knopf')?.addEventListener('click', () => {
-    const auf = $('globus').classList.toggle('legende-offen'); $('legende-knopf').setAttribute('aria-expanded', String(auf));
-  });
+  // Legende: Handy klappt auf (legende-offen), Desktop klappt zu (legende-zu, M16); Desktop-Zustand bleibt gespeichert
+  (() => {
+    const k = $('legende-knopf'), gl = $('globus'); if (!k || !gl) return;
+    const handy = () => matchMedia('(max-width:820px)').matches;
+    try { if (localStorage.getItem('atlas-legende') === 'zu') gl.classList.add('legende-zu'); } catch (_) {}
+    const zeige = () => k.setAttribute('aria-expanded', String(handy() ? gl.classList.contains('legende-offen') : !gl.classList.contains('legende-zu')));
+    zeige();
+    k.addEventListener('click', () => {
+      if (handy()) gl.classList.toggle('legende-offen');
+      else { const zu = gl.classList.toggle('legende-zu'); try { localStorage.setItem('atlas-legende', zu ? 'zu' : 'auf'); } catch (_) {} }
+      zeige();
+    });
+  })();
   try { globus = baueGlobus(daten, waehle); installRuhe(globus.engine, {offen: () => !!status.auswahl}); } catch (e) { $('globus').insertAdjacentHTML('beforeend', `<p class="fehler">3D-Ansicht nicht verfügbar: ${esc(e.message)}</p>`); }
   const w = par.get('w'), af = par.get('ausfall'), rk = par.get('risiko'), kn = par.get('knoten');
   if (rk && daten.risikoebene) risikoAn(true, rk === 'ALLE' || daten.risikoebene.kategorien.some(k => k.id === rk) ? rk : 'ALLE');

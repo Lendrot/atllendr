@@ -204,6 +204,7 @@ html:root{background:var(--flaeche);color:#b4d3e8}
 :root .ausfall-knoepfe button[aria-pressed=true]{background:#3b1a16;color:#e88787}
 :root .ts-belegt{background:var(--oberflaeche-2);color:#95e2ab}
 :root .ts-kandidat{background:#3b2416;color:#efa581}
+@media(min-width:821px){:root #legende-knopf{border:1px solid var(--linie)}}
 @media(max-width:820px){:root #legende-knopf{border:1px solid var(--linie)}}
 :root details.ek-belege>summary{color:#88bfe7}
 :root .chip.a{background:var(--oberflaeche-2);color:var(--text-leise)}

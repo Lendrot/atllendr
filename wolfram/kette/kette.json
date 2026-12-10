@@ -135,9 +135,94 @@
     "mit_menge": 5
    },
    "dauer": {
-    "evidenz": "UNKNOWN",
-    "grund": "Keine gelesene Quelle nennt eine Wiederanlauf- oder Ersatzzeit für dieses Glied.",
-    "luecke_grund": "NICHT_GESUCHT"
+    "evidenz": "GESCHAETZT",
+    "grund": "Keine gelesene Quelle nennt eine Wiederanlauf- oder Ersatzzeit für dieses Glied. Suchprotokoll abgearbeitet; Schätzung nur in der Ansicht „Mit Schätzungen“.",
+    "luecke_grund": "NICHT_VEROEFFENTLICHT",
+    "schaetzung": {
+     "anker": [
+      {
+       "freigabe": "FREIGEGEBEN",
+       "gliedart": "MINE_TAGEBAU",
+       "name": "Barruecopardo 2026: Südgrube nach 50-jährlichem Regen geflutet, Zugang am 4. Juli 2026 wieder erreicht",
+       "quelle": "EQ Resources Limited, Quarterly Activities Report – Quarter ended 30 June 2026",
+       "sha256": "2426c2e22ad177826c5e224e78cef563947f9271cda5723ebc2aea08e4e3ba66",
+       "textkopie": "analysis/research/wiederanlauf-v1/raw/eqr-q-2026-06.txt",
+       "url": "https://announcements.asx.com.au/asxpdf/20260728/pdf/0723qmt4wnsy7w.pdf",
+       "ursache": "GRUBENFLUTUNG_STARKREGEN",
+       "wert_text": "4 July 2026",
+       "zitat": "Dewatering of the southern pit from the 1-in-50-year rain event in Q3 FY2026 continued throughout the quarter. … Access to the southern pit for clean-up and mining was achieved on 4 July 2026",
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-10",
+        "pruefmodell": "claude-sonnet-5-5",
+        "urteil": "BESTAETIGT",
+        "verfahren": "AUTO_ZWEITPRUEFUNG"
+       }
+      },
+      {
+       "freigabe": "FREIGEGEBEN",
+       "gliedart": "MINE_TAGEBAU",
+       "name": "Barruecopardo 2026: Regenereignis zu Jahresbeginn, Südgrube in der ersten Juliwoche wieder zugänglich",
+       "quelle": "EQ Resources Limited, Annual Report 2026 (S. 7, Bericht des Vorsitzenden)",
+       "sha256": "9ac55baca49e8c1cd892ddafa1127ac08c4dd14e2305c8f1c4d80e6659283f6e",
+       "textkopie": "analysis/research/wiederanlauf-v1/raw/eqr-ar-2026-p7.txt",
+       "url": "https://announcements.asx.com.au/asxpdf/20260930/pdf/074px4sgpjwyz2.pdf",
+       "ursache": "GRUBENFLUTUNG_STARKREGEN",
+       "wert_text": "first week of July 2026",
+       "zitat": "a 1-in-50-year rainfall event – the wettest start to a year in Salamanca in some five decades – flooded the southern pit … was re-accessed in the first week of July 2026",
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-10",
+        "pruefmodell": "claude-sonnet-5-5",
+        "urteil": "BESTAETIGT",
+        "verfahren": "AUTO_ZWEITPRUEFUNG"
+       }
+      }
+     ],
+     "anzeige": "geschätzt 14–26 Wochen (Tatsächliche Dauer oder Kosten realer Störungen gleicher Gliedart und Ursache; Konfidenz niedrig)",
+     "einheit": "Wochen",
+     "erstellt": "2026-12-10",
+     "gliedart": "MINE_TAGEBAU",
+     "konfidenz": "NIEDRIG",
+     "luecke_grund": "NICHT_VEROEFFENTLICHT",
+     "methode": "VERGLEICHSFALL",
+     "pruefen_ab": "2027-12-10",
+     "rechenweg": "Vergleichsfall am selben Standort: Ein 50-jährliches Regenereignis im März-Quartal GJ 2026 (1.1. bis 31.3.2026; laut Betreiber der nasseste Jahresbeginn in Salamanca seit etwa fünf Jahrzehnten) flutete die Südgrube; Zugang zur Südgrube am 4. Juli 2026 wieder erreicht. Untergrenze 14 Wochen: Ereignis spätestens am 31.3.2026 bis 4.7.2026 ≈ 13,9 Wochen, aufgerundet. Obergrenze 26 Wochen: Ereignis frühestens am 1.1.2026 bis 4.7.2026 ≈ 26 Wochen. Teilausfall: die Nordgrube wurde weiter abgebaut, Erz aus der Südgrube kam am 10.7.2026 in die Aufbereitung. Gilt nur für diese Ursache; Ausfälle aus anderen Gründen (Wassermangel, Anlage, Absatz) sind nicht geschätzt.",
+     "spanne": [
+      14,
+      26
+     ],
+     "ursache": "GRUBENFLUTUNG_STARKREGEN",
+     "ursache_text": "Flutung der Grube durch ein Starkregenereignis (nicht saisonale Regenzeit)",
+     "wissen": "GESCHAETZT"
+    },
+    "suchprotokoll": {
+     "behoerde_register": {
+      "abgerufen": "2026-12-10",
+      "befund": "USGS-Länderbericht Spanien 2024 gelesen: Barruecopardo nur in der Werktabelle (EQ Resources 100 %); keine Störung und keine Wiederanlaufzeit.",
+      "quelle": "usgs-myb-2024-spain",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-spain.pdf"
+     },
+     "boersenmitteilungen_12_monate": {
+      "abgerufen": "2026-12-10",
+      "befund": "Die Mitteilungsliste der ASX ist aus der Cloud gesperrt; nicht durchgesehen. Gelesen wurden Jahresbericht 2026, Quartalsbericht Juni 2026 und Halbjahresbericht Dezember 2024; keine nennt eine Wiederanlaufzeit für künftige Ausfälle.",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.eqr"
+     },
+     "jahresbericht": {
+      "abgerufen": "2026-12-10",
+      "befund": "Jahresbericht 2026 (GJ bis 30.6.2026) gelesen: Flutung der Südgrube durch ein 50-jährliches Regenereignis Anfang 2026, Zugang erst in der ersten Juliwoche 2026 wieder; künftig ROM-Vorräte vor der Regenzeit. Nennt keine allgemeine Wiederanlaufzeit für künftige Ausfälle.",
+      "quelle": "eqr-ar-2026",
+      "url": "https://announcements.asx.com.au/asxpdf/20260930/pdf/074px4sgpjwyz2.pdf"
+     },
+     "quartalsberichte_4": {
+      "abgerufen": "2026-12-10",
+      "befund": "Quartalsbericht Juni 2026 gelesen (Südgrube am 4.7.2026 wieder zugänglich, erste Sprengung 8.7., Erz in der Aufbereitung 10.7.) und Halbjahresbericht Dezember 2024. Die Quartalsberichte Dezember 2025, März 2026 und September 2026 waren über die Suche auf announcements.asx.com.au nicht auffindbar; nicht geprüft.",
+      "quellen": [
+       "eqr-q-2026-06",
+       "eqr-hy-2024-12"
+      ],
+      "url": "https://announcements.asx.com.au/asxpdf/20260728/pdf/0723qmt4wnsy7w.pdf"
+     }
+    },
+    "wissen": "GESCHAETZT"
    },
    "ersatz": [],
    "mehrkosten": {
@@ -2914,7 +2999,7 @@
  "zaehler": {
   "ausfall_mit_ausweich_menge": 6,
   "belege": 5,
-  "dauer_geschaetzt": 0,
+  "dauer_geschaetzt": 1,
   "eigentum_belegt": 2,
   "eigentum_kandidaten": 2,
   "eigentumskette_freigegeben": 2,
