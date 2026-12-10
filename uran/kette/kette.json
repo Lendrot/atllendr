@@ -1541,8 +1541,8 @@
       "zitat": "NAp02a | NAp02 | Namibia | Walvis Bay | Bulk Commodities Port | Tantalum | Tantalum (Concentrate) | <Null> | Namport"
      }
     ],
-    "bezug_freigabe": "KANDIDAT",
-    "bezug_herkunft": "Quelle gelesen, Zitat gegen Textkopie geprüft; Zweitprüfung offen",
+    "bezug_freigabe": "FREIGEGEBEN",
+    "bezug_herkunft": "Zweitprüfung BESTAETIGT 2026-12-10 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
     "bezug_text": "Das Glied gehört laut Quelle zu",
     "ebenen": 0,
     "einschraenkung": "USGS-GIS (Afrika 2021) führt Namport als Eigentümer (OwnerName) des Hafens Walvis Bay; einen Datenstand nennt die Hafentabelle nicht. Wem Namport gehört, belegt keine gelesene Quelle (Kette endet bei Namport).",
@@ -2209,7 +2209,7 @@
    "vollstaendig": 5,
    "vollstaendig_freigegeben": 5,
    "vollstaendig_kandidat": 0,
-   "zweitpruefung_offen": 1
+   "zweitpruefung_offen": 0
   },
   "quellen": {
    "rk-boe-q-2024-12-s006": {
@@ -2868,6 +2868,40 @@
      "zahl_text": ""
     },
     "ziel_id": "uran/uran-node-honeywell-metropolis",
+    "ziel_typ": "glied"
+   },
+   {
+    "abgleich": "",
+    "aufgabe": "Ziel glied/uran/uran-node-walvis-bay. Frage: Gehört der Standort Walvis Bay (Exporthafen) laut Quelle zu Namibian Ports Authority (Namport)? Quellen: rk-usgs-gis-afrika-2021-haefen (africa.gdb.zip, Tabelle AFR_Infra_Transport_Ports, Spalte OwnerName (Zeilen MZp03a–e, MZp04a, NAp02a–b); Datenstand der Hafentabelle nicht genannt (Quelle laut Zeile NGA World Port Index Pub. 150)).",
+    "aussage": "Gehört der Standort Walvis Bay (Exporthafen) laut Quelle zu Namibian Ports Authority (Namport)?",
+    "belege": [
+     {
+      "quelle": "rk-usgs-gis-afrika-2021-haefen",
+      "zitat": [
+       "NAp02a | NAp02 | Namibia | Walvis Bay | Bulk Commodities Port | Tantalum | Tantalum (Concentrate) | <Null> | Namport"
+      ]
+     }
+    ],
+    "blind": true,
+    "erstmodell": "claude-opus-5-5",
+    "erstpruefung_sitzung": "session_01JgcA7TdgLRrqKV9kyFuE5E",
+    "geprueft_am": "2026-12-10",
+    "hinweis": "OwnerName der Walvis-Bay-Zeilen (NAp02a, NAp02b) lautet nur 'Namport'; die Langform 'Namibian Ports Authority' steht in der Quelle nicht. Zeilen betreffen Tantalum- bzw. Copper-Concentrate-Bulk-Port.",
+    "pruef_id": "AE54",
+    "pruefer": "auto-zweitpruefung (claude-sonnet-5-5, blind)",
+    "pruefmodell": "claude-sonnet-5-5",
+    "pruefweg": "subagent",
+    "quelle_frisch_geladen": false,
+    "regel": "Eddie Sablah 2026-11-16: Regel 3 automatisch, blinde Zweitprüfung durch ein zweites Modell + Programmprüfung; Stichprobe 5 Fälle/Monat bleibt",
+    "sitzung": "auto:claude-sonnet-5-5:2026-12-10",
+    "textkopie_geprueft": true,
+    "urteil": "BESTAETIGT",
+    "verfahren": "AUTO_ZWEITPRUEFUNG",
+    "wert": {
+     "einheit": "",
+     "zahl_text": ""
+    },
+    "ziel_id": "uran/uran-node-walvis-bay",
     "ziel_typ": "glied"
    }
   ]

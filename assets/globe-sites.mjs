@@ -35,6 +35,16 @@ export async function attachSites(engine,host){
   const drawn=data.counts.links_placed?.[d.id]||0,open=notDrawn(d.id);
   return `<label title="${esc(d.source)} · ${esc(d.evidence)}${missing?` · ${num(missing)} ohne Koordinate (nur im Fachatlas)`:''}${drawn||open?` · ${num(drawn)} Verbindungen gezeichnet${open?`, ${num(open)} ohne Koordinate eines Endpunkts (nur im Fachatlas)`:''}`:''}"><input type="checkbox" data-site-dataset="${esc(d.id)}"${state[d.id]?' checked':''}><span class="checkbox-ui"></span><i style="background:${esc(d.color)}"></i><span class="site-long">${esc(d.label)}</span><span class="site-short">${esc(d.short||d.label)}</span> <b>${num(placed)}</b></label>`;}).join('');
  host.append(panel);
+ // Design-Audit M4 (2026-12-10): der Gesamtatlas startet nur mit Standorten und Legende; die Verbindungen kommen mit dem Knopf
+ // „Verbindungen“, einer Auswahl oder einer Verbindungsart (Gesamtvernetzung). ?linien=an startet mit Verbindungen. Fachatlanten unverändert.
+ const linienKnopf=panel.querySelector('[data-layer="lines"]');
+ const linienAn=()=>{if(linienKnopf.getAttribute('aria-pressed')==='true')return;linienKnopf.setAttribute('aria-pressed','true');engine.setLayers?.({lines:true});};
+ const m4q=new URLSearchParams(location.search);
+ if(!fach&&m4q.get('linien')!=='an'&&(m4q.get('view')||'atlas')==='atlas'){
+  linienKnopf.setAttribute('aria-pressed','false');engine.setLayers?.({lines:false});
+  if(matchMedia('(min-width:761px)').matches){const hinweis=document.createElement('p');hinweis.className='layer-hint';hinweis.style.cssText='margin:2px 0 6px;font-size:12px;opacity:.8';hinweis.textContent='Verbindungen erscheinen per Knopf, Auswahl oder Verbindungsart.';panel.querySelector('.layer-switch').after(hinweis);}
+  document.addEventListener('click',e=>{const v=e.target.closest?.('[data-view]');if(v&&v.dataset.view!=='atlas')linienAn();});const waehle=engine.selectDeal;if(waehle)engine.selectDeal=(...x)=>{if(x[0]!=null)linienAn();return waehle.apply(engine,x);};
+ }
  const dialog=document.createElement('dialog');dialog.id='sites-dialog';dialog.setAttribute('aria-labelledby','sites-dialog-title');
  dialog.innerHTML='<div class="dialog-top"><h2 id="sites-dialog-title"></h2><button class="icon-button" id="sites-dialog-close" aria-label="Schließen">×</button></div><div id="sites-dialog-body"></div>';
  document.body.append(dialog);dialog.querySelector('#sites-dialog-close').onclick=()=>dialog.close();
@@ -92,5 +102,5 @@ export async function attachSites(engine,host){
  // Länderansicht (globe-country.mjs): alle Standorte (im Fachatlas nur dessen) und die Zusatzangaben je Verbindung.
  let siteRowsCache=null;
  const siteRows=()=>siteRowsCache||(siteRowsCache=fach?records.filter(Boolean):data.rows.map((_,i)=>rowRecord(i)));
- return {open,openLinks,kurz,finde,counts:data.counts,allLinks,siteRows,info:id=>data.link_info?.[id],setLinkFilter:fn=>{linkFilter=fn;apply();}};
+ return {open,openLinks,kurz,finde,counts:data.counts,allLinks,siteRows,info:id=>data.link_info?.[id],setLinkFilter:fn=>{linkFilter=fn;if(fn)linienAn();apply();}};
 }

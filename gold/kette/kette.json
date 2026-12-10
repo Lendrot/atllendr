@@ -2696,8 +2696,8 @@
   ]
  },
  "eingaben": {
-  "analysis/aktualitaet/stand/ezb-referenzkurs-usd.json": "1c481d8adb9b64d87976cd7328bfa4f57cca85e8a1cddbd3092ca023b4d31b63",
-  "analysis/aktualitaet/stand/lbma-gold-westmetall.json": "37b5004e3f3fee96c4b791882875e1769ba89bcf0363d70f64bc94395f55bbb6",
+  "analysis/aktualitaet/stand/ezb-referenzkurs-usd.json": "66abf28aaf3d33a9de97a234766207f4c31a313f9e963c17e4a0c6b140be3869",
+  "analysis/aktualitaet/stand/lbma-gold-westmetall.json": "182e8204b08fa44a46b3f36d5cbd8120e970ddd96eefee925e22953b3f8fad74",
   "analysis/rohstoffe/eigentum/eigentumskette.json": "ee39c345ae0aeac6772d500ab2ff6f78fa930196889fe2fbec8dc33d72e24de9",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/gold/kandidaten.json": "7d8b994d076ff097b39d451ac16740343c087d7b655dc2b829ca87aaa1e20745",
@@ -2725,7 +2725,7 @@
  },
  "preisbasis": {
   "ersetzt": "Jahrespreis U.S. Geological Survey, Mineral Commodity Summaries 2026, Gold: 3.300 US$ je Feinunze × 32.150,75 oz/t (einheit.py), 2025e",
-  "eur_je_t": 111503694.45,
+  "eur_je_t": 111392880.76,
   "formel": "Wert = Menge (t) × Gold London Fixing (LBMA) (US$/oz tr) × 32.150,75 oz tr je t (einheit.py) ÷ EZB-Referenzkurs",
   "kurs": {
    "abgerufen": "2026-12-10",
@@ -2740,15 +2740,15 @@
   "preis": {
    "abgerufen": "2026-12-10",
    "art": "Gold London Fixing (LBMA)",
-   "datum": "2026-12-09",
+   "datum": "2026-12-10",
    "einheit": "US$/oz tr",
    "herausgeber": "Gold London Fixing (LBMA), wiedergegeben von Westmetall",
    "stand": "analysis/aktualitaet/stand/lbma-gold-westmetall.json",
    "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=USD_ozt_London",
-   "veraenderung_pct": -0.24,
-   "wert": 3773.35
+   "veraenderung_pct": -0.1,
+   "wert": 3769.6
   },
-  "usd_je_t": 121316019.56
+  "usd_je_t": 121195454.27
  },
  "preisbasis_grund": null,
  "referenzpreis": null,
@@ -4514,17 +4514,17 @@
    "wert_abgeleitet": null,
    "wert_annahme": {
     "annahme_art": "RECHNUNG",
-    "eur": 446014777.8115161,
+    "eur": 445571523.03345597,
     "eur_spanne": [
-     446014777.8115161
+     445571523.03345597
     ],
     "evidenz": "ANNAHME",
     "preis_basis": "gold",
-    "preis_datum": "2026-12-09",
-    "preis_quelle": "Gold London Fixing (LBMA), wiedergegeben von Westmetall, Gold London Fixing (LBMA), US$/oz tr, Handelstag 2026-12-09",
+    "preis_datum": "2026-12-10",
+    "preis_quelle": "Gold London Fixing (LBMA), wiedergegeben von Westmetall, Gold London Fixing (LBMA), US$/oz tr, Handelstag 2026-12-10",
     "preis_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=USD_ozt_London",
-    "preis_zitat": "2026-12-09: 3.773,35 US$/oz tr",
-    "rechnung": "4 t (Annahme A-G-MENGE, t Au) × 121.316.019,565 US$ je t Au (3.773,35 US$/oz tr × 32.150,75 oz tr je t (einheit.py), Handelstag 2026-12-09) = 485 Mio. US$ ÷ EZB-Referenzkurs vom 2026-12-09: 1,0880 US$ je €",
+    "preis_zitat": "2026-12-10: 3.769,6 US$/oz tr",
+    "rechnung": "4 t (Annahme A-G-MENGE, t Au) × 121.195.454,265 US$ je t Au (3.769,6 US$/oz tr × 32.150,75 oz tr je t (einheit.py), Handelstag 2026-12-10) = 485 Mio. US$ ÷ EZB-Referenzkurs vom 2026-12-09: 1,0880 US$ je €",
     "text": "≈ 446 Mio. € pro Jahr"
    }
   },
@@ -4648,17 +4648,17 @@
    "wert_abgeleitet": null,
    "wert_annahme": {
     "annahme_art": "RECHNUNG",
-    "eur": 390262930.5850766,
+    "eur": 389875082.654274,
     "eur_spanne": [
-     390262930.5850766
+     389875082.654274
     ],
     "evidenz": "ANNAHME",
     "preis_basis": "gold",
-    "preis_datum": "2026-12-09",
-    "preis_quelle": "Gold London Fixing (LBMA), wiedergegeben von Westmetall, Gold London Fixing (LBMA), US$/oz tr, Handelstag 2026-12-09",
+    "preis_datum": "2026-12-10",
+    "preis_quelle": "Gold London Fixing (LBMA), wiedergegeben von Westmetall, Gold London Fixing (LBMA), US$/oz tr, Handelstag 2026-12-10",
     "preis_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=USD_ozt_London",
-    "preis_zitat": "2026-12-09: 3.773,35 US$/oz tr",
-    "rechnung": "3,5 t (Annahme A-G-MENGE, t Au) × 121.316.019,565 US$ je t Au (3.773,35 US$/oz tr × 32.150,75 oz tr je t (einheit.py), Handelstag 2026-12-09) = 425 Mio. US$ ÷ EZB-Referenzkurs vom 2026-12-09: 1,0880 US$ je €",
+    "preis_zitat": "2026-12-10: 3.769,6 US$/oz tr",
+    "rechnung": "3,5 t (Annahme A-G-MENGE, t Au) × 121.195.454,265 US$ je t Au (3.769,6 US$/oz tr × 32.150,75 oz tr je t (einheit.py), Handelstag 2026-12-10) = 424 Mio. US$ ÷ EZB-Referenzkurs vom 2026-12-09: 1,0880 US$ je €",
     "text": "≈ 390 Mio. € pro Jahr"
    }
   },
@@ -4722,18 +4722,18 @@
    "wert_abgeleitet": null,
    "wert_annahme": {
     "annahme_art": "RECHNUNG",
-    "eur": 55751847.22643951,
+    "eur": 55696440.379181996,
     "eur_spanne": [
-     55751847.22643951
+     55696440.379181996
     ],
     "evidenz": "ANNAHME",
     "preis_basis": "gold",
-    "preis_datum": "2026-12-09",
-    "preis_quelle": "Gold London Fixing (LBMA), wiedergegeben von Westmetall, Gold London Fixing (LBMA), US$/oz tr, Handelstag 2026-12-09",
+    "preis_datum": "2026-12-10",
+    "preis_quelle": "Gold London Fixing (LBMA), wiedergegeben von Westmetall, Gold London Fixing (LBMA), US$/oz tr, Handelstag 2026-12-10",
     "preis_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=USD_ozt_London",
-    "preis_zitat": "2026-12-09: 3.773,35 US$/oz tr",
-    "rechnung": "0,5 t (Annahme A-G-MENGE, t Au) × 121.316.019,565 US$ je t Au (3.773,35 US$/oz tr × 32.150,75 oz tr je t (einheit.py), Handelstag 2026-12-09) = 60,7 Mio. US$ ÷ EZB-Referenzkurs vom 2026-12-09: 1,0880 US$ je €",
-    "text": "≈ 55,8 Mio. € pro Jahr"
+    "preis_zitat": "2026-12-10: 3.769,6 US$/oz tr",
+    "rechnung": "0,5 t (Annahme A-G-MENGE, t Au) × 121.195.454,265 US$ je t Au (3.769,6 US$/oz tr × 32.150,75 oz tr je t (einheit.py), Handelstag 2026-12-10) = 60,6 Mio. US$ ÷ EZB-Referenzkurs vom 2026-12-09: 1,0880 US$ je €",
+    "text": "≈ 55,7 Mio. € pro Jahr"
    }
   }
  ],

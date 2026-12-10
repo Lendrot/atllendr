@@ -2164,8 +2164,8 @@
       "zitat": "MZp03a | MZp03 | Mozambique | Nacala | Bulk Commodities Port | Graphite | Unspecified | Northern Development Corridor (CDN) | Portos e Caminhos de Ferro de Moçambique, E.P."
      }
     ],
-    "bezug_freigabe": "KANDIDAT",
-    "bezug_herkunft": "Quelle gelesen, Zitat gegen Textkopie geprüft; Zweitprüfung offen",
+    "bezug_freigabe": "FREIGEGEBEN",
+    "bezug_herkunft": "Zweitprüfung BESTAETIGT 2026-12-10 (auto-zweitpruefung, claude-sonnet-5-5, blind, Programmprüfung bestanden)",
     "bezug_text": "Das Glied gehört laut Quelle zu",
     "ebenen": 0,
     "einschraenkung": "USGS-GIS (Afrika 2021) führt CFM als Eigentümer (OwnerName) und Northern Development Corridor (CDN) als Betreiber (OperateNam) des Graphit-Umschlags in Nacala; Datenstand der Hafentabelle nicht genannt. Wem CFM gehört, belegt keine gelesene Quelle.",
@@ -2196,7 +2196,7 @@
      }
     ],
     "bezug_freigabe": "KANDIDAT",
-    "bezug_herkunft": "Quelle gelesen, Zitat gegen Textkopie geprüft; Zweitprüfung offen",
+    "bezug_herkunft": "Zweitprüfung ABWEICHUNG 2026-12-10: Einzige Pemba-Zeile (MZp04a) betrifft nur das Oil-and-Gas-Terminal (LNG) in Pemba, nicht ausdruecklich den Hafen als Ganzes bzw. einen Graphit-Standort; dort steht in OwnerName Portos e Caminhos de Ferro de Moçambique, E.P. (Betreiber: ENH).",
     "bezug_text": "Das Glied gehört laut Quelle zu",
     "ebenen": 0,
     "einschraenkung": "Die einzige USGS-Zeile für Pemba betrifft das Öl- und Gasterminal (Betreiber ENH); Eigentümer (OwnerName) ist CFM. Für den Stückgutumschlag des Graphits nennt die Tabelle keine eigene Zeile. Datenstand nicht genannt; wem CFM gehört, belegt keine gelesene Quelle.",
@@ -2807,7 +2807,7 @@
    "vollstaendig": 5,
    "vollstaendig_freigegeben": 5,
    "vollstaendig_kandidat": 0,
-   "zweitpruefung_offen": 2
+   "zweitpruefung_offen": 1
   },
   "quellen": {
    "rk-baoan-ar-2025-s034": {
@@ -3242,6 +3242,74 @@
     },
     "ziel_id": "R-POSCO-HOLDINGS",
     "ziel_typ": "oberste"
+   },
+   {
+    "abgleich": "",
+    "aufgabe": "Ziel glied/graphit/graphit-node-nacala. Frage: Gehört der Standort Hafen Nacala laut Quelle zu Portos e Caminhos de Ferro de Moçambique, E.P. (CFM)? Quellen: rk-usgs-gis-afrika-2021-haefen (africa.gdb.zip, Tabelle AFR_Infra_Transport_Ports, Spalte OwnerName (Zeilen MZp03a–e, MZp04a, NAp02a–b); Datenstand der Hafentabelle nicht genannt (Quelle laut Zeile NGA World Port Index Pub. 150)).",
+    "aussage": "Gehört der Standort Hafen Nacala laut Quelle zu Portos e Caminhos de Ferro de Moçambique, E.P. (CFM)?",
+    "belege": [
+     {
+      "quelle": "rk-usgs-gis-afrika-2021-haefen",
+      "zitat": [
+       "MZp03a | MZp03 | Mozambique | Nacala | Bulk Commodities Port | Graphite | Unspecified | Northern Development Corridor (CDN) | Portos e Caminhos de Ferro de Moçambique, E.P."
+      ]
+     }
+    ],
+    "blind": true,
+    "erstmodell": "claude-opus-5-5",
+    "erstpruefung_sitzung": "session_01JgcA7TdgLRrqKV9kyFuE5E",
+    "geprueft_am": "2026-12-10",
+    "hinweis": "Spalte OwnerName der Nacala-Zeilen (u.a. MZp03a, Graphite) nennt Portos e Caminhos de Ferro de Moçambique, E.P.",
+    "pruef_id": "AE52",
+    "pruefer": "auto-zweitpruefung (claude-sonnet-5-5, blind)",
+    "pruefmodell": "claude-sonnet-5-5",
+    "pruefweg": "subagent",
+    "quelle_frisch_geladen": false,
+    "regel": "Eddie Sablah 2026-11-16: Regel 3 automatisch, blinde Zweitprüfung durch ein zweites Modell + Programmprüfung; Stichprobe 5 Fälle/Monat bleibt",
+    "sitzung": "auto:claude-sonnet-5-5:2026-12-10",
+    "textkopie_geprueft": true,
+    "urteil": "BESTAETIGT",
+    "verfahren": "AUTO_ZWEITPRUEFUNG",
+    "wert": {
+     "einheit": "",
+     "zahl_text": ""
+    },
+    "ziel_id": "graphit/graphit-node-nacala",
+    "ziel_typ": "glied"
+   },
+   {
+    "abgleich": "",
+    "aufgabe": "Ziel glied/graphit/graphit-node-pemba. Frage: Gehört der Standort Hafen Pemba laut Quelle zu Portos e Caminhos de Ferro de Moçambique, E.P. (CFM)? Quellen: rk-usgs-gis-afrika-2021-haefen (africa.gdb.zip, Tabelle AFR_Infra_Transport_Ports, Spalte OwnerName (Zeilen MZp03a–e, MZp04a, NAp02a–b); Datenstand der Hafentabelle nicht genannt (Quelle laut Zeile NGA World Port Index Pub. 150)).",
+    "aussage": "Gehört der Standort Hafen Pemba laut Quelle zu Portos e Caminhos de Ferro de Moçambique, E.P. (CFM)?",
+    "belege": [
+     {
+      "quelle": "rk-usgs-gis-afrika-2021-haefen",
+      "zitat": [
+       "MZp04a | MZp04 | Mozambique | Pemba | Oil and Gas Terminal | Oil and Gas Products | Liquefied Natural Gas (LNG) | Empresa Nacional de Hidrocarbonetos (ENH) | Portos e Caminhos de Ferro de Moçambique, E.P."
+      ]
+     }
+    ],
+    "blind": true,
+    "erstmodell": "claude-opus-5-5",
+    "erstpruefung_sitzung": "session_01JgcA7TdgLRrqKV9kyFuE5E",
+    "geprueft_am": "2026-12-10",
+    "hinweis": "Einzige Pemba-Zeile (MZp04a) betrifft nur das Oil-and-Gas-Terminal (LNG) in Pemba, nicht ausdruecklich den Hafen als Ganzes bzw. einen Graphit-Standort; dort steht in OwnerName Portos e Caminhos de Ferro de Moçambique, E.P. (Betreiber: ENH).",
+    "pruef_id": "AE53",
+    "pruefer": "auto-zweitpruefung (claude-sonnet-5-5, blind)",
+    "pruefmodell": "claude-sonnet-5-5",
+    "pruefweg": "subagent",
+    "quelle_frisch_geladen": false,
+    "regel": "Eddie Sablah 2026-11-16: Regel 3 automatisch, blinde Zweitprüfung durch ein zweites Modell + Programmprüfung; Stichprobe 5 Fälle/Monat bleibt",
+    "sitzung": "auto:claude-sonnet-5-5:2026-12-10",
+    "textkopie_geprueft": true,
+    "urteil": "ABWEICHUNG",
+    "verfahren": "AUTO_ZWEITPRUEFUNG",
+    "wert": {
+     "einheit": "",
+     "zahl_text": ""
+    },
+    "ziel_id": "graphit/graphit-node-pemba",
+    "ziel_typ": "glied"
    }
   ]
  },
