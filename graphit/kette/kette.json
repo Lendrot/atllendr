@@ -135,9 +135,94 @@
     "mit_menge": 5
    },
    "dauer": {
-    "evidenz": "UNKNOWN",
-    "grund": "Keine gelesene Quelle nennt eine Wiederanlauf- oder Ersatzzeit für dieses Glied.",
-    "luecke_grund": "NICHT_GESUCHT"
+    "evidenz": "GESCHAETZT",
+    "grund": "Keine gelesene Quelle nennt eine Wiederanlauf- oder Ersatzzeit für dieses Glied. Suchprotokoll abgearbeitet; Schätzung nur in der Ansicht „Mit Schätzungen“.",
+    "luecke_grund": "NICHT_VEROEFFENTLICHT",
+    "schaetzung": {
+     "anker": [
+      {
+       "freigabe": "FREIGEGEBEN",
+       "gliedart": "MINE_TAGEBAU",
+       "name": "Balama, Streik September 2022: nach 41 Tagen wieder in Betrieb",
+       "quelle": "U.S. Geological Survey, 2022 Minerals Yearbook: Graphite (S. 8, Mozambique)",
+       "sha256": "39a0efa5a18f51e59edf11f4542737ffef0b5dad2645818a0526bf10ee092eed",
+       "textkopie": "analysis/research/wiederanlauf-v1/raw/usgs-myb-2022-graphite-p8.txt",
+       "url": "https://pubs.usgs.gov/myb/vol1/2022/myb1-2022-graphite.pdf",
+       "ursache": "STREIK_ODER_ZUGANGSBLOCKADE",
+       "wert_text": "41 days",
+       "zitat": "In September, operations at Balama were halted because of a strike but were restarted 41 days later",
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-10",
+        "pruefmodell": "claude-sonnet-5-5",
+        "urteil": "BESTAETIGT",
+        "verfahren": "AUTO_ZWEITPRUEFUNG"
+       }
+      },
+      {
+       "freigabe": "FREIGEGEBEN",
+       "gliedart": "MINE_TAGEBAU",
+       "name": "Balama, Proteste ab Ende September 2024: Produktion vor 30. Juni 2025 wieder aufgenommen",
+       "quelle": "Syrah Resources Limited, Annual Report 2025 (S. 87, Anhang: Balama)",
+       "sha256": "ca1701f44a0433aed32fd6ab6c8332159bb94b016aed299ffe4ab306b9d3e92d",
+       "textkopie": "analysis/research/wiederanlauf-v1/raw/syr-ar-2025-p87.txt",
+       "url": "https://announcements.asx.com.au/asxpdf/20260326/pdf/06xv29j0wp3tr8.pdf",
+       "ursache": "STREIK_ODER_ZUGANGSBLOCKADE",
+       "wert_text": "prior to 30 June 2025",
+       "zitat": "protests at the Balama site which had been ongoing since late September 2024 … Access to Balama site was restored in early May 2025 … production activities recommenced prior to 30 June 2025",
+       "zweitpruefung": {
+        "geprueft_am": "2026-12-10",
+        "pruefmodell": "claude-sonnet-5-5",
+        "urteil": "BESTAETIGT",
+        "verfahren": "AUTO_ZWEITPRUEFUNG"
+       }
+      }
+     ],
+     "anzeige": "geschätzt 6–40 Wochen (Tatsächliche Dauer oder Kosten realer Störungen gleicher Gliedart und Ursache; Konfidenz niedrig)",
+     "einheit": "Wochen",
+     "erstellt": "2026-12-10",
+     "gliedart": "MINE_TAGEBAU",
+     "konfidenz": "NIEDRIG",
+     "luecke_grund": "NICHT_VEROEFFENTLICHT",
+     "methode": "VERGLEICHSFALL",
+     "pruefen_ab": "2027-12-10",
+     "rechenweg": "Untergrenze 6 Wochen: Streik im September 2022, Betrieb laut USGS nach 41 Tagen wieder aufgenommen (41 Tage ≈ 5,9 Wochen, aufgerundet). Obergrenze 40 Wochen: Proteste seit Ende September 2024, Zugang Anfang Mai 2025 wiederhergestellt, Produktion vor dem 30. Juni 2025 wieder aufgenommen; Ende September 2024 bis Ende Juni 2025 ≈ 40 Wochen (ab force majeure 11.12.2024 gerechnet ≈ 29 Wochen). Gilt nur für diese Ursache; Ausfälle aus anderen Gründen (Marktlage/Kampagnenbetrieb, Aufstand in Cabo Delgado, Anlage, Hafen) sind nicht geschätzt.",
+     "spanne": [
+      6,
+      40
+     ],
+     "ursache": "STREIK_ODER_ZUGANGSBLOCKADE",
+     "ursache_text": "Stillstand durch Streik der Belegschaft oder Blockade des Standortzugangs durch Anwohner",
+     "wissen": "GESCHAETZT"
+    },
+    "suchprotokoll": {
+     "behoerde_register": {
+      "abgerufen": "2026-12-10",
+      "befund": "USGS-Länderbericht Mosambik 2024 gelesen: Blockade des Standortzugangs im Dezember 2024, vollständiger Stillstand unter force majeure; keine Wiederanlaufzeit. EITI-Länderseite Mosambik (eiti.org) antwortet aus der Cloud mit 403; nicht geprüft.",
+      "quelle": "usgs-myb-2024-mozambique",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-mozambique.pdf"
+     },
+     "boersenmitteilungen_12_monate": {
+      "abgerufen": "2026-12-10",
+      "befund": "Die Mitteilungsliste der ASX (asx.com.au) und ihre Spiegel sind aus der Cloud gesperrt; die Liste der letzten 12 Monate ist nicht durchgesehen. Gelesen wurden die erreichbaren Mitteilungen Jahresbericht 2025 und zwei Quartalsberichte; keine nennt eine Wiederanlaufzeit.",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.syr"
+     },
+     "jahresbericht": {
+      "abgerufen": "2026-12-10",
+      "befund": "Jahresbericht 2025 gelesen (Volltext, Stellen zu Protest, force majeure, Wiederaufnahme S. 8, 34, 85, 87, Anhang Schulden): beschreibt den Stillstand 2024/25 und die Wiederaufnahme vor dem 30.6.2025, nennt aber keine Wiederanlaufzeit für künftige Ausfälle.",
+      "quelle": "syr-ar-2025",
+      "url": "https://announcements.asx.com.au/asxpdf/20260326/pdf/06xv29j0wp3tr8.pdf"
+     },
+     "quartalsberichte_4": {
+      "abgerufen": "2026-12-10",
+      "befund": "Quartalsberichte Q4 2025 (28.1.2026) und Q2 2026 (23.7.2026) gelesen: Balama läuft im Kampagnenbetrieb, nächste Kampagne auf das Quartal bis 30.9.2026 verschoben; keine Wiederanlaufzeit. Q1 2026 (29.4.2026) und Q3 2026 (29.10.2026) sind aus der Cloud nicht lesbar (Fundstellen nur auf marketindex.com.au bzw. clubofmozambique.com, beide gesperrt); nicht geprüft.",
+      "quellen": [
+       "syr-q4-2025-quarterly",
+       "syr-q2-2026-quarterly"
+      ],
+      "url": "https://company-announcements.afr.com/asx/syr/fd6aa8e8-8625-11f1-91f8-56ba1befffc4.pdf"
+     }
+    },
+    "wissen": "GESCHAETZT"
    },
    "ersatz": [],
    "mehrkosten": {
@@ -3109,7 +3194,7 @@
   ]
  },
  "eingaben": {
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "34f6eef4c3cfffdaa179e8f4d94bfa209e20c2547229b04675f0e5bd690ec84c",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "2dd7ecc520d7b7de66e8d308571fd05ee4a250c4bcc28f142765fd7281c0aed9",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/graphit/kandidaten.json": "82b42a882bd5a84fb26482c511e223c960d6729d3e4c5f3b495682bdfa6d109e",
   "analysis/rohstoffe/graphit/markt.json": "4278fd32ff895333b148c239d65e328c3c256f9123dcd28bbf7b32d2a540f896",
@@ -3501,8 +3586,33 @@
     "status": "APPROVED (HQ_CITY)",
     "url": "https://www.wikidata.org/wiki/Q3545984"
    },
-   "risiko": [],
-   "risiko_grund": "Länderanteil nur für Förderstufe",
+   "risiko": [
+    {
+     "art": "BETRIEB",
+     "art_text": "Störung/Betriebsrisiko",
+     "belege": [
+      {
+       "abgerufen": "2026-12-10",
+       "fundstelle": "PDF-Seite 37, 四、风险因素 (一) 持续到本年度的风险因素: 美国政策提高贸易壁垒的风险, 海外投资风险 (pdftotext ohne -layout)",
+       "herausgeber": "BTR New Material Group Co., Ltd. (贝特瑞新材料集团股份有限公司)",
+       "textkopie": "analysis/rohstoffe/eigentum/raw/btr-ar-2025-p37.txt",
+       "titel": "2025年年度报告 (Jahresbericht 2025, Börse Peking 920185, Spiegel cninfo)",
+       "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225197178.PDF#page=37",
+       "zitat": "美国 OBBB 法案及其相关规定对中国供应链的准入设置了新的要求，包括中国 … 企业在海外的子公司也可能面临美国新法案带来的贸易政策调整。 … 公司在海外建设正负极材料产能可能面临政策变动、建设进度不及预期、投资收"
+      }
+     ],
+     "bezug": "STANDORT",
+     "evidenz": "BELEGT",
+     "freigabe": "KANDIDAT",
+     "freigabe_herkunft": "Zweitprüfung ABWEICHUNG 2026-12-10: Inhalt stimmt (US-Politik/OBBB, Auslandsinvestitionen), aber die Seite nennt BTR nicht beim Namen (nur 公司, die Gesellschaft) und beschreibt ein Risiko, keine eingetretene Störung; Zuordnung nur über den Berichtskontext.",
+     "id": "SR-GR-04",
+     "quelle": "BTR New Material Group Co., Ltd. (贝特瑞新材料集团股份有限公司), 2025年年度报告 (Jahresbericht 2025, Börse Peking 920185, Spiegel cninfo)",
+     "text": "BTR nennt im Jahresbericht 2025 unter den fortbestehenden Hauptrisiken (1) die US-Handelspolitik: das US-Gesetz OBBB setzt neue Bedingungen für den Zugang chinesischer Lieferketten, auch Auslandstöchter chinesischer Firmen können betroffen sein; (2) Auslandsinvestitionen: beim Bau von Anoden- und Kathodenkapazität im Ausland drohen Politikwechsel, Bauverzug und geringere Rendite als erwartet.",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225197178.PDF#page=37",
+     "zitat": "美国 OBBB 法案及其相关规定对中国供应链的准入设置了新的要求，包括中国 … 企业在海外的子公司也可能面临美国新法案带来的贸易政策调整。 … 公司在海外建设正负极材料产能可能面临政策变动、建设进度不及预期、投资收"
+    }
+   ],
+   "risiko_grund": null,
    "risiko_land": {
     "belege": [],
     "herkunft": "Land des Glieds im Generator-Datensatz",
@@ -6037,7 +6147,7 @@
  "zaehler": {
   "ausfall_mit_ausweich_menge": 11,
   "belege": 17,
-  "dauer_geschaetzt": 0,
+  "dauer_geschaetzt": 1,
   "eigentum_belegt": 7,
   "eigentum_kandidaten": 1,
   "eigentumskette_freigegeben": 5,

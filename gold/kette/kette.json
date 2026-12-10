@@ -2698,7 +2698,7 @@
  "eingaben": {
   "analysis/aktualitaet/stand/ezb-referenzkurs-usd.json": "241ed395ced680c1f3d984a988275a9f59f64f9a0ce0e3ab260141804c4d9a6e",
   "analysis/aktualitaet/stand/lbma-gold-westmetall.json": "bfe9c68a7dea83560ea9cbc0fd3b666adebb9817ea2642d1224b0d6ddbd67f4c",
-  "analysis/rohstoffe/eigentum/eigentumskette.json": "34f6eef4c3cfffdaa179e8f4d94bfa209e20c2547229b04675f0e5bd690ec84c",
+  "analysis/rohstoffe/eigentum/eigentumskette.json": "2dd7ecc520d7b7de66e8d308571fd05ee4a250c4bcc28f142765fd7281c0aed9",
   "analysis/rohstoffe/fluss-freigaben.jsonl": "aaabbdac9c8a96ba0a688d2348a9b29df912fd5f6d05c9915280d05f3e396d66",
   "analysis/rohstoffe/gold/kandidaten.json": "7d8b994d076ff097b39d451ac16740343c087d7b655dc2b829ca87aaa1e20745",
   "analysis/rohstoffe/gold/markt.json": "dc2275d59aecfc3b064738b8f8324fc6ed655bc9ce444441d20c4a4f32b0bee8",
